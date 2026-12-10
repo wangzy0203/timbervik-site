@@ -1,0 +1,553 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CatalogCtaBand from '../../components/CatalogCtaBand.astro';
+import { INDUSTRY_SOLUTIONS } from '../../data/solutions';
+import { PRODUCT_SERIES_MAP } from '../../data/products';
+import { getCasesByIds } from '../../data/cases';
+import type { SolutionPage } from '../../data/types';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  withBase,
+  type BreadcrumbItem,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return INDUSTRY_SOLUTIONS.map((solution) => ({
+    params: { slug: solution.slug },
+    props: { solution },
+  }));
+}
+
+interface Props {
+  solution: SolutionPage;
+}
+
+const { solution } = Astro.props;
+
+const recommendedSeries = solution.recommendedSeriesSlugs.map(
+  (slug) => PRODUCT_SERIES_MAP[slug]
+);
+const solutionCases = getCasesByIds(solution.caseIds);
+const heroCase = solutionCases[0];
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Solutions', href: '/solutions/' },
+  { label: solution.title },
+];
+
+const canonicalPath = `/solutions/${solution.slug}/`;
+const rfqHref = `/contact/?solution=${solution.slug}`;
+
+const serviceJsonLd = buildServiceJsonLd(
+  {
+    name: solution.title,
+    description: solution.seo.description,
+    serviceType: 'Wood Processing & Biomass Preparation Line Engineering',
+    url: canonicalPath,
+  },
+  Astro.site
+);
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
+const faqJsonLd = buildFaqJsonLd(solution.faqs);
+---
+
+<BaseLayout
+  title={solution.seo.title}
+  description={solution.seo.description}
+  canonicalPath={canonicalPath}
+  ogImage={heroCase?.image.src}
+  activeNav="solutions"
+  jsonLd={[serviceJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-banner">
+    <div class="wrap hero-grid">
+      <div class="hero-left">
+        <div>
+          <span class="hero-eyebrow">{solution.eyebrow}</span>
+          <h1 class="page-title">{solution.title}</h1>
+          <p class="hero-lead">{solution.summary}</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href={withBase(rfqHref)}>Request Line Quotation</a>
+            <a class="btn-secondary" href={withBase(SITE_CONTACT.catalogPath)} download>
+              {SITE_CONTACT.catalogLabel}
+            </a>
+          </div>
+        </div>
+
+        <dl class="sol-hero-specs">
+          <div class="sol-hero-spec">
+            <dt>Throughput</dt>
+            <dd class="mono">{solution.throughputRange}</dd>
+          </div>
+          <div class="sol-hero-spec">
+            <dt>Feedstock Input</dt>
+            <dd>{solution.feedstockInput}</dd>
+          </div>
+          <div class="sol-hero-spec">
+            <dt>Target Output</dt>
+            <dd>{solution.targetOutput}</dd>
+          </div>
+          <div class="sol-hero-spec">
+            <dt>Target Buyers</dt>
+            <dd>{solution.targetBuyers}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {
+        heroCase && (
+          <figure class="hero-right">
+            <div class="hero-media">
+              <img
+                src={withBase(heroCase.image.src)}
+                width={heroCase.image.width}
+                height={heroCase.image.height}
+                alt={heroCase.image.alt}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="hero-caption-bar">
+              {solution.code} · {heroCase.modelLabel} · {heroCase.flowTag}
+            </figcaption>
+          </figure>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">01 · Process Workflow</span>
+          <h2 class="sec-h2">Four-Stage Material Flow</h2>
+        </div>
+        <p class="sec-sub">
+          End-to-end mechanical sizing sequence engineered for stable throughput and downstream
+          equipment protection.
+        </p>
+      </div>
+
+      <div class="flow-track-block" data-flow-track>
+        <div class="flow-track-rail" aria-hidden="true">
+          <div class="flow-track-line">
+            <span class="flow-track-fill"></span>
+          </div>
+          {
+            solution.processFlow.map((stage) => (
+              <div class="flow-node">
+                <span class="flow-node-dot"></span>
+                <span class="flow-node-label">STAGE {stage.step}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="solution-flow">
+          {
+            solution.processFlow.map((stage) => (
+              <div class="solution-step">
+                <span class="mono sol-step-num">STAGE {stage.step}</span>
+                <h3 class="sol-step-title">{stage.title}</h3>
+                <p class="sol-step-desc">{stage.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">02 · Field Engineering Challenges</span>
+          <h2 class="sec-h2">Common Bottlenecks &amp; TIMBERVIK Solutions</h2>
+        </div>
+        <p class="sec-sub">
+          How our rotor geometry, feeding hydraulics, and separation modules solve real site
+          constraints.
+        </p>
+      </div>
+
+      <div class="challenge-grid">
+        {
+          solution.challenges.map((item, idx) => (
+            <article class="challenge-row">
+              <div class="challenge-col">
+                <span class="mono ch-tag">CHALLENGE 0{idx + 1}</span>
+                <h3>{item.challenge}</h3>
+              </div>
+              <div class="solution-col">
+                <span class="mono sol-tag">ENGINEERING RESOLUTION</span>
+                <p>{item.solution}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">03 · Matched Machinery</span>
+          <h2 class="sec-h2">Recommended TIMBERVIK Series</h2>
+        </div>
+        <p class="sec-sub">
+          Inspect full model specification tables, detail close-ups, and free wear-parts kits on
+          each series page.
+        </p>
+      </div>
+
+      <div class="sol-series-grid">
+        {
+          recommendedSeries.map((series) => (
+            <article class="machine-cell">
+              <div>
+                <div class="m-head">
+                  <span class="m-code">{series.code}</span>
+                  <span class="m-flagship">{series.tierLabel}</span>
+                </div>
+                <div class="m-photo">
+                  <img
+                    src={withBase(series.mainImage.src)}
+                    width={series.mainImage.width}
+                    height={series.mainImage.height}
+                    alt={series.mainImage.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <h3 class="m-title">{series.shortName}</h3>
+                <p class="m-desc">{series.tagline}</p>
+              </div>
+
+              <div>
+                <table class="m-specs">
+                  <tbody>
+                    {series.keyMetrics.map((metric) => (
+                      <tr>
+                        <td>{metric.label}</td>
+                        <td>{metric.value}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <div class="m-foot">
+                  <a class="m-quote-btn" href={withBase(`/products/${series.slug}/`)}>
+                    View {series.code} Specs
+                  </a>
+                  <a
+                    class="btn-primary btn-sm"
+                    href={withBase(`/contact/?series=${series.slug}&solution=${solution.slug}`)}
+                  >
+                    Quote Series
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap solution-split">
+      <div>
+        <span class="sec-num">04 · Matched Auxiliaries &amp; Integration</span>
+        <h2 class="sec-h2">Recommended Line Auxiliaries</h2>
+        <p class="sol-split-lead">
+          All upstream conveyors, overband magnetic iron separators, cyclone dedusters, dryers,
+          and blade grinders can be matched and co-loaded in 20GP / 40HQ containers.
+        </p>
+        <ul class="eng-list">
+          {
+            solution.recommendedAuxiliaries.map((aux) => (
+              <li>{aux}</li>
+            ))
+          }
+        </ul>
+        <div class="sol-aux-actions">
+          <a class="btn-secondary" href={withBase('/products/auxiliaries/')}>
+            Explore All Turnkey Auxiliaries
+          </a>
+        </div>
+      </div>
+
+      <aside class="spec-callout">
+        <span class="sec-num">Engineering Notes</span>
+        <h3 class="callout-title">Plant &amp; Export Configuration</h3>
+        <ul class="eng-list">
+          {
+            solution.engineeringNotes.map((note) => (
+              <li>{note}</li>
+            ))
+          }
+        </ul>
+        <div class="callout-actions">
+          <a class="btn-primary btn-sm" href={withBase(rfqHref)}>
+            Configure This Solution
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">05 · Verified Field Deployments</span>
+          <h2 class="sec-h2">Real Installations &amp; Material Trials</h2>
+        </div>
+        <p class="sec-sub">
+          Browse all 27 field installations across 9 series in the <a class="inline-link" href={withBase('/cases/')}>Real Cases Library</a>.
+        </p>
+      </div>
+
+      <div class="cases-grid">
+        {
+          solutionCases.map((c, idx) => (
+            <article class="case-cell" data-reveal="wipe" style={`--reveal-delay: ${idx * 55}ms;`}>
+              <div class="case-photo">
+                <img
+                  src={withBase(c.image.src)}
+                  width={c.image.width}
+                  height={c.image.height}
+                  alt={c.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="case-body">
+                <span class="case-flow">{c.flowTag}</span>
+                <h4>{c.title}</h4>
+                <p>{c.summary}</p>
+                <div class="case-meta-line">
+                  <span class="mono">{c.locationContext}</span>
+                </div>
+                <div class="case-links">
+                  <a class="m-quote-btn" href={withBase(c.productUrl)}>
+                    {c.seriesCode} Series
+                  </a>
+                  <a
+                    class="btn-secondary btn-sm"
+                    href={withBase(`/contact/?series=${c.seriesSlug}&solution=${solution.slug}`)}
+                  >
+                    Request Similar Build
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <FaqAccordion
+        sectionNum="06 · Technical FAQ"
+        heading={`${solution.code} Engineering Questions`}
+        lead="Direct engineering answers on particle sizing, iron separation, axle options, and container shipment."
+        items={solution.faqs}
+        defaultOpenFirst={true}
+        idPrefix={`faq-${solution.slug}`}
+      />
+    </div>
+  </section>
+
+  <CatalogCtaBand
+    eyebrow={`${solution.code} · LINE QUOTATION`}
+    heading={`Configure Your ${solution.title} Line`}
+    lead="Send your feedstock species, moisture content, and hourly tonnage target. Our engineers prepare a matched flowsheet, power list, and container loading plan within 24–48 hours."
+    primaryLabel="Request Solution Quote"
+    primaryHref={rfqHref}
+  />
+</BaseLayout>
+
+<style>
+  .sol-hero-specs {
+    margin: 0;
+    border-top: 1px solid var(--grid-strong);
+  }
+
+  .sol-hero-spec {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--grid-line);
+    font-size: 13.5px;
+  }
+
+  .sol-hero-spec dt {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .sol-hero-spec dd {
+    margin: 0;
+    color: var(--graphite);
+  }
+
+  .sol-step-num {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    margin-bottom: 8px;
+  }
+
+  .sol-step-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .sol-step-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .challenge-grid {
+    border-top: 2px solid var(--graphite);
+    border-left: 1px solid var(--grid-line);
+    background: var(--white);
+  }
+
+  .challenge-row {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    border-bottom: 1px solid var(--grid-line);
+  }
+
+  .challenge-col,
+  .solution-col {
+    padding: 22px 24px;
+    border-right: 1px solid var(--grid-line);
+  }
+
+  .challenge-col {
+    background: var(--bone-soft);
+  }
+
+  .ch-tag,
+  .sol-tag {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .ch-tag {
+    color: var(--ink-muted);
+  }
+
+  .sol-tag {
+    color: var(--orange-ink);
+  }
+
+  .challenge-col h3 {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--graphite);
+  }
+
+  .solution-col p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+
+  .sol-series-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--grid-strong);
+    border-left: 1px solid var(--grid-line);
+  }
+
+  .sol-split-lead {
+    margin: 12px 0 20px;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+
+  .sol-aux-actions {
+    margin-top: 20px;
+  }
+
+  .callout-title {
+    margin: 0 0 14px;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .callout-actions {
+    margin-top: 18px;
+  }
+
+  .case-meta-line {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--grid-line);
+  }
+
+  .inline-link {
+    color: var(--orange-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1120px) {
+    .sol-series-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .challenge-row,
+    .sol-series-grid,
+    .sol-hero-spec {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sol-hero-spec {
+      gap: 4px;
+    }
+  }
+</style>

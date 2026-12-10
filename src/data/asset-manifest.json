@@ -1,0 +1,637 @@
+{
+  "generatedBy": "scripts/optimize-assets.mjs",
+  "totals": {
+    "count": 101,
+    "sourceBytes": 229151226,
+    "webpBytes": 18191168
+  },
+  "brandSvgs": [
+    {
+      "file": "primary-horizontal-light.svg",
+      "bytes": 2679,
+      "webSrc": "/images/brand/primary-horizontal-light.svg"
+    },
+    {
+      "file": "primary-horizontal-dark.svg",
+      "bytes": 2676,
+      "webSrc": "/images/brand/primary-horizontal-dark.svg"
+    },
+    {
+      "file": "icon-app-simplified.svg",
+      "bytes": 1202,
+      "webSrc": "/images/brand/icon-app-simplified.svg"
+    }
+  ],
+  "catalogPdf": {
+    "webSrc": "/downloads/timbervik-catalog-2026-en.pdf",
+    "bytes": 14393994
+  },
+  "assets": {
+    "cases/tv-ps/tv-ps-case-01-2k": {
+      "src": "/images/cases/tv-ps/tv-ps-case-01-2k.webp",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 545486
+    },
+    "cases/tv-ps/tv-ps-case-02-2k": {
+      "src": "/images/cases/tv-ps/tv-ps-case-02-2k.webp",
+      "width": 1600,
+      "height": 686,
+      "bytes": 258872
+    },
+    "cases/tv-ps/tv-ps-case-03-2k": {
+      "src": "/images/cases/tv-ps/tv-ps-case-03-2k.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 352460
+    },
+    "cases/tv-dc/tv-dc-case-01-2k": {
+      "src": "/images/cases/tv-dc/tv-dc-case-01-2k.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 227684
+    },
+    "cases/tv-dc/tv-dc-case-02-2k": {
+      "src": "/images/cases/tv-dc/tv-dc-case-02-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 260670
+    },
+    "cases/tv-dc/tv-dc-case-03-2k": {
+      "src": "/images/cases/tv-dc/tv-dc-case-03-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 242046
+    },
+    "cases/tv-pc/tv-pc-case-01-2k": {
+      "src": "/images/cases/tv-pc/tv-pc-case-01-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 235012
+    },
+    "cases/tv-pc/tv-pc-case-02-2k": {
+      "src": "/images/cases/tv-pc/tv-pc-case-02-2k.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 200938
+    },
+    "cases/tv-pc/tv-pc-case-03-2k": {
+      "src": "/images/cases/tv-pc/tv-pc-case-03-2k.webp",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 429296
+    },
+    "cases/tv-sr/tv-sr-case-01-2k": {
+      "src": "/images/cases/tv-sr/tv-sr-case-01-2k.webp",
+      "width": 1600,
+      "height": 686,
+      "bytes": 153732
+    },
+    "cases/tv-sr/tv-sr-case-02-2k": {
+      "src": "/images/cases/tv-sr/tv-sr-case-02-2k.webp",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 191012
+    },
+    "cases/tv-sr/tv-sr-case-03-2k": {
+      "src": "/images/cases/tv-sr/tv-sr-case-03-2k.webp",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 410882
+    },
+    "cases/tv-bc/tv-bc-case-01-2k": {
+      "src": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 533450
+    },
+    "cases/tv-bc/tv-bc-case-02-2k": {
+      "src": "/images/cases/tv-bc/tv-bc-case-02-2k.webp",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 539352
+    },
+    "cases/tv-bc/tv-bc-case-03-2k": {
+      "src": "/images/cases/tv-bc/tv-bc-case-03-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 349854
+    },
+    "cases/tv-wc/tv-wc-case-01-2k": {
+      "src": "/images/cases/tv-wc/tv-wc-case-01-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 144340
+    },
+    "cases/tv-wc/tv-wc-case-02-2k": {
+      "src": "/images/cases/tv-wc/tv-wc-case-02-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 154530
+    },
+    "cases/tv-wc/tv-wc-case-03-2k": {
+      "src": "/images/cases/tv-wc/tv-wc-case-03-2k.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 275308
+    },
+    "cases/tv-ws/tv-ws-case-01-2k": {
+      "src": "/images/cases/tv-ws/tv-ws-case-01-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 236330
+    },
+    "cases/tv-ws/tv-ws-case-02-2k": {
+      "src": "/images/cases/tv-ws/tv-ws-case-02-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 241828
+    },
+    "cases/tv-ws/tv-ws-case-03-2k": {
+      "src": "/images/cases/tv-ws/tv-ws-case-03-2k.webp",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 291188
+    },
+    "cases/tv-pto/tv-pto-case-01-2k": {
+      "src": "/images/cases/tv-pto/tv-pto-case-01-2k.webp",
+      "width": 1600,
+      "height": 1280,
+      "bytes": 556798
+    },
+    "cases/tv-pto/tv-pto-case-02-2k": {
+      "src": "/images/cases/tv-pto/tv-pto-case-02-2k.webp",
+      "width": 1600,
+      "height": 1280,
+      "bytes": 471208
+    },
+    "cases/tv-pto/tv-pto-case-03-2k": {
+      "src": "/images/cases/tv-pto/tv-pto-case-03-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 545778
+    },
+    "cases/tv-mc/tv-mc-case-01-2k": {
+      "src": "/images/cases/tv-mc/tv-mc-case-01-2k.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 595810
+    },
+    "cases/tv-mc/tv-mc-case-02-2k": {
+      "src": "/images/cases/tv-mc/tv-mc-case-02-2k.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 326288
+    },
+    "cases/tv-mc/tv-mc-case-03-2k": {
+      "src": "/images/cases/tv-mc/tv-mc-case-03-2k.webp",
+      "width": 1600,
+      "height": 1600,
+      "bytes": 399708
+    },
+    "products/tv-ps/tv-ps-cutout": {
+      "src": "/images/products/tv-ps/tv-ps-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 74584
+    },
+    "products/tv-ps/tv-ps-detail-01-chain-conveyor-roller": {
+      "src": "/images/products/tv-ps/tv-ps-detail-01-chain-conveyor-roller.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 175146
+    },
+    "products/tv-ps/tv-ps-detail-02-overband-magnet": {
+      "src": "/images/products/tv-ps/tv-ps-detail-02-overband-magnet.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 115804
+    },
+    "products/tv-ps/tv-ps-detail-03-heavy-drive-inspection": {
+      "src": "/images/products/tv-ps/tv-ps-detail-03-heavy-drive-inspection.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 148624
+    },
+    "products/tv-ps/tv-ps-detail-04-shredded-fuel-chips": {
+      "src": "/images/products/tv-ps/tv-ps-detail-04-shredded-fuel-chips.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 304172
+    },
+    "products/tv-ps/tv-ps-white-4x3-2k": {
+      "src": "/images/products/tv-ps/tv-ps-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 40058
+    },
+    "products/tv-dc/tv-dc-cutout": {
+      "src": "/images/products/tv-dc/tv-dc-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 83074
+    },
+    "products/tv-dc/tv-dc-detail-01-dual-press-rollers": {
+      "src": "/images/products/tv-dc/tv-dc-detail-01-dual-press-rollers.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 121158
+    },
+    "products/tv-dc/tv-dc-detail-02-staggered-drum-rotor": {
+      "src": "/images/products/tv-dc/tv-dc-detail-02-staggered-drum-rotor.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 108756
+    },
+    "products/tv-dc/tv-dc-detail-03-hydraulic-drive-station": {
+      "src": "/images/products/tv-dc/tv-dc-detail-03-hydraulic-drive-station.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 122754
+    },
+    "products/tv-dc/tv-dc-detail-04-industrial-wood-chips": {
+      "src": "/images/products/tv-dc/tv-dc-detail-04-industrial-wood-chips.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 395420
+    },
+    "products/tv-dc/tv-dc-white-4x3-2k": {
+      "src": "/images/products/tv-dc/tv-dc-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 53922
+    },
+    "products/tv-pc/tv-pc-cutout": {
+      "src": "/images/products/tv-pc/tv-pc-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 82434
+    },
+    "products/tv-pc/tv-pc-detail-01-open-radial-disc": {
+      "src": "/images/products/tv-pc/tv-pc-detail-01-open-radial-disc.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 139028
+    },
+    "products/tv-pc/tv-pc-detail-02-knife-cassette": {
+      "src": "/images/products/tv-pc/tv-pc-detail-02-knife-cassette.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 47924
+    },
+    "products/tv-pc/tv-pc-detail-03-spout-bearing-housing": {
+      "src": "/images/products/tv-pc/tv-pc-detail-03-spout-bearing-housing.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 76296
+    },
+    "products/tv-pc/tv-pc-detail-04-pulp-grade-chips": {
+      "src": "/images/products/tv-pc/tv-pc-detail-04-pulp-grade-chips.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 223776
+    },
+    "products/tv-pc/tv-pc-white-4x3-2k": {
+      "src": "/images/products/tv-pc/tv-pc-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 52284
+    },
+    "products/tv-sr/tv-sr-cutout": {
+      "src": "/images/products/tv-sr/tv-sr-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 102042
+    },
+    "products/tv-sr/tv-sr-detail-01-alloy-claw-blades": {
+      "src": "/images/products/tv-sr/tv-sr-detail-01-alloy-claw-blades.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 146692
+    },
+    "products/tv-sr/tv-sr-detail-02-dual-shaft-rotors": {
+      "src": "/images/products/tv-sr/tv-sr-detail-02-dual-shaft-rotors.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 199138
+    },
+    "products/tv-sr/tv-sr-detail-03-bolted-cutting-chamber": {
+      "src": "/images/products/tv-sr/tv-sr-detail-03-bolted-cutting-chamber.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 225202
+    },
+    "products/tv-sr/tv-sr-detail-04-dual-gearbox-control": {
+      "src": "/images/products/tv-sr/tv-sr-detail-04-dual-gearbox-control.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 112654
+    },
+    "products/tv-sr/tv-sr-white-4x3-2k": {
+      "src": "/images/products/tv-sr/tv-sr-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 53882
+    },
+    "products/tv-bc/tv-bc-cutout": {
+      "src": "/images/products/tv-bc/tv-bc-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 81234
+    },
+    "products/tv-bc/tv-bc-detail-01-feed-safety": {
+      "src": "/images/products/tv-bc/tv-bc-detail-01-feed-safety.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 144504
+    },
+    "products/tv-bc/tv-bc-detail-02-chute-build": {
+      "src": "/images/products/tv-bc/tv-bc-detail-02-chute-build.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 113912
+    },
+    "products/tv-bc/tv-bc-detail-03-engine-service": {
+      "src": "/images/products/tv-bc/tv-bc-detail-03-engine-service.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 188684
+    },
+    "products/tv-bc/tv-bc-detail-04-output-chips": {
+      "src": "/images/products/tv-bc/tv-bc-detail-04-output-chips.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 271070
+    },
+    "products/tv-bc/tv-bc-white-4x3-2k": {
+      "src": "/images/products/tv-bc/tv-bc-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 49312
+    },
+    "products/tv-wc/tv-wc-cutout": {
+      "src": "/images/products/tv-wc/tv-wc-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 97842
+    },
+    "products/tv-wc/tv-wc-detail-01-hammer-rotor-chamber": {
+      "src": "/images/products/tv-wc/tv-wc-detail-01-hammer-rotor-chamber.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 113374
+    },
+    "products/tv-wc/tv-wc-detail-02-dual-screen-clamps": {
+      "src": "/images/products/tv-wc/tv-wc-detail-02-dual-screen-clamps.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 146160
+    },
+    "products/tv-wc/tv-wc-detail-03-impeller-feeder-drive": {
+      "src": "/images/products/tv-wc/tv-wc-detail-03-impeller-feeder-drive.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 113936
+    },
+    "products/tv-wc/tv-wc-detail-04-fine-sawdust-output": {
+      "src": "/images/products/tv-wc/tv-wc-detail-04-fine-sawdust-output.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 328568
+    },
+    "products/tv-wc/tv-wc-white-4x3-2k": {
+      "src": "/images/products/tv-wc/tv-wc-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 59632
+    },
+    "products/tv-ws/tv-ws-cutout": {
+      "src": "/images/products/tv-ws/tv-ws-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 78782
+    },
+    "products/tv-ws/tv-ws-detail-01-helical-planer-knives": {
+      "src": "/images/products/tv-ws/tv-ws-detail-01-helical-planer-knives.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 283108
+    },
+    "products/tv-ws/tv-ws-detail-02-thickness-adjust-bearing": {
+      "src": "/images/products/tv-ws/tv-ws-detail-02-thickness-adjust-bearing.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 198628
+    },
+    "products/tv-ws/tv-ws-detail-03-pneumatic-press-control": {
+      "src": "/images/products/tv-ws/tv-ws-detail-03-pneumatic-press-control.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 112128
+    },
+    "products/tv-ws/tv-ws-detail-04-curled-wood-shavings": {
+      "src": "/images/products/tv-ws/tv-ws-detail-04-curled-wood-shavings.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 128480
+    },
+    "products/tv-ws/tv-ws-white-4x3-2k": {
+      "src": "/images/products/tv-ws/tv-ws-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 37472
+    },
+    "products/tv-pto/tv-pto-cutout": {
+      "src": "/images/products/tv-pto/tv-pto-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 71428
+    },
+    "products/tv-pto/tv-pto-detail-01-hydraulic-feed-roller": {
+      "src": "/images/products/tv-pto/tv-pto-detail-01-hydraulic-feed-roller.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 131272
+    },
+    "products/tv-pto/tv-pto-detail-02-hydraulic-valves-springs": {
+      "src": "/images/products/tv-pto/tv-pto-detail-02-hydraulic-valves-springs.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 146668
+    },
+    "products/tv-pto/tv-pto-detail-03-flywheel-blades-kit": {
+      "src": "/images/products/tv-pto/tv-pto-detail-03-flywheel-blades-kit.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 37038
+    },
+    "products/tv-pto/tv-pto-detail-04-three-point-pto-shaft": {
+      "src": "/images/products/tv-pto/tv-pto-detail-04-three-point-pto-shaft.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 116518
+    },
+    "products/tv-pto/tv-pto-white-4x3-2k": {
+      "src": "/images/products/tv-pto/tv-pto-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 44728
+    },
+    "products/tv-mc/tv-mc-cutout": {
+      "src": "/images/products/tv-mc/tv-mc-cutout.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 89698
+    },
+    "products/tv-mc/tv-mc-detail-01-drum-rotor-blades": {
+      "src": "/images/products/tv-mc/tv-mc-detail-01-drum-rotor-blades.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 126654
+    },
+    "products/tv-mc/tv-mc-detail-02-feed-safety-bar": {
+      "src": "/images/products/tv-mc/tv-mc-detail-02-feed-safety-bar.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 150304
+    },
+    "products/tv-mc/tv-mc-detail-03-engine-electric-start": {
+      "src": "/images/products/tv-mc/tv-mc-detail-03-engine-electric-start.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 118480
+    },
+    "products/tv-mc/tv-mc-detail-04-output-mulch": {
+      "src": "/images/products/tv-mc/tv-mc-detail-04-output-mulch.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 330822
+    },
+    "products/tv-mc/tv-mc-white-4x3-2k": {
+      "src": "/images/products/tv-mc/tv-mc-white-4x3-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 55794
+    },
+    "shipping/ship-04-2k": {
+      "src": "/images/shipping/ship-04-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 107130
+    },
+    "shipping/ship-02-2k": {
+      "src": "/images/shipping/ship-02-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 100516
+    },
+    "shipping/ship-07-2k": {
+      "src": "/images/shipping/ship-07-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 156964
+    },
+    "shipping/ship-05-2k": {
+      "src": "/images/shipping/ship-05-2k.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 114954
+    },
+    "shipping/ship-09-2k": {
+      "src": "/images/shipping/ship-09-2k.webp",
+      "width": 900,
+      "height": 1200,
+      "bytes": 224668
+    },
+    "factory/aerial-campus-east": {
+      "src": "/images/factory/aerial-campus-east.webp",
+      "width": 1200,
+      "height": 662,
+      "bytes": 127506
+    },
+    "factory/aerial-campus-west": {
+      "src": "/images/factory/aerial-campus-west.webp",
+      "width": 1200,
+      "height": 662,
+      "bytes": 174876
+    },
+    "factory/workshop-serial-assembly": {
+      "src": "/images/factory/workshop-serial-assembly.webp",
+      "width": 1200,
+      "height": 900,
+      "bytes": 114450
+    },
+    "factory/workshop-load-qc": {
+      "src": "/images/factory/workshop-load-qc.webp",
+      "width": 1200,
+      "height": 675,
+      "bytes": 130728
+    },
+    "honors/cert-iso9001": {
+      "src": "/images/honors/cert-iso9001.webp",
+      "width": 556,
+      "height": 788,
+      "bytes": 33754
+    },
+    "honors/cert-iso14001": {
+      "src": "/images/honors/cert-iso14001.webp",
+      "width": 556,
+      "height": 788,
+      "bytes": 35720
+    },
+    "honors/cert-iso45001": {
+      "src": "/images/honors/cert-iso45001.webp",
+      "width": 556,
+      "height": 788,
+      "bytes": 37536
+    },
+    "honors/plaque-1999-moa-tqm": {
+      "src": "/images/honors/plaque-1999-moa-tqm.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 83024
+    },
+    "honors/plaque-1994-quality": {
+      "src": "/images/honors/plaque-1994-quality.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 82328
+    },
+    "honors/plaque-1999-quality": {
+      "src": "/images/honors/plaque-1999-quality.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 52622
+    },
+    "honors/plaque-1993-top100": {
+      "src": "/images/honors/plaque-1993-top100.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 56002
+    },
+    "honors/plaque-1987-contract": {
+      "src": "/images/honors/plaque-1987-contract.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 48026
+    },
+    "honors/plaque-1993-taxpayer": {
+      "src": "/images/honors/plaque-1993-taxpayer.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 71180
+    },
+    "honors/plaque-1999-advanced": {
+      "src": "/images/honors/plaque-1999-advanced.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 38158
+    },
+    "honors/plaque-key-protected": {
+      "src": "/images/honors/plaque-key-protected.webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 60112
+    }
+  }
+}

@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CatalogCtaBand from '../components/CatalogCtaBand.astro';
+import { REAL_CASES } from '../data/cases';
+import { PRODUCT_SERIES } from '../data/products';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  withBase,
+  type BreadcrumbItem,
+} from '../lib/seo';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Real Cases' },
+];
+
+const seriesFilters = PRODUCT_SERIES.map((series) => ({
+  slug: series.slug,
+  code: series.code,
+  shortName: series.shortName,
+  count: REAL_CASES.filter((c) => c.seriesSlug === series.slug).length,
+}));
+
+const pageTitle = '27 Verified Field Cases Across 9 Machine Series | TIMBERVIK';
+const pageDescription =
+  'Inspect 27 real field deployments and live factory material trials across all 9 TIMBERVIK series: TV-PS, TV-DC, TV-PC, TV-SR, TV-BC, TV-WC, TV-WS, TV-PTO, and TV-MC.';
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: buildCanonicalUrl('/cases/', Astro.site),
+  isPartOf: {
+    '@type': 'WebSite',
+    name: SITE_CONTACT.legalName,
+    url: buildCanonicalUrl('/', Astro.site),
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: REAL_CASES.length,
+    itemListElement: REAL_CASES.map((c, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: c.title,
+      url: buildCanonicalUrl(c.productUrl, Astro.site),
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/cases/"
+  activeNav="cases"
+  jsonLd={[breadcrumbJsonLd, collectionJsonLd]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="page-header">
+    <div class="wrap page-header-inner">
+      <div>
+        <span class="sec-num">FIELD LIBRARY · 9 SERIES × 3 REAL CASES</span>
+        <h1 class="page-title">
+          <span class="mono" data-count-to="27">27</span> Verified Field Cases &amp; Material Trials
+        </h1>
+        <p class="page-lead">
+          Every TIMBERVIK machine series is backed by documented field installations and archived
+          pre-shipment live-timber tests. Filter by series below to review raw feedstock, target
+          output, and operating site conditions.
+        </p>
+      </div>
+      <div class="page-header-actions">
+        <a class="btn-primary" href={withBase('/contact/')}>Request Sample Trial Video</a>
+        <a class="btn-secondary" href={withBase('/products/')}>Browse All 9 Series</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="filter-bar">
+        <div class="filter-tabs" role="group" aria-label="Filter real cases by machine series">
+          <button
+            type="button"
+            class="filter-tab active"
+            data-filter-series="all"
+            aria-pressed="true"
+          >
+            All ({REAL_CASES.length})
+          </button>
+          {
+            seriesFilters.map((item) => (
+              <button
+                type="button"
+                class="filter-tab"
+                data-filter-series={item.slug}
+                aria-pressed="false"
+              >
+                {item.code} ({item.count})
+              </button>
+            ))
+          }
+        </div>
+        <div class="filter-count" id="casesFilterCount" aria-live="polite">
+          Showing {REAL_CASES.length} of {REAL_CASES.length} Real Cases
+        </div>
+      </div>
+
+      <div class="cases-grid" id="casesLibraryGrid">
+        {
+          REAL_CASES.map((c, idx) => (
+            <article class="case-cell" data-series={c.seriesSlug}>
+              <div class="case-photo">
+                <img
+                  src={withBase(c.image.src)}
+                  width={c.image.width}
+                  height={c.image.height}
+                  alt={c.image.alt}
+                  loading={idx < 3 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </div>
+              <div class="case-body">
+                <div class="case-badge-row">
+                  <span class="mono case-series-badge">{c.seriesCode}</span>
+                  <span class="mono case-app-tag">{c.applicationTag}</span>
+                </div>
+                <span class="case-flow">{c.flowTag}</span>
+                <h4>{c.title}</h4>
+                <p>{c.summary}</p>
+
+                <dl class="case-specs">
+                  <div>
+                    <dt>Feedstock</dt>
+                    <dd>{c.feedstock}</dd>
+                  </div>
+                  <div>
+                    <dt>Output</dt>
+                    <dd>{c.output}</dd>
+                  </div>
+                  <div>
+                    <dt>Site</dt>
+                    <dd>{c.locationContext}</dd>
+                  </div>
+                </dl>
+
+                <div class="case-card-actions">
+                  <a class="m-quote-btn" href={withBase(c.productUrl)}>
+                    View {c.seriesCode}
+                  </a>
+                  <a
+                    class="btn-primary btn-sm"
+                    href={withBase(`/contact/?series=${c.seriesSlug}`)}
+                  >
+                    Request Similar Build
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CatalogCtaBand
+    eyebrow="LIVE SAMPLE TESTING & VIDEO AUDIT"
+    heading="Need Test Footage on Your Local Timber Species?"
+    lead="Send your log diameter, pallet specs, or tropical brush moisture level. We share matching factory trial videos or schedule a live WhatsApp/Zoom test run."
+    primaryLabel="Request Test Video or Quote"
+    primaryHref="/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .case-cell[hidden] {
+    display: none;
+  }
+
+  .case-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--grid-line);
+  }
+
+  .case-series-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--white);
+    background: var(--graphite);
+    padding: 2px 7px;
+  }
+
+  .case-app-tag {
+    font-size: 11px;
+    color: var(--ink-muted);
+    text-align: right;
+  }
+
+  .case-specs {
+    margin: 6px 0 0;
+    border-top: 1px solid var(--grid-line);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+  }
+
+  .case-specs div {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .case-specs dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .case-specs dd {
+    margin: 0;
+    color: var(--graphite);
+  }
+
+  .case-card-actions {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--grid-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+</style>

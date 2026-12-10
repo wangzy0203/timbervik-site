@@ -1,0 +1,902 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import CatalogCtaBand from '../../components/CatalogCtaBand.astro';
+import { PRODUCT_SERIES } from '../../data/products';
+import { getCasesBySeries } from '../../data/cases';
+import type { ProductSeries } from '../../data/types';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildProductJsonLd,
+  withBase,
+} from '../../lib/seo';
+
+export function getStaticPaths() {
+  return PRODUCT_SERIES.map((series) => ({
+    params: { slug: series.slug },
+    props: { series },
+  }));
+}
+
+interface Props {
+  series: ProductSeries;
+}
+
+const { series } = Astro.props;
+const seriesCases = getCasesBySeries(series.slug);
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products/' },
+  { label: `${series.code} ${series.shortName}` },
+];
+
+const tableColumns = series.specColumns.map((label, idx) => ({
+  key: `col_${idx}`,
+  label,
+  mono: idx === 2 || idx === 3,
+}));
+
+const tableRows = series.specRows.map((row) =>
+  Object.fromEntries(
+    series.specColumns.map((_, idx) => [`col_${idx}`, row[idx] ?? '—'])
+  )
+);
+
+const productImages = [
+  series.mainImage.src,
+  ...(series.cutoutImage ? [series.cutoutImage.src] : []),
+  ...series.details.map((d) => d.image.src),
+];
+
+const productJsonLd = buildProductJsonLd(
+  {
+    name: `TIMBERVIK ${series.code} ${series.name}`,
+    sku: series.code,
+    description: series.seo.description,
+    url: `/products/${series.slug}/`,
+    category: `Wood Processing Machinery > ${series.tierLabel}`,
+    images: productImages,
+    additionalProperty: [
+      { name: 'Flagship Model', value: series.flagshipModel },
+      { name: 'Max Feed / Diameter', value: series.maxDiameterOrFeed },
+      { name: 'Hourly Capacity', value: series.hourlyCapacity },
+      { name: 'Power Range', value: series.powerRange },
+      { name: 'Target Output', value: series.outputSpec },
+      { name: 'Free First Wear-Parts Kit', value: series.freeWearParts.summary },
+    ],
+  },
+  Astro.site
+);
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs, Astro.site),
+  productJsonLd,
+  buildFaqJsonLd(series.faqs),
+];
+
+const isBcSeries = series.slug === 'tv-bc';
+---
+
+<BaseLayout
+  title={series.seo.title}
+  description={series.seo.description}
+  canonicalPath={`/products/${series.slug}/`}
+  ogImage={series.mainImage.src}
+  activeNav="products"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- 1. SERIES HERO -->
+  <section class="series-hero">
+    <div class="wrap series-hero-grid">
+      <div class="series-hero-left">
+        <div>
+          <div class="series-meta-badges">
+            <span class="badge-code mono">{series.code}</span>
+            <span class="badge-tier mono">{series.tierLabel}</span>
+            <span class="badge-flagship mono">Flagship: {series.flagshipModel}</span>
+          </div>
+          <span class="hero-eyebrow series-eyebrow">{series.eyebrow}</span>
+          <h1 class="series-title">{series.code} {series.name}</h1>
+          <p class="series-tagline">{series.tagline}</p>
+          <p class="series-summary">{series.summary}</p>
+
+          <div class="series-tags" aria-label="Compatible feedstocks and drive options">
+            {series.feedstockTags.map((tag) => <span class="spec-pill mono">{tag}</span>)}
+            {series.powerTags.map((tag) => <span class="spec-pill pill-power mono">{tag}</span>)}
+          </div>
+
+          <div class="hero-actions series-actions">
+            <a class="btn-primary" href={withBase(`/contact/?series=${series.slug}`)}>
+              Request Quote for {series.code}
+            </a>
+            <a class="btn-secondary" href={withBase(SITE_CONTACT.catalogPath)} download>
+              Download {SITE_CONTACT.catalogLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="series-metrics-grid" aria-label="Core Engineering Metrics">
+          {
+            series.keyMetrics.map((metric) => (
+              <div class="series-metric-cell">
+                <span class="series-metric-label mono">{metric.label}</span>
+                <strong class="series-metric-value mono">{metric.value}</strong>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="series-hero-right">
+        <div class="series-stage">
+          {
+            series.cutoutImage && (
+              <div class="stage-view-tabs" role="tablist" aria-label="Machine visual mode">
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab active mono"
+                  aria-selected="true"
+                  data-stage-view="studio"
+                >
+                  4:3 Studio View
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="stage-tab mono"
+                  aria-selected="false"
+                  data-stage-view="cutout"
+                >
+                  Clean Cutout Profile
+                </button>
+              </div>
+            )
+          }
+
+          <div class="stage-frame" data-stage-panel="studio">
+            <img
+              src={withBase(series.mainImage.src)}
+              width={series.mainImage.width}
+              height={series.mainImage.height}
+              alt={series.mainImage.alt}
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+            />
+          </div>
+
+          {
+            series.cutoutImage && (
+              <div class="stage-frame stage-frame-cutout" data-stage-panel="cutout" hidden>
+                <img
+                  src={withBase(series.cutoutImage.src)}
+                  width={series.cutoutImage.width}
+                  height={series.cutoutImage.height}
+                  alt={series.cutoutImage.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )
+          }
+
+          <div class="hero-caption-bar">{series.heroCaption}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. THREE CORE ENGINEERING SELLING POINTS -->
+  <section class="selling-strip" aria-label="Core Engineering Advantages">
+    <div class="wrap">
+      <div class="selling-grid">
+        {
+          series.sellingPoints.map((point) => {
+            const parts = point.split('·');
+            const idxPart = parts.length > 1 ? parts[0].trim() : '';
+            const labelPart = parts.length > 1 ? parts.slice(1).join('·').trim() : point;
+            return (
+              <div class="selling-cell">
+                {idxPart && <span class="selling-idx mono">{idxPart}</span>}
+                <strong class="selling-label">{labelPart}</strong>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FOUR ENGINEERING DETAIL CLOSEUPS (DEEP GRAPHITE CHAMBER) -->
+  <section class="sec sec-dark sec-dark-ruler" id="engineering-details">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">01 · MECHANICAL SUB-ASSEMBLIES</span>
+          <h2 class="sec-h2">{series.code} Engineering Detail Close-Ups</h2>
+        </div>
+        <p class="sec-sub">
+          Inspect the core cutting rotor, feeding system, maintenance access, and finished material output before factory video acceptance.
+        </p>
+      </div>
+
+      <div class="inspect-grid">
+        {
+          series.details.map((detail) => (
+            <article class="inspect-cell">
+              <div class="inspect-img">
+                <img
+                  src={withBase(detail.image.src)}
+                  width={detail.image.width}
+                  height={detail.image.height}
+                  alt={detail.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="mono">
+                {series.code} · DETAIL {detail.index}
+              </span>
+              <h4>{detail.title}</h4>
+              <p class="detail-subtitle mono">{detail.subtitle}</p>
+              <p>{detail.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPLETE MODEL SPECIFICATION TABLE -->
+  <section class="sec" id="specifications">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">02 · MODEL PARAMETER MATRIX</span>
+          <h2 class="sec-h2">{series.code} Complete Technical Specifications</h2>
+        </div>
+        <p class="sec-sub">
+          Standard export models across the {series.code} range. Electrical cabinets, diesel emission packages, and feed conveyors are matched to local plant requirements.
+        </p>
+      </div>
+
+      <SpecTable
+        columns={tableColumns}
+        rows={tableRows}
+        caption={`${series.code} Series — ${series.specRows.length} Reference Models`}
+        footnote={series.specFootnote}
+      />
+    </div>
+  </section>
+
+  <!-- 5. EXPORT CONFIGURATION & FREE FIRST-SET WEAR PARTS -->
+  <section class="sec sec-bone" id="export-wear-parts">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">03 · EXPORT COMPLIANCE &amp; COMPLIMENTARY SPARES</span>
+          <h2 class="sec-h2">Export Build Configuration &amp; Free First Wear-Parts Kit</h2>
+        </div>
+        <p class="sec-sub">
+          Every {series.code} shipment includes a 12-month non-wear core warranty, tier-matched starter consumables, and sea-freight container optimization.
+        </p>
+      </div>
+
+      <div class="config-split">
+        <!-- Left: Free Wear Parts -->
+        <article class="config-card">
+          <div class="config-card-bar">
+            <span class="mono config-eyebrow">{series.freeWearParts.tierBadge}</span>
+            <h3>{series.freeWearParts.title}</h3>
+          </div>
+          <div class="config-card-body">
+            <p class="config-summary">{series.freeWearParts.summary}</p>
+            <ul class="eng-list">
+              {series.freeWearParts.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <div class="config-card-foot">
+              <a class="inline-link mono" href={withBase('/service/')}>
+                Full Warranty &amp; Spares Policy -&gt;
+              </a>
+              <a class="inline-link mono" href={withBase('/contact/?type=parts')}>
+                Order Bundled Spares -&gt;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right: Export Configuration -->
+        <article class="config-card">
+          <div class="config-card-bar config-card-bar-dark">
+            <span class="mono config-eyebrow-dark">EXPORT ENGINEERING OPTIONS</span>
+            <h3>Voltage, Emissions, Chassis &amp; 20GP / 40HQ Packing</h3>
+          </div>
+          <div class="config-card-body">
+            {
+              isBcSeries && (
+                <div class="chassis-callout">
+                  <span class="mono chassis-callout-lbl">CHASSIS &amp; TOWING SPECIFICATION</span>
+                  <strong>Off-road / yard-use towable standard; optional braked highway axle</strong>
+                </div>
+              )
+            }
+
+            <dl class="export-dl">
+              <div class="export-dl-row">
+                <dt class="mono">Electrical Standards</dt>
+                <dd>{series.exportConfig.voltageOptions.join(' | ')}</dd>
+              </div>
+              <div class="export-dl-row">
+                <dt class="mono">Drive &amp; Emissions</dt>
+                <dd>{series.exportConfig.emissionNotes}</dd>
+              </div>
+              <div class="export-dl-row">
+                <dt class="mono">Chassis &amp; Mounting</dt>
+                <dd>{series.exportConfig.chassisNotes}</dd>
+              </div>
+              <div class="export-dl-row">
+                <dt class="mono">20GP / 40HQ Loading</dt>
+                <dd>{series.exportConfig.containerLoading}</dd>
+              </div>
+            </dl>
+
+            <ul class="eng-list export-bullets">
+              {series.exportConfig.bulletPoints.map((bp) => <li>{bp}</li>)}
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REAL FIELD CASES FOR THIS SERIES -->
+  <section class="sec" id="field-cases">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">04 · VERIFIED OPERATING SITES ({seriesCases.length} CASES)</span>
+          <h2 class="sec-h2">{series.code} Real Field Deployments</h2>
+        </div>
+        <div class="sec-top-action">
+          <p class="sec-sub">
+            Live-material test videos are archived per serial number before crating; sample trials and WhatsApp/Zoom workshop audits are available on request.
+          </p>
+          <a class="inline-link mono" href={withBase('/cases/')}>
+            Browse All 27 Field Cases -&gt;
+          </a>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        {
+          seriesCases.map((item, idx) => (
+            <article class="case-cell" data-reveal="wipe" style={`--reveal-delay: ${idx * 55}ms;`}>
+              <div class="case-photo">
+                <img
+                  src={withBase(item.image.src)}
+                  width={item.image.width}
+                  height={item.image.height}
+                  alt={item.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="case-body">
+                <span class="case-flow">{item.flowTag}</span>
+                <h4>{item.title}</h4>
+                <p>{item.summary}</p>
+                <div class="case-meta mono">
+                  <span>{item.locationContext}</span>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SERIES-SPECIFIC GEO FAQ -->
+  <section class="sec sec-bone" id="faq">
+    <div class="wrap">
+      <FaqAccordion
+        items={series.faqs}
+        sectionNum="05 · TECHNICAL & EXPORT FAQ"
+        heading={`${series.code} Engineering & Compliance Questions`}
+        lead="Direct answers on sizing, electrical/emission configuration, container packing, and wear-parts maintenance."
+        defaultOpenFirst={true}
+        idPrefix={`faq-${series.slug}`}
+      />
+    </div>
+  </section>
+
+  <!-- 8. CROSS-NAVIGATION STRIP + BOTTOM CTA -->
+  <section class="related-strip" aria-label="Related Engineering Pages">
+    <div class="wrap related-strip-inner">
+      <a class="related-link-box" href={withBase('/products/auxiliaries/')}>
+        <span class="mono related-k">SYSTEM INTEGRATION</span>
+        <strong>Turnkey Line Auxiliaries (Conveyors, Magnets, Debarkers &amp; Balers) -&gt;</strong>
+      </a>
+      <a class="related-link-box" href={withBase('/service/')}>
+        <span class="mono related-k">AFTER-SALES &amp; SPARES</span>
+        <strong>12-Month Core Warranty, Free Kits &amp; DHL/FedEx Wear Parts -&gt;</strong>
+      </a>
+      <a class="related-link-box" href={withBase('/products/')}>
+        <span class="mono related-k">FULL CATALOG</span>
+        <strong>Compare All 9 TIMBERVIK Wood Processing Series -&gt;</strong>
+      </a>
+    </div>
+  </section>
+
+  <CatalogCtaBand
+    eyebrow={`${series.code} FACTORY QUOTATION DESK`}
+    heading={`Configure Your ${series.code} Build & Container Packing Plan`}
+    lead={`Share your timber diameter, moisture content, power voltage (${series.exportConfig.voltageOptions[0]}), and target throughput for a direct ${series.code} factory quotation.`}
+    primaryLabel={`Request Quote for ${series.code}`}
+    primaryHref={`/contact/?series=${series.slug}`}
+  />
+</BaseLayout>
+
+<style>
+  .series-hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--grid-strong);
+  }
+
+  .series-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    gap: 36px;
+    align-items: start;
+    padding-block: 40px;
+  }
+
+  .series-hero-left {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  .series-meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge-code {
+    background: var(--graphite);
+    color: var(--white);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .badge-tier {
+    background: var(--bone);
+    color: var(--orange-ink);
+    border: 1px solid var(--grid-line);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .badge-flagship {
+    background: var(--white);
+    color: var(--ink-muted);
+    border: 1px solid var(--grid-line);
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .series-eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .series-title {
+    margin: 0 0 12px;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    color: var(--graphite);
+  }
+
+  .series-tagline {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--graphite);
+    line-height: 1.5;
+  }
+
+  .series-summary {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    line-height: 1.58;
+  }
+
+  .series-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .spec-pill {
+    padding: 4px 9px;
+    border: 1px solid var(--grid-line);
+    background: var(--bone-soft);
+    font-size: 11.5px;
+    color: var(--graphite);
+  }
+
+  .pill-power {
+    background: var(--white);
+    color: var(--ink-muted);
+  }
+
+  .series-actions {
+    margin-bottom: 4px;
+  }
+
+  .series-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 2px solid var(--grid-strong);
+    border-left: 1px solid var(--grid-line);
+    background: var(--bone-soft);
+  }
+
+  .series-metric-cell {
+    padding: 13px 15px;
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .series-metric-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .series-metric-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .series-hero-right {
+    min-width: 0;
+  }
+
+  .series-stage {
+    border: 1px solid var(--grid-strong);
+    background: var(--white);
+  }
+
+  .stage-view-tabs {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-bottom: 1px solid var(--grid-line);
+    background: var(--bone-soft);
+  }
+
+  .stage-tab {
+    position: relative;
+    z-index: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 14px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-machined),
+      color var(--dur-fast) var(--ease-machined),
+      scale var(--dur-fast) var(--ease-machined);
+  }
+
+  .stage-tab.active {
+    background: var(--graphite);
+    color: var(--white);
+  }
+
+  .stage-view-tabs.has-sliding-pill.is-sliding .stage-tab.active {
+    background: transparent;
+    color: var(--white);
+  }
+
+  .stage-frame {
+    aspect-ratio: 4 / 3;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 16px;
+  }
+
+  .stage-frame-cutout {
+    background: var(--bone-soft);
+    padding: 24px;
+  }
+
+  .stage-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .selling-strip {
+    background: var(--bone-soft);
+    border-bottom: 1px solid var(--grid-line);
+  }
+
+  .selling-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-left: 1px solid var(--grid-line);
+  }
+
+  .selling-cell {
+    padding: 18px 20px;
+    border-right: 1px solid var(--grid-line);
+    background: var(--white);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .selling-idx {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    flex-shrink: 0;
+  }
+
+  .selling-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .detail-subtitle {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: var(--ink-on-dark);
+  }
+
+  .config-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .config-card {
+    background: var(--white);
+    border: 1px solid var(--grid-strong);
+  }
+
+  .config-card-bar {
+    padding: 16px 22px;
+    background: var(--bone-soft);
+    border-bottom: 1px solid var(--grid-line);
+  }
+
+  .config-card-bar-dark {
+    background: var(--graphite);
+    color: var(--white);
+    border-bottom-color: var(--util-border);
+  }
+
+  .config-eyebrow {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .config-eyebrow-dark {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--orange-on-dark);
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .config-card-bar h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .config-card-body {
+    padding: 22px;
+  }
+
+  .config-summary {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    line-height: 1.58;
+  }
+
+  .config-card-foot {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .chassis-callout {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    background: var(--bone-soft);
+    border-left: 3px solid var(--orange);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chassis-callout-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    letter-spacing: 0.06em;
+  }
+
+  .chassis-callout strong {
+    font-size: 14.5px;
+    color: var(--graphite);
+  }
+
+  .export-dl {
+    margin: 0 0 18px;
+    border-top: 1px solid var(--grid-line);
+  }
+
+  .export-dl-row {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    gap: 12px 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--grid-line);
+    font-size: 14px;
+  }
+
+  .export-dl-row dt {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .export-dl-row dd {
+    margin: 0;
+    color: var(--graphite);
+  }
+
+  .export-bullets {
+    margin-top: 6px;
+  }
+
+  .sec-top-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .inline-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .inline-link:hover {
+    color: var(--graphite);
+  }
+
+  .case-meta {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--grid-line);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .related-strip {
+    background: var(--white);
+    border-bottom: 1px solid var(--grid-line);
+  }
+
+  .related-strip-inner {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-left: 1px solid var(--grid-line);
+  }
+
+  .related-link-box {
+    padding: 20px 22px;
+    border-right: 1px solid var(--grid-line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: background var(--ease-fast);
+  }
+
+  .related-link-box:hover {
+    background: var(--bone-soft);
+  }
+
+  .related-k {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    letter-spacing: 0.06em;
+  }
+
+  .related-link-box strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--graphite);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1120px) {
+    .series-hero-grid,
+    .config-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .selling-grid,
+    .related-strip-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .selling-cell,
+    .related-link-box {
+      border-bottom: 1px solid var(--grid-line);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .series-hero-grid {
+      padding-block: 24px;
+      gap: 22px;
+    }
+
+    .series-metrics-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .export-dl-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>

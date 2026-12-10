@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  withBase,
+} from '../lib/seo';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Privacy Policy' },
+];
+
+const pageTitle = 'Privacy Policy — TIMBERVIK Wood Processing Machinery';
+const pageDescription =
+  'B2B inquiry privacy policy for TIMBERVIK Wood Processing Machinery (timbervik.com) covering RFQ data handling, retention, and non-resale commitments.';
+
+const jsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/privacy/"
+  jsonLd={jsonLd}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-header">
+    <div class="wrap page-header-inner">
+      <div>
+        <span class="hero-eyebrow">LEGAL &amp; B2B DATA GOVERNANCE · LAST UPDATED 2026</span>
+        <h1 class="page-title">Privacy Policy</h1>
+        <p class="page-lead">
+          How {SITE_CONTACT.legalName} collects, uses, and protects business contact and technical inquiry information submitted through {SITE_CONTACT.domainDisplay}.
+        </p>
+      </div>
+      <div class="page-header-actions">
+        <a class="btn-secondary" href={withBase('/terms/')}>Terms &amp; Disclaimer</a>
+        <a class="btn-secondary" href={withBase('/contact/')}>Contact Export Desk</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap prose-wrap">
+      <article class="prose-block">
+        <h2>1. Scope of This Policy</h2>
+        <p>
+          This Privacy Policy applies to business-to-business inquiries, quotation requests, catalog downloads, and direct communications initiated with {SITE_CONTACT.legalName} ({SITE_CONTACT.domainDisplay}) via our online RFQ forms, email ({SITE_CONTACT.email}), or official WhatsApp channel ({SITE_CONTACT.whatsappDisplay}).
+        </p>
+      </article>
+
+      <article class="prose-block">
+        <h2>2. Information Collected During Engineering Inquiries</h2>
+        <p>
+          When you submit a Request for Quotation (RFQ) or contact our engineering desk, we collect only the business and technical details you choose to provide:
+        </p>
+        <ul>
+          <li>Contact identity: name, company or dealership name, business email address, WhatsApp or telephone number, and country or destination port.</li>
+          <li>Technical project parameters: selected machinery series, customer role, raw timber feedstock and maximum feed diameter, target chip/sawdust/shaving specification, hourly throughput, and electrical voltage or diesel emission preference.</li>
+          <li>Optional project attachments: feedstock photos, workshop dimensions, or container loading notes sent directly to our export desk.</li>
+        </ul>
+      </article>
+
+      <article class="prose-block">
+        <h2>3. Purpose of Processing</h2>
+        <p>
+          We use submitted inquiry information strictly to perform B2B industrial equipment engineering and export trade support, including:
+        </p>
+        <ul>
+          <li>Preparing machine sizing recommendations, electrical/emission build configurations, and FOB or CIF quotations.</li>
+          <li>Calculating 20GP and 40HQ sea-container loading plans and export crating schedules.</li>
+          <li>Scheduling live workshop video audits, sample-material tests, or third-party SGS/BV pre-shipment inspections.</li>
+          <li>Providing 12-month non-wear core warranty assistance and genuine wear-parts fulfillment.</li>
+        </ul>
+      </article>
+
+      <article class="prose-block">
+        <h2>4. Strict No Third-Party Resale Policy</h2>
+        <p>
+          {SITE_CONTACT.legalName} does not sell, rent, trade, or distribute customer contact details or project specifications to third-party marketing brokers or unrelated companies. Inquiry details are shared externally only when necessary to execute your explicit shipment or inspection request (for example, with nominated freight forwarders, marine insurers, or SGS/BV inspection agencies during order fulfillment).
+        </p>
+      </article>
+
+      <article class="prose-block">
+        <h2>5. Browser Session Storage &amp; Minimal Tracking</h2>
+        <p>
+          When you submit our online RFQ form, your browser temporarily stores a local copy of your filled specification summary in <code>sessionStorage</code> solely to display your confirmation table and populate one-click WhatsApp and Email dispatch buttons on the confirmation page. Closing the browser tab clears <code>sessionStorage</code> automatically.
+        </p>
+      </article>
+
+      <article class="prose-block">
+        <h2>6. Data Retention, Access &amp; Deletion Requests</h2>
+        <p>
+          Commercial correspondence, quotations, and equipment serial-number records are retained as needed to support machine warranty coverage, repeat spare-parts orders, and export compliance archiving. You may request access to, correction of, or deletion of your inquiry records at any time by writing to{' '}
+          <a class="legal-link" href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a>.
+        </p>
+      </article>
+
+      <article class="prose-block">
+        <h2>7. Data Controller Contact</h2>
+        <p>
+          {SITE_CONTACT.legalName}<br />
+          {SITE_CONTACT.location}<br />
+          Email: <a class="legal-link" href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a><br />
+          WhatsApp: <a class="legal-link" href={SITE_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">{SITE_CONTACT.whatsappDisplay}</a><br />
+          Hours: {SITE_CONTACT.hours}
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-link {
+    color: var(--orange-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .prose-block code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--bone);
+    padding: 1px 5px;
+    color: var(--graphite);
+  }
+</style>

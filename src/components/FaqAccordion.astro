@@ -1,0 +1,75 @@
+---
+import type { FaqItem } from '../lib/seo';
+
+export interface Props {
+  items: FaqItem[];
+  sectionNum?: string;
+  heading?: string;
+  lead?: string;
+  defaultOpenFirst?: boolean;
+  idPrefix?: string;
+}
+
+const {
+  items,
+  sectionNum,
+  heading,
+  lead,
+  defaultOpenFirst = false,
+  idPrefix = 'faq',
+} = Astro.props;
+
+const safePrefix = idPrefix.replace(/[^a-zA-Z0-9_-]/g, '-');
+---
+
+{
+  (sectionNum || heading || lead) && (
+    <div class="sec-top">
+      <div>
+        {sectionNum && <span class="sec-num">{sectionNum}</span>}
+        {heading && <h2 class="sec-h2">{heading}</h2>}
+      </div>
+      {lead && <p class="sec-sub">{lead}</p>}
+    </div>
+  )
+}
+
+<div class="faq-list" data-reveal="fade">
+  {
+    items.map((item, idx) => {
+      const isOpen = defaultOpenFirst && idx === 0;
+      const triggerId = `${safePrefix}-trigger-${idx}`;
+      const panelId = `${safePrefix}-panel-${idx}`;
+      return (
+        <div class="faq-item" data-open={String(isOpen)}>
+          <h3 class="faq-q">
+            <button
+              type="button"
+              class="faq-trigger"
+              id={triggerId}
+              data-faq-trigger
+              aria-expanded={isOpen ? 'true' : 'false'}
+              aria-controls={panelId}
+            >
+              <span>{item.question}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+          </h3>
+          <div
+            class="faq-body"
+            id={panelId}
+            role="region"
+            aria-labelledby={triggerId}
+            inert={!isOpen ? true : undefined}
+          >
+            <div class="faq-body-inner">
+              <div class="faq-panel">
+                <p>{item.answer}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>

@@ -1,0 +1,100 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import {
+  SITE_CONTACT,
+  buildCanonicalUrl,
+  buildOgImageUrl,
+  buildOrganizationJsonLd,
+  withBase,
+} from '../lib/seo';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  activeNav?: 'products' | 'solutions' | 'cases' | 'about' | 'service' | 'dealers' | 'contact' | '';
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  noindex = false,
+  jsonLd,
+  activeNav = '',
+  bodyClass,
+} = Astro.props;
+
+const canonicalUrl = buildCanonicalUrl(canonicalPath ?? Astro.url.pathname, Astro.site);
+const ogImageUrl = buildOgImageUrl(ogImage, Astro.site);
+const faviconHref = withBase('/images/brand/icon-app-simplified.svg');
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const allSchemas = [buildOrganizationJsonLd(Astro.site), ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (function () {
+        try {
+          if (
+            !window.matchMedia ||
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ) {
+            document.documentElement.classList.add('tv-anim');
+          }
+        } catch (_e) {}
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONTACT.legalName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <ClientRouter />
+
+    {
+      allSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class={bodyClass || undefined}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <SiteHeader activeNav={activeNav} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <SiteFooter />
+    <div class="tv-notice" id="tvNoticeRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script>
+      import '../scripts/timbervik-motion';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thank-you/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /thank-you/
+
+Sitemap: https://www.timbervik.com/sitemap-index.xml

@@ -1,0 +1,381 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CatalogCtaBand from '../../components/CatalogCtaBand.astro';
+import { INDUSTRY_SOLUTIONS } from '../../data/solutions';
+import { PRODUCT_SERIES_MAP } from '../../data/products';
+import { getCasesByIds } from '../../data/cases';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  withBase,
+  type BreadcrumbItem,
+} from '../../lib/seo';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Solutions' },
+];
+
+const pageTitle = 'Industry Wood Processing & Biomass Solutions | TIMBERVIK';
+const pageDescription =
+  'Four core wood processing and biomass lines engineered by TIMBERVIK: biomass power and <= 5–6 mm wood pellet lines, nailed pallet recycling, municipal land clearing, and equine/poultry bedding & dealer wholesale.';
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
+
+const collectionJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: buildCanonicalUrl('/solutions/', Astro.site),
+  isPartOf: {
+    '@type': 'WebSite',
+    name: SITE_CONTACT.legalName,
+    url: buildCanonicalUrl('/', Astro.site),
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: INDUSTRY_SOLUTIONS.map((sol, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: sol.title,
+      url: buildCanonicalUrl(`/solutions/${sol.slug}/`, Astro.site),
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/solutions/"
+  activeNav="solutions"
+  jsonLd={[breadcrumbJsonLd, collectionJsonLd]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="page-header">
+    <div class="wrap page-header-inner">
+      <div>
+        <span class="sec-num">APPLICATIONS · 4 CORE ENGINEERING LINES</span>
+        <h1 class="page-title">Wood Processing &amp; Biomass Solutions</h1>
+        <p class="page-lead">
+          Select your raw feedstock and target particle specification—from &lt;= 5–6 mm wood
+          pellet sawdust and nail-free boiler fuel to wet tropical brush clearing and low-dust
+          curled animal bedding.
+        </p>
+      </div>
+      <div class="page-header-actions">
+        <a class="btn-primary" href={withBase('/contact/')}>Engineering Consultation</a>
+        <a class="btn-secondary" href={withBase(SITE_CONTACT.catalogPath)} download>
+          {SITE_CONTACT.catalogLabel}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">01 · Four Turnkey &amp; Fleet Verticals</span>
+          <h2 class="sec-h2">Process Architecture Matched to Feedstock</h2>
+        </div>
+        <p class="sec-sub">
+          Each solution page maps primary size reduction, magnetic iron separation, drying/screening,
+          and container loading configurations to verified machine series.
+        </p>
+      </div>
+
+      <div class="solution-grid">
+        {
+          INDUSTRY_SOLUTIONS.map((sol, idx) => {
+            const leadCase = getCasesByIds(sol.caseIds)[0];
+            return (
+              <article class="solution-card">
+                <div>
+                  <div class="sol-card-head">
+                    <span class="mono sol-code">{sol.code}</span>
+                    <span class="mono sol-tph">{sol.throughputRange}</span>
+                  </div>
+
+                  {
+                    leadCase && (
+                      <div class="sol-card-media">
+                        <img
+                          src={withBase(leadCase.image.src)}
+                          width={leadCase.image.width}
+                          height={leadCase.image.height}
+                          alt={leadCase.image.alt}
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      </div>
+                    )
+                  }
+
+                  <h3 class="sol-card-title">
+                    <a href={withBase(`/solutions/${sol.slug}/`)}>{sol.title}</a>
+                  </h3>
+                  <p class="sol-card-summary">{sol.summary}</p>
+
+                  <dl class="sol-meta-list">
+                    <div class="sol-meta-row">
+                      <dt>Target Buyers</dt>
+                      <dd>{sol.targetBuyers}</dd>
+                    </div>
+                    <div class="sol-meta-row">
+                      <dt>Feedstock Input</dt>
+                      <dd>{sol.feedstockInput}</dd>
+                    </div>
+                    <div class="sol-meta-row">
+                      <dt>Target Output</dt>
+                      <dd>{sol.targetOutput}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div class="sol-card-foot">
+                  <div class="sol-series-block">
+                    <span class="mono sol-series-lbl">Recommended Series</span>
+                    <div class="sol-series-chips">
+                      {
+                        sol.recommendedSeriesSlugs.map((seriesSlug) => {
+                          const series = PRODUCT_SERIES_MAP[seriesSlug];
+                          return (
+                            <a class="sol-chip" href={withBase(`/products/${series.slug}/`)}>
+                              <span class="mono">{series.code}</span>
+                              <span>{series.shortName}</span>
+                            </a>
+                          );
+                        })
+                      }
+                    </div>
+                  </div>
+
+                  <div class="sol-card-actions">
+                    <a class="btn-primary btn-sm" href={withBase(`/solutions/${sol.slug}/`)}>
+                      View Solution Architecture
+                    </a>
+                    <a
+                      class="btn-secondary btn-sm"
+                      href={withBase(`/contact/?solution=${sol.slug}`)}
+                    >
+                      Request Line Quote
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">02 · Turnkey Integration &amp; Custom Engineering</span>
+          <h2 class="sec-h2">Voltage, Emission &amp; Plant Layout Matching</h2>
+        </div>
+        <p class="sec-sub">
+          Every line is engineered to your site voltage (380V/50Hz, 480V/60Hz, 220V/60Hz),
+          feedstock moisture, and regional road or emission rules.
+        </p>
+      </div>
+
+      <div class="qc-table-grid">
+        <div class="qc-cell">
+          <span class="mono">01 · WOOD PELLET SPEC</span>
+          <h4>&lt;= 5–6 mm Wood Fiber</h4>
+          <p>
+            Teardrop hammer mills and 4–6 mm screens calibrated strictly for wood pellet ring dies,
+            separate from grain/forage feed lines.
+          </p>
+        </div>
+        <div class="qc-cell">
+          <span class="mono">02 · NAIL EXTRACTION</span>
+          <h4>Chain Apron + Magnet</h4>
+          <p>
+            Overband self-cleaning magnets and magnetic head pulleys strip pallet nails and tramp
+            iron ahead of boiler load-out.
+          </p>
+        </div>
+        <div class="qc-cell">
+          <span class="mono">03 · TROPICAL &amp; MUNICIPAL</span>
+          <h4>Anti-Wrap Dual Rollers</h4>
+          <p>
+            High-moisture oil palm fronds and green limbs shear cleanly; yard-tow or optional braked
+            highway axle and tracked chassis.
+          </p>
+        </div>
+        <div class="qc-cell">
+          <span class="mono">04 · DEALER MIXED LOADS</span>
+          <h4>20GP / 40HQ Cube Density</h4>
+          <p>
+            Flanged detachable chutes, foldable PTO hoppers, and stackable crates pair TV-MC and
+            emission-free TV-PTO lines.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CatalogCtaBand
+    eyebrow="ENGINEERING LINE CONSULTATION"
+    heading="Not Sure Which Machine Combination Fits Your Feedstock?"
+    lead="Share your raw material species, maximum diameter or pallet size, moisture range, and hourly tonnage. Factory engineers reply within 24–48 hours with a matched equipment flowsheet."
+    primaryLabel="Consult Factory Engineers"
+    primaryHref="/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .sol-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--grid-line);
+    margin-bottom: 16px;
+  }
+
+  .sol-code {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    letter-spacing: 0.06em;
+  }
+
+  .sol-tph {
+    font-size: 12px;
+    color: var(--graphite);
+    font-weight: 600;
+  }
+
+  .sol-card-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--graphite);
+    border: 1px solid var(--grid-line);
+    margin-bottom: 16px;
+  }
+
+  .sol-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sol-card-title {
+    margin: 0 0 10px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.28;
+    color: var(--graphite);
+  }
+
+  .sol-card-title a:hover {
+    color: var(--orange-ink);
+  }
+
+  .sol-card-summary {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.58;
+    color: var(--ink-muted);
+  }
+
+  .sol-meta-list {
+    margin: 0;
+    border-top: 1px solid var(--grid-line);
+  }
+
+  .sol-meta-row {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--grid-line);
+    font-size: 13.5px;
+  }
+
+  .sol-meta-row dt {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .sol-meta-row dd {
+    margin: 0;
+    color: var(--graphite);
+  }
+
+  .sol-card-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 6px;
+  }
+
+  .sol-series-lbl {
+    display: block;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .sol-series-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sol-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: var(--bone-soft);
+    border: 1px solid var(--grid-line);
+    font-size: 12.5px;
+    color: var(--graphite);
+    transition: border-color var(--ease-fast), background var(--ease-fast), color var(--ease-fast);
+  }
+
+  .sol-chip .mono {
+    font-weight: 600;
+    color: var(--orange-ink);
+    font-size: 12px;
+  }
+
+  .sol-chip:hover {
+    background: var(--graphite);
+    border-color: var(--graphite);
+    color: var(--white);
+  }
+
+  .sol-chip:hover .mono {
+    color: var(--orange-on-dark);
+  }
+
+  .sol-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 767px) {
+    .sol-meta-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>

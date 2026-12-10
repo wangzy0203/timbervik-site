@@ -1,0 +1,577 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import StaticHonorsWall from '../components/StaticHonorsWall.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CatalogCtaBand from '../components/CatalogCtaBand.astro';
+import {
+  ABOUT_FAQS,
+  ABOUT_OVERVIEW,
+  ABOUT_SEO,
+  ARCHIVAL_PLAQUES,
+  ISO_CERTIFICATES,
+  MANUFACTURING_KPIS,
+  MANUFACTURING_STANDARDS,
+  QC_STAGES,
+  SHIPPING_PHOTOS,
+} from '../data/about';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  withBase,
+  type BreadcrumbItem,
+} from '../lib/seo';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'About' },
+];
+
+const isoCertsForWall = ISO_CERTIFICATES.map((item) => ({
+  src: item.image.src,
+  width: item.image.width,
+  height: item.image.height,
+  title: item.label,
+  subtitle:
+    item.id === 'cert-iso9001'
+      ? 'Quality Management'
+      : item.id === 'cert-iso14001'
+        ? 'Environmental Mgmt'
+        : 'OH&S Management',
+  alt: item.image.alt,
+}));
+
+const plaquesForWall = ARCHIVAL_PLAQUES.map((item) => ({
+  src: item.image.src,
+  width: item.image.width,
+  height: item.image.height,
+  title: item.label,
+  year: item.year,
+  alt: item.image.alt,
+}));
+
+const landscapeShippingPhotos = SHIPPING_PHOTOS.filter((p) => p.aspectLabel === '4:3');
+const portraitShippingPhoto = SHIPPING_PHOTOS.find((p) => p.aspectLabel === '3:4');
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
+const faqJsonLd = buildFaqJsonLd(ABOUT_FAQS);
+---
+
+<BaseLayout
+  title={ABOUT_SEO.title}
+  description={ABOUT_SEO.description}
+  canonicalPath="/about/"
+  ogImage={ABOUT_OVERVIEW.campuses[0].image.src}
+  activeNav="about"
+  jsonLd={[breadcrumbJsonLd, faqJsonLd]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="page-header">
+    <div class="wrap page-header-inner">
+      <div>
+        <span class="sec-num">{ABOUT_OVERVIEW.eyebrow}</span>
+        <h1 class="page-title">{ABOUT_OVERVIEW.title}</h1>
+        <p class="page-lead">{ABOUT_OVERVIEW.intro}</p>
+      </div>
+      <div class="page-header-actions">
+        <a class="btn-primary" href={withBase('/contact/')}>Schedule Factory Video Audit</a>
+        <a class="btn-secondary" href={withBase(SITE_CONTACT.catalogPath)} download>
+          {SITE_CONTACT.catalogLabel}
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="mfg-layout">
+        <div>
+          <span class="sec-num">01 · Dual Production Campuses</span>
+          <h2 class="sec-h2">
+            <span class="mono" data-count-to="100000" data-count-comma="true" data-count-suffix=" m²">100,000 m²</span> Integrated Fabrication &amp; Assembly
+          </h2>
+          <p class="about-detail-copy">{ABOUT_OVERVIEW.detailParagraph}</p>
+
+          <div class="mfg-aerials">
+            {
+              ABOUT_OVERVIEW.campuses.map((campus, idx) => (
+                <figure class="mfg-img-box about-campus-fig" data-reveal="wipe" style={`--reveal-delay: ${idx * 70}ms;`}>
+                  <img
+                    src={withBase(campus.image.src)}
+                    width={campus.image.width}
+                    height={campus.image.height}
+                    alt={campus.image.alt}
+                    loading="eager"
+                    decoding="sync"
+                  />
+                  <figcaption class="mfg-img-cap">{campus.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="about-kpi-panel">
+          <span class="sec-num">Verified Factory Profile</span>
+          <h3 class="about-kpi-heading">Facility Scale &amp; Credentials</h3>
+          <table class="mfg-kpi-table">
+            <tbody>
+              {
+                MANUFACTURING_KPIS.map((kpi) => (
+                  <tr>
+                    <td>{kpi.label}</td>
+                    <td class="mono">
+                      {kpi.label === 'Production Footprint' ? (
+                        <>
+                          <span data-count-to="100000" data-count-comma="true" data-count-suffix=" m²">100,000 m²</span> (150 Mu · 2 Campuses)
+                        </>
+                      ) : kpi.label === 'Workforce & Engineering' ? (
+                        <>
+                          <span data-count-to="300" data-count-suffix="+">300+</span> Staff (&gt;20% R&amp;D &amp; Process Engineers)
+                        </>
+                      ) : kpi.label === 'Patents & Global Reach' ? (
+                        <>
+                          <span data-count-to="50" data-count-suffix="+">50+</span> Patents · Exported to 50+ Countries
+                        </>
+                      ) : (
+                        kpi.value
+                      )}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <div class="about-kpi-note">
+            <span class="mono">EXPORT LOCATION:</span> {SITE_CONTACT.location} · SGS / BV third-party
+            pre-shipment inspection ready.
+          </div>
+        </div>
+      </div>
+
+      <div class="workshop-proof-grid">
+        {
+          ABOUT_OVERVIEW.workshopProofs.map((proof, idx) => (
+            <figure class="workshop-proof-card" data-reveal="wipe" style={`--reveal-delay: ${idx * 70}ms;`}>
+              <div class="workshop-proof-media">
+                <img
+                  src={withBase(proof.image.src)}
+                  width={proof.image.width}
+                  height={proof.image.height}
+                  alt={proof.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="mfg-img-cap">{proof.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">02 · Engineering Standards &amp; Quality Protocol</span>
+          <h2 class="sec-h2">5 Manufacturing Standards &amp; 4-Stage QC</h2>
+        </div>
+        <p class="sec-sub">
+          Every rotor, weldment, and finished chipper follows documented traceability from laser
+          plate blanking through 100% live timber testing.
+        </p>
+      </div>
+
+      <div class="standards-grid">
+        {
+          MANUFACTURING_STANDARDS.map((std) => (
+            <article class="standard-cell">
+              <span class="mono standard-code">STANDARD {std.code}</span>
+              <h3>{std.title}</h3>
+              <p>{std.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="flow-track-block" data-flow-track>
+        <div class="flow-track-rail" aria-hidden="true">
+          <div class="flow-track-line">
+            <span class="flow-track-fill"></span>
+          </div>
+          {
+            QC_STAGES.map((stage) => (
+              <div class="flow-node">
+                <span class="flow-node-dot"></span>
+                <span class="flow-node-label">{stage.code}</span>
+              </div>
+            ))
+          }
+        </div>
+        <div class="qc-table-grid">
+          {
+            QC_STAGES.map((stage) => (
+              <div class="qc-cell">
+                <span class="mono">{stage.code}</span>
+                <h4>{stage.title}</h4>
+                <p>{stage.summary}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">03 · Export Dispatch &amp; Container Loading</span>
+          <h2 class="sec-h2">Real Machine Loading &amp; Fleet Dispatch</h2>
+        </div>
+        <p class="sec-sub">
+          Heavy flatbed loading, 20GP/40HQ container stuffing, serial batch queues, and palletized
+          dealer export preparation.
+        </p>
+      </div>
+
+      <div class="shipping-block shipping-block-dark">
+        <div class="shipping-bar">
+          <h3>4:3 Real Machine Export Dispatch Gallery</h3>
+          <span>OVERHEAD CRANE · 20GP / 40HQ CONTAINER · BATCH EXPORT QUEUE · PORT FLATBED</span>
+        </div>
+
+        <div class="delivery-strip">
+          {
+            landscapeShippingPhotos.map((photo, idx) => (
+              <figure class="del-box shipping-fig" data-reveal="wipe" style={`--reveal-delay: ${idx * 55}ms;`}>
+                <div class="del-photo">
+                  <img
+                    src={withBase(photo.image.src)}
+                    width={photo.image.width}
+                    height={photo.image.height}
+                    alt={photo.image.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="del-cap">
+                  <span class="ship-cap-badge">{photo.badge}</span>
+                  <strong>{photo.title}</strong>
+                  <span>{photo.caption}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        portraitShippingPhoto && (
+          <div class="shipping-dealer-split">
+            <figure class="shipping-portrait-card">
+              <div class="shipping-portrait-media">
+                <img
+                  src={withBase(portraitShippingPhoto.image.src)}
+                  width={portraitShippingPhoto.image.width}
+                  height={portraitShippingPhoto.image.height}
+                  alt={portraitShippingPhoto.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="del-cap">
+                <span class="ship-cap-badge">{portraitShippingPhoto.badge}</span>
+                <strong>{portraitShippingPhoto.title}</strong>
+                <span>{portraitShippingPhoto.caption}</span>
+              </figcaption>
+            </figure>
+
+            <div class="shipping-dealer-info">
+              <span class="sec-num">Export Packaging &amp; Documentation</span>
+              <h3>ISPM-15 Steel/Timber Crating &amp; Mixed-Container Dispatch</h3>
+              <p>
+                Compact units (TV-MC, TV-PTO, TV-WC420–800) ship strapped on reinforced pallets or
+                inside stackable steel-framed crates with bolted discharge chutes detached for
+                high-density 20GP and 40HQ container stuffing.
+              </p>
+              <ul class="eng-list">
+                <li>
+                  Full export clearance dossier: Commercial Invoice, Packing List, Bill of Lading,
+                  and Certificate of Origin.
+                </li>
+                <li>
+                  Live WhatsApp/Zoom loading verification and serialized nameplate photo log prior
+                  to container seal.
+                </li>
+                <li>
+                  Optional SGS or Bureau Veritas pre-shipment inspection at Xingyang, Zhengzhou
+                  campuses.
+                </li>
+              </ul>
+              <div class="shipping-dealer-actions">
+                <a class="btn-primary btn-sm" href={withBase('/dealers/')}>
+                  View 20GP / 40HQ Dealer Program
+                </a>
+                <a class="btn-secondary btn-sm" href={withBase('/contact/?role=dealer')}>
+                  Request Loading Plan
+                </a>
+              </div>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">04 · Certified Systems &amp; Archival Recognition</span>
+          <h2 class="sec-h2">ISO 9001 / 14001 / 45001 &amp; Quality Honors</h2>
+        </div>
+        <p class="sec-sub">
+          Static verification wall displaying active ISO management certificates and archival
+          industrial quality plaques.
+        </p>
+      </div>
+
+      <div data-reveal="fade">
+        <StaticHonorsWall isoCerts={isoCertsForWall} plaques={plaquesForWall} />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <FaqAccordion
+        sectionNum="05 · Factory & Audit FAQ"
+        heading="Inspection, Scale & Export Documentation"
+        lead="Common buyer questions regarding pre-shipment audits, production scale, and customs paperwork."
+        items={ABOUT_FAQS}
+        defaultOpenFirst={true}
+      />
+    </div>
+  </section>
+
+  <CatalogCtaBand
+    eyebrow="DIRECT FACTORY AUDIT & QUOTATION"
+    heading="Book a Live Workshop Video Tour or Request an Export Quotation"
+    lead="Verify fabrication bays, rotor balancing, and live timber trial units at our Xingyang, Zhengzhou campuses via WhatsApp/Zoom or request SGS/BV inspection coordination."
+    primaryLabel="Contact Export Engineering"
+    primaryHref="/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .about-detail-copy {
+    margin: 14px 0 24px;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--ink-muted);
+  }
+
+  .about-campus-fig {
+    margin: 0;
+  }
+
+  .about-kpi-panel {
+    background: var(--white);
+    border: 1px solid var(--grid-strong);
+    border-top: 2px solid var(--orange);
+    padding: 24px;
+  }
+
+  .about-kpi-heading {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .about-kpi-note {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--grid-line);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .workshop-proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--grid-strong);
+    border-left: 1px solid var(--grid-line);
+    background: var(--white);
+  }
+
+  .workshop-proof-card {
+    margin: 0;
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .workshop-proof-media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--graphite);
+  }
+
+  .workshop-proof-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-top: 1px solid var(--grid-strong);
+    border-left: 1px solid var(--grid-line);
+    background: var(--white);
+    margin-bottom: 28px;
+  }
+
+  .standard-cell {
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    padding: 20px 18px;
+  }
+
+  .standard-code {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    margin-bottom: 8px;
+  }
+
+  .standard-cell h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--graphite);
+    line-height: 1.3;
+  }
+
+  .standard-cell p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .shipping-fig {
+    margin: 0;
+  }
+
+  .ship-cap-badge {
+    display: block;
+    color: var(--orange-ink);
+    font-weight: 600;
+    font-size: 11px;
+    margin-bottom: 3px;
+  }
+
+  .shipping-block-dark .ship-cap-badge {
+    color: var(--orange-on-dark);
+  }
+
+  .shipping-block-dark .del-cap strong {
+    color: var(--white);
+  }
+
+  .del-cap strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--graphite);
+    margin-bottom: 4px;
+  }
+
+  .shipping-dealer-split {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    border: 1px solid var(--grid-strong);
+    background: var(--white);
+  }
+
+  .shipping-portrait-card {
+    margin: 0;
+    border-right: 1px solid var(--grid-line);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shipping-portrait-media {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--graphite);
+  }
+
+  .shipping-portrait-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .shipping-dealer-info {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .shipping-dealer-info h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .shipping-dealer-info p {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  .shipping-dealer-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 1120px) {
+    .standards-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .workshop-proof-grid,
+    .standards-grid,
+    .shipping-dealer-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .shipping-portrait-card {
+      border-right: none;
+      border-bottom: 1px solid var(--grid-line);
+    }
+
+    .shipping-dealer-info {
+      padding: 20px 18px;
+    }
+  }
+</style>

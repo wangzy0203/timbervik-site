@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_CONTACT, withBase } from '../lib/seo';
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Request Quote', href: '/contact/' },
+  { label: 'Inquiry Confirmation' },
+];
+
+const catalogHref = withBase(SITE_CONTACT.catalogPath);
+---
+
+<BaseLayout
+  title="RFQ Specification Logged — TIMBERVIK Engineering Desk"
+  description="Confirmation of your TIMBERVIK wood processing machinery engineering inquiry with direct WhatsApp and email dispatch options."
+  canonicalPath="/thank-you/"
+  noindex={true}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="page-header">
+    <div class="wrap page-header-inner">
+      <div>
+        <span class="hero-eyebrow">INQUIRY RECORDED · RESPONSE SLA 24–48 HOURS</span>
+        <h1 class="page-title">Engineering Specification Sheet Ready</h1>
+        <p class="page-lead" id="thankYouLead">
+          Your inquiry parameters have been prepared for the TIMBERVIK export engineering desk. For immediate engineering review, dispatch your formatted specification sheet via WhatsApp or Email below.
+        </p>
+      </div>
+      <div class="page-header-actions">
+        <a class="btn-secondary" href={catalogHref} download>
+          Download {SITE_CONTACT.catalogLabel}
+        </a>
+        <a class="btn-secondary" href={withBase('/contact/')}>
+          New Inquiry
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap ty-grid">
+      <!-- LEFT: SUMMARY TABLE -->
+      <div class="ty-main">
+        <div class="ty-ref-bar">
+          <span class="mono ty-ref-label">REFERENCE ID</span>
+          <strong class="mono ty-ref-code" id="tyRefId">TIMBERVIK-RFQ</strong>
+        </div>
+
+        <div class="ty-status-note" id="tyModeNote" role="status">
+          Click Send via WhatsApp or Send via Email to transmit your pre-formatted specification sheet directly to our engineers.
+        </div>
+
+        <div class="spec-table-wrap" id="tySummaryWrap" hidden>
+          <table class="eng-table">
+            <caption>Submitted Engineering Parameters</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Submitted Value</th>
+              </tr>
+            </thead>
+            <tbody id="tySummaryBody"></tbody>
+          </table>
+        </div>
+
+        <div class="ty-empty-box" id="tyEmptyBox">
+          <h2>No Recent Specification Sheet Found in This Browser Session</h2>
+          <p>
+            If you navigated directly to this page or cleared session storage, you can complete a structured specification sheet on the RFQ page or contact our export desk directly below.
+          </p>
+          <div class="ty-empty-actions">
+            <a class="btn-primary" href={withBase('/contact/')}>Open Engineering RFQ Form</a>
+            <a class="btn-secondary" href={withBase('/products/')}>Browse All 9 Series</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: ONE-CLICK DISPATCH & RESOURCES -->
+      <aside class="ty-sidebar" aria-label="Direct Dispatch Actions">
+        <div class="dispatch-card">
+          <div class="dispatch-card-bar">
+            <span class="mono dispatch-eyebrow">ONE-CLICK SPECIFICATION DISPATCH</span>
+            <h2>Send Directly to Engineering Desk</h2>
+          </div>
+          <div class="dispatch-card-body">
+            <p class="dispatch-copy">
+              Both buttons below carry your filled machine series, raw material, capacity, voltage, and destination port directly to TIMBERVIK engineers.
+            </p>
+            <div class="dispatch-actions">
+              <a
+                class="btn-primary dispatch-btn"
+                id="tyWhatsappBtn"
+                href={SITE_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send via WhatsApp ({SITE_CONTACT.whatsappDisplay})
+              </a>
+              <a
+                class="btn-secondary dispatch-btn"
+                id="tyEmailBtn"
+                href={`mailto:${SITE_CONTACT.email}?subject=TIMBERVIK%20Engineering%20RFQ`}
+              >
+                Send via Email ({SITE_CONTACT.email})
+              </a>
+            </div>
+
+            <div class="dispatch-meta">
+              <div class="rfq-meta-line">
+                <span>Office Hours</span>
+                <strong>{SITE_CONTACT.hours}</strong>
+              </div>
+              <div class="rfq-meta-line">
+                <span>Location</span>
+                <strong>{SITE_CONTACT.location}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-card">
+          <span class="mono next-eyebrow">CONTINUE TECHNICAL REVIEW</span>
+          <ul class="eng-list">
+            <li>
+              <a class="next-link" href={catalogHref} download>
+                Download 2026 Full Catalog PDF ({SITE_CONTACT.catalogSize}) -&gt;
+              </a>
+            </li>
+            <li>
+              <a class="next-link" href={withBase('/products/')}>
+                Browse All 9 Wood Processing Series -&gt;
+              </a>
+            </li>
+            <li>
+              <a class="next-link" href={withBase('/cases/')}>
+                Inspect 27 Verified Field Deployments -&gt;
+              </a>
+            </li>
+            <li>
+              <a class="next-link" href={withBase('/service/')}>
+                Review 12-Month Warranty &amp; Free Wear-Parts Kits -&gt;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ty-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  .ty-main,
+  .ty-sidebar {
+    min-width: 0;
+  }
+
+  .ty-ref-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--graphite);
+    color: var(--white);
+    padding: 14px 18px;
+    border-bottom: 2px solid var(--orange);
+  }
+
+  .ty-ref-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .ty-ref-code {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--orange-on-dark);
+  }
+
+  .ty-status-note {
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    background: var(--bone-soft);
+    border-left: 1px solid var(--grid-strong);
+    border-right: 1px solid var(--grid-strong);
+    border-bottom: 1px solid var(--grid-strong);
+    font-size: 14.5px;
+    color: var(--graphite);
+    line-height: 1.55;
+  }
+
+  .ty-empty-box {
+    padding: 26px 24px;
+    background: var(--bone-soft);
+    border: 1px solid var(--grid-line);
+  }
+
+  .ty-empty-box h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--graphite);
+  }
+
+  .ty-empty-box p {
+    margin: 0 0 18px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+
+  .ty-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ty-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .dispatch-card {
+    background: var(--white);
+    border: 1px solid var(--grid-strong);
+  }
+
+  .dispatch-card-bar {
+    background: var(--graphite);
+    color: var(--white);
+    padding: 16px 22px;
+    border-bottom: 2px solid var(--orange);
+  }
+
+  .dispatch-eyebrow {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: var(--orange-on-dark);
+    margin-bottom: 4px;
+  }
+
+  .dispatch-card-bar h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .dispatch-card-body {
+    padding: 20px 22px 22px;
+  }
+
+  .dispatch-copy {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .dispatch-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .dispatch-btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .dispatch-meta {
+    border-top: 1px solid var(--grid-line);
+  }
+
+  .next-card {
+    background: var(--bone-soft);
+    border: 1px solid var(--grid-line);
+    padding: 20px 22px;
+  }
+
+  .next-eyebrow {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--orange-ink);
+    margin-bottom: 12px;
+  }
+
+  .next-link {
+    font-weight: 500;
+    color: var(--graphite);
+    transition: color var(--ease-fast);
+  }
+
+  .next-link:hover {
+    color: var(--orange-ink);
+  }
+
+  @media (max-width: 1120px) {
+    .ty-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

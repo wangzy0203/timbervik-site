@@ -1,0 +1,363 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SpecTable, { type SpecColumn } from '../components/SpecTable.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import CatalogCtaBand from '../components/CatalogCtaBand.astro';
+import {
+  CONTAINER_PROGRAMS,
+  DEALERS_HERO,
+  DEALERS_SEO,
+  DEALER_BENEFITS,
+  DEALER_FAQS,
+} from '../data/dealers';
+import { PRODUCT_SERIES_MAP } from '../data/products';
+import {
+  SITE_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildServiceJsonLd,
+  withBase,
+  type BreadcrumbItem,
+} from '../lib/seo';
+
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: 'Home', href: '/' },
+  { label: 'Dealers & Wholesale' },
+];
+
+const containerColumns: SpecColumn[] = [
+  { key: 'container', label: 'Container', mono: true },
+  { key: 'program', label: 'Wholesale Program' },
+  { key: 'models', label: 'Typical Mixed-SKU Load', mono: true },
+  { key: 'packing', label: 'Packing & Crating Notes' },
+];
+
+const containerRows = CONTAINER_PROGRAMS.map((p) => ({
+  container: p.containerType,
+  program: p.programName,
+  models: p.modelsIncluded,
+  packing: p.packingNotes,
+}));
+
+const dealerSeries = [
+  PRODUCT_SERIES_MAP['tv-mc'],
+  PRODUCT_SERIES_MAP['tv-pto'],
+  PRODUCT_SERIES_MAP['tv-bc'],
+  PRODUCT_SERIES_MAP['tv-wc'],
+  PRODUCT_SERIES_MAP['tv-ws'],
+];
+
+const serviceJsonLd = buildServiceJsonLd(
+  {
+    name: 'TIMBERVIK Overseas Machinery Dealer & 20GP/40HQ Mixed-Container Wholesale Program',
+    description: DEALERS_SEO.description,
+    serviceType: 'Wholesale Agricultural & Forestry Machinery Container Supply',
+    url: '/dealers/',
+  },
+  Astro.site
+);
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
+const faqJsonLd = buildFaqJsonLd(DEALER_FAQS);
+---
+
+<BaseLayout
+  title={DEALERS_SEO.title}
+  description={DEALERS_SEO.description}
+  canonicalPath="/dealers/"
+  ogImage={DEALERS_HERO.image.src}
+  activeNav="dealers"
+  jsonLd={[serviceJsonLd, breadcrumbJsonLd, faqJsonLd]}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <section class="hero-banner">
+    <div class="wrap dealer-hero-grid">
+      <div class="hero-left">
+        <div>
+          <span class="hero-eyebrow">{DEALERS_HERO.eyebrow}</span>
+          <h1 class="page-title">{DEALERS_HERO.title}</h1>
+          <p class="hero-lead">{DEALERS_HERO.summary}</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href={withBase(DEALERS_HERO.ctaHref)}>
+              {DEALERS_HERO.ctaLabel}
+            </a>
+            <a class="btn-secondary" href={withBase(SITE_CONTACT.catalogPath)} download>
+              {SITE_CONTACT.catalogLabel}
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <div class="hero-metric-val">20GP / 40HQ</div>
+            <div class="hero-metric-k">Mixed-SKU Loading</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-val">Flanged Chutes</div>
+            <div class="hero-metric-k">Compact Crating</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-val">PTO + EPA/V</div>
+            <div class="hero-metric-k">Emission Strategy</div>
+          </div>
+        </div>
+      </div>
+
+      <figure class="dealer-hero-media-box">
+        <div class="dealer-hero-media">
+          <img
+            src={withBase(DEALERS_HERO.image.src)}
+            width={DEALERS_HERO.image.width}
+            height={DEALERS_HERO.image.height}
+            alt={DEALERS_HERO.image.alt}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="hero-caption-bar">
+          PALLETIZED DEALER STOCK · STEEL-CRATE &amp; RACKING EXPORT PREPARATION
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">01 · Distributor Advantages</span>
+          <h2 class="sec-h2">Five Pillars of TIMBERVIK Container Wholesale</h2>
+        </div>
+        <p class="sec-sub">
+          Engineered for regional agricultural, forestry, landscaping, and rental equipment
+          importers balancing freight cost and compliance.
+        </p>
+      </div>
+
+      <div class="dealer-benefits-grid">
+        {
+          DEALER_BENEFITS.map((benefit) => (
+            <article class="dealer-benefit-card">
+              <span class="mono benefit-code">{benefit.code}</span>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">02 · Mixed-Container Loading Programs</span>
+          <h2 class="sec-h2">20GP &amp; 40HQ Packing Templates</h2>
+        </div>
+        <p class="sec-sub">
+          Combine compact shredders, PTO tractor chippers, mobile brush units, and small mills in
+          one container to test local demand.
+        </p>
+      </div>
+
+      <SpecTable
+        columns={containerColumns}
+        rows={containerRows}
+        caption="TIMBERVIK 20GP / 40HQ Mixed-Container Wholesale Loading Examples"
+        footnote="Exact container unit counts vary by selected model mix, flanged chute crating, and spare-parts pallet volume. Request a custom 3D loading layout via RFQ."
+      />
+    </div>
+  </section>
+
+  <section class="sec sec-bone">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <span class="sec-num">03 · Core Dealer Stocking Series</span>
+          <h2 class="sec-h2">Fast-Moving Wholesale &amp; Fleet Models</h2>
+        </div>
+        <p class="sec-sub">
+          Review technical tables and container packing notes for each distributor-ready machine
+          series.
+        </p>
+      </div>
+
+      <div class="dealer-series-grid">
+        {
+          dealerSeries.map((series) => (
+            <article class="machine-cell">
+              <div>
+                <div class="m-head">
+                  <span class="m-code">{series.code}</span>
+                  <span class="m-flagship">{series.tierLabel}</span>
+                </div>
+                <div class="m-photo">
+                  <img
+                    src={withBase(series.mainImage.src)}
+                    width={series.mainImage.width}
+                    height={series.mainImage.height}
+                    alt={series.mainImage.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <h3 class="m-title">{series.shortName}</h3>
+                <p class="m-desc">{series.containerShortNote}</p>
+              </div>
+
+              <div>
+                <table class="m-specs">
+                  <tbody>
+                    <tr>
+                      <td>Capacity</td>
+                      <td>{series.hourlyCapacity}</td>
+                    </tr>
+                    <tr>
+                      <td>Power</td>
+                      <td>{series.powerRange}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="m-foot">
+                  <a class="m-quote-btn" href={withBase(`/products/${series.slug}/`)}>
+                    {series.code} Specs
+                  </a>
+                  <a
+                    class="btn-primary btn-sm"
+                    href={withBase(`/contact/?role=dealer&series=${series.slug}`)}
+                  >
+                    Add to Load
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <FaqAccordion
+        sectionNum="04 · Distributor FAQ"
+        heading="MOQ, Emission Compliance, Crating & Spares"
+        lead="Practical answers for North American, European, Australian, and emerging-market equipment importers."
+        items={DEALER_FAQS}
+        defaultOpenFirst={true}
+      />
+    </div>
+  </section>
+
+  <CatalogCtaBand
+    eyebrow="DEALER & WHOLESALE DESK"
+    heading="Apply for Regional Dealer Pricing & Custom 20GP / 40HQ Packing"
+    lead="Tell us your target destination port, preferred SKU mix across TV-MC, TV-PTO, TV-BC, and compact TV-WC/WS units, and emission requirements."
+    primaryLabel="Submit Dealer Application"
+    primaryHref="/contact/?role=dealer"
+  />
+</BaseLayout>
+
+<style>
+  .dealer-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 360px);
+    gap: 36px;
+    align-items: center;
+    padding-block: 38px;
+  }
+
+  .dealer-hero-media-box {
+    margin: 0;
+    background: var(--graphite);
+    border: 1px solid var(--grid-strong);
+  }
+
+  .dealer-hero-media {
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    overflow: hidden;
+    background: var(--graphite);
+  }
+
+  .dealer-hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .dealer-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 2px solid var(--graphite);
+    border-left: 1px solid var(--grid-line);
+    background: var(--white);
+  }
+
+  .dealer-benefit-card {
+    border-right: 1px solid var(--grid-line);
+    border-bottom: 1px solid var(--grid-line);
+    padding: 24px;
+  }
+
+  .benefit-code {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--orange-ink);
+    margin-bottom: 8px;
+  }
+
+  .dealer-benefit-card h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--graphite);
+    line-height: 1.3;
+  }
+
+  .dealer-benefit-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.58;
+  }
+
+  .dealer-series-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--grid-strong);
+    border-left: 1px solid var(--grid-line);
+  }
+
+  @media (max-width: 1120px) {
+    .dealer-hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dealer-hero-media-box {
+      max-width: 380px;
+    }
+
+    .dealer-benefits-grid,
+    .dealer-series-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .dealer-hero-grid {
+      padding-block: 22px;
+      gap: 20px;
+    }
+
+    .dealer-benefits-grid,
+    .dealer-series-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
