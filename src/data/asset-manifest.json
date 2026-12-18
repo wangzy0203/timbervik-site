@@ -546,14 +546,14 @@
     "factory/aerial-campus-east": {
       "src": "/images/factory/aerial-campus-east.webp",
       "width": 1200,
-      "height": 662,
-      "bytes": 127506
+      "height": 670,
+      "bytes": 147798
     },
     "factory/aerial-campus-west": {
       "src": "/images/factory/aerial-campus-west.webp",
       "width": 1200,
-      "height": 662,
-      "bytes": 174876
+      "height": 670,
+      "bytes": 161532
     },
     "factory/workshop-serial-assembly": {
       "src": "/images/factory/workshop-serial-assembly.webp",

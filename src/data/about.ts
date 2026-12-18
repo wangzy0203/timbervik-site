@@ -19,20 +19,20 @@ export const ABOUT_OVERVIEW = {
   campuses: [
     {
       id: 'east',
-      badge: 'CAMPUS 01 · FABRICATION',
-      caption: 'CAMPUS 01 · CNC LASER & WELDING BAY',
+      badge: 'PRODUCTION CAMPUS · FRONT VIEW',
+      caption: 'PRODUCTION CAMPUS · FRONT AERIAL VIEW',
       image: getAsset(
         'factory/aerial-campus-east',
-        'Aerial view of TIMBERVIK Campus 01 fabrication, CNC laser cutting, and structural welding facility'
+        'Edited front aerial view of the TIMBERVIK flat-roof manufacturing campus'
       ),
     },
     {
       id: 'west',
-      badge: 'CAMPUS 02 · ASSEMBLY & TEST',
-      caption: 'CAMPUS 02 · ASSEMBLY, BALANCING & TEST YARD',
+      badge: 'PRODUCTION CAMPUS · OBLIQUE VIEW',
+      caption: 'PRODUCTION CAMPUS · OBLIQUE AERIAL VIEW',
       image: getAsset(
         'factory/aerial-campus-west',
-        'Aerial view of TIMBERVIK Campus 02 assembly bays, rotor balancing, and live-load test yard'
+        'Edited oblique aerial view of the TIMBERVIK flat-roof manufacturing campus'
       ),
     },
   ],
