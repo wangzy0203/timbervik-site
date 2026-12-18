@@ -5,6 +5,7 @@ import SpecTable, { type SpecColumn } from '../components/SpecTable.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import CatalogCtaBand from '../components/CatalogCtaBand.astro';
 import {
+  CONTAINER_ENGINEERING_NOTE,
   CONTAINER_PROGRAMS,
   DEALERS_HERO,
   DEALERS_SEO,
@@ -163,6 +164,7 @@ const faqJsonLd = buildFaqJsonLd(DEALER_FAQS);
         </p>
       </div>
 
+      <p class="packing-note">{CONTAINER_ENGINEERING_NOTE}</p>
       <SpecTable
         columns={containerColumns}
         rows={containerRows}
@@ -262,6 +264,7 @@ const faqJsonLd = buildFaqJsonLd(DEALER_FAQS);
 </BaseLayout>
 
 <style>
+  .packing-note { border-left: 3px solid var(--orange); padding: 20px; background: var(--bone-soft); line-height: 1.7; margin-bottom: 24px; }
   .dealer-hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 360px);

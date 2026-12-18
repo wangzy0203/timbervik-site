@@ -1,25 +1,29 @@
 User-agent: *
 Allow: /
-Disallow: /thank-you/
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
-Disallow: /thank-you/
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
-Disallow: /thank-you/
+Disallow: /api/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /thank-you/
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /thank-you/
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /thank-you/
+Disallow: /api/
 
 Sitemap: https://www.timbervik.com/sitemap-index.xml

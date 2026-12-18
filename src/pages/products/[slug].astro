@@ -1,10 +1,14 @@
 ---
+import GeoBlocks from '../../components/GeoBlocks.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import CatalogCtaBand from '../../components/CatalogCtaBand.astro';
-import { PRODUCT_SERIES } from '../../data/products';
+import { SOLUTIONS_MAP } from '../../data/solutions';
+import { HOME_SECTIONS } from '../../data/site';
+import { PRODUCT_SERIES_MAP, PRODUCT_SERIES } from '../../data/products';
 import { getCasesBySeries } from '../../data/cases';
 import type { ProductSeries } from '../../data/types';
 import {
@@ -53,6 +57,16 @@ const productImages = [
   ...series.details.map((d) => d.image.src),
 ];
 
+// TV-PC lists electric and diesel builds separately for each SKU.
+// Keep every cell and its build label without counting a build as a new model.
+const models = new Map<string, string[][]>();
+for (const row of series.specRows) {
+  const model = row[0].replace(/ \((Electric|Diesel)\)$/, '');
+  const builds = models.get(model) ?? [];
+  builds.push(row);
+  models.set(model, builds);
+}
+
 const productJsonLd = buildProductJsonLd(
   {
     name: `TIMBERVIK ${series.code} ${series.name}`,
@@ -61,7 +75,19 @@ const productJsonLd = buildProductJsonLd(
     url: `/products/${series.slug}/`,
     category: `Wood Processing Machinery > ${series.tierLabel}`,
     images: productImages,
+    flagshipModel: series.flagshipModel,
+    variants: Array.from(models, ([model, builds]) => ({
+      model,
+      properties: builds.flatMap(row => row.slice(1).map((value, i) => ({
+        name: series.specColumns[i + 1],
+        value,
+        description: row[0] !== model ? row[0] : undefined,
+      }))),
+    })),
     additionalProperty: [
+      { name: 'Electrical Standards', value: series.exportConfig.voltageOptions.join(' | ') },
+      { name: 'Core Warranty', value: series.freeWearParts.items.find(item => /warranty/i.test(item)) ?? HOME_SECTIONS.warranty.title },
+      { name: 'Emission / Drive Option', value: series.exportConfig.emissionNotes },
       { name: 'Flagship Model', value: series.flagshipModel },
       { name: 'Max Feed / Diameter', value: series.maxDiameterOrFeed },
       { name: 'Hourly Capacity', value: series.hourlyCapacity },
@@ -195,6 +221,8 @@ const isBcSeries = series.slug === 'tv-bc';
   </section>
 
   <!-- 2. THREE CORE ENGINEERING SELLING POINTS -->
+  <GeoBlocks content={series} />
+
   <section class="selling-strip" aria-label="Core Engineering Advantages">
     <div class="wrap">
       <div class="selling-grid">
@@ -420,6 +448,43 @@ const isBcSeries = series.slug === 'tv-bc';
 
   <!-- 8. CROSS-NAVIGATION STRIP + BOTTOM CTA -->
   <section class="related-strip" aria-label="Related Engineering Pages">
+    <div class="wrap strip-heading">
+      <span class="sec-num">MATCHED INDUSTRY WORKFLOWS</span>
+      <h2 class="sec-h2">Related Wood Processing Solutions</h2>
+    </div>
+    <div class="wrap related-strip-inner">
+      {series.relatedSolutionSlugs.map(slug => (
+        <a class="related-link-box" href={withBase(`/solutions/${slug}/`)}>
+          <span class="mono related-k">{SOLUTIONS_MAP[slug].eyebrow}</span>
+          <strong>{SOLUTIONS_MAP[slug].title}</strong>
+          <span class="related-k">View Solution Architecture -&gt;</span>
+        </a>
+      ))}
+    </div>
+    <div class="wrap strip-heading">
+      <span class="sec-num">SELECTION BOUNDARY COMPARISON</span>
+      <h2 class="sec-h2">Compare Adjacent TIMBERVIK Series</h2>
+    </div>
+    <div class="wrap related-strip-inner">
+      {series.compareSeriesSlugs.map(slug => (
+        <a class="related-link-box" href={withBase(`/products/${slug}/`)}>
+          <span class="mono related-k">{PRODUCT_SERIES_MAP[slug].eyebrow}</span>
+          <strong>{PRODUCT_SERIES_MAP[slug].name}</strong>
+          <span class="related-k">Compare {PRODUCT_SERIES_MAP[slug].code} Specs -&gt;</span>
+        </a>
+      ))}
+    </div>
+    {series.showDealerLink && (
+      <aside class="wrap dealer-card">
+        <span class="sec-num">20GP / 40HQ DEALER WHOLESALE</span>
+        <h2 class="sec-h2">Stocking Overseas? Build a Mixed Dealer Container</h2>
+        <p>Combine TV-MC compact shredders, engine-free 540 RPM TV-PTO chippers, and co-loaded spare blades in a single 20GP or 40HQ shipment.</p>
+        <div class="page-header-actions">
+          <a class="btn-primary" href={withBase('/dealers/')}>Explore Dealer Program</a>
+          <a class="btn-secondary" href={withBase('/contact/?role=dealer')}>Request Container Price Sheet</a>
+        </div>
+      </aside>
+    )}
     <div class="wrap related-strip-inner">
       <a class="related-link-box" href={withBase('/products/auxiliaries/')}>
         <span class="mono related-k">SYSTEM INTEGRATION</span>
@@ -435,6 +500,8 @@ const isBcSeries = series.slug === 'tv-bc';
       </a>
     </div>
   </section>
+
+  <GuideGrid series={[series.slug]} />
 
   <CatalogCtaBand
     eyebrow={`${series.code} FACTORY QUOTATION DESK`}
@@ -829,6 +896,9 @@ const isBcSeries = series.slug === 'tv-bc';
     text-transform: uppercase;
   }
 
+  .strip-heading, .dealer-card { padding-block: 28px 18px; }
+  .dealer-card { background: var(--bone); padding-inline: 22px; }
+  .related-strip-inner { border-bottom: 1px solid var(--grid-line); margin-bottom: 22px; }
   .related-strip {
     background: var(--white);
     border-bottom: 1px solid var(--grid-line);
@@ -836,7 +906,8 @@ const isBcSeries = series.slug === 'tv-bc';
 
   .related-strip-inner {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--grid-line);
+    grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
     border-left: 1px solid var(--grid-line);
   }
 

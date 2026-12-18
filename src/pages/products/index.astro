@@ -1,4 +1,7 @@
 ---
+import GeoBlocks from '../../components/GeoBlocks.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import { PRODUCTS_GEO } from '../../data/site';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CatalogCtaBand from '../../components/CatalogCtaBand.astro';
@@ -11,6 +14,7 @@ import {
 import {
   SITE_CONTACT,
   buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
   buildCanonicalUrl,
   withBase,
 } from '../../lib/seo';
@@ -28,9 +32,9 @@ const breadcrumbs = [
   { label: 'Products' },
 ];
 
-const pageTitle = 'Wood Processing Machinery Catalog — 9 Series & Auxiliaries | TIMBERVIK';
+const pageTitle = 'Wood Chippers & Shredders Catalog (9 Series) | TIMBERVIK';
 const pageDescription =
-  'Browse all 9 TIMBERVIK wood processing machinery series across Heavy Industrial (TV-PS, TV-DC, TV-PC, TV-SR), Commercial & Municipal (TV-BC, TV-WC, TV-WS, TV-PTO), Compact Wholesale (TV-MC), and Turnkey Line Auxiliaries.';
+  'Compare 9 TIMBERVIK wood machinery series across Heavy Industrial (3-80 t/h), Commercial/Municipal, Compact Wholesale & 7 auxiliaries. Request specs.';
 
 const collectionJsonLd = {
   '@context': 'https://schema.org',
@@ -61,6 +65,7 @@ const collectionJsonLd = {
 const jsonLd = [
   buildBreadcrumbJsonLd(breadcrumbs, Astro.site),
   collectionJsonLd,
+  ...(PRODUCTS_GEO.faqs?.length ? [buildFaqJsonLd(PRODUCTS_GEO.faqs)] : []),
 ];
 ---
 
@@ -113,6 +118,8 @@ const jsonLd = [
   </nav>
 
   <!-- TIER 01: HEAVY INDUSTRIAL (70%+ VISUAL PROMINENCE) -->
+  <GeoBlocks content={PRODUCTS_GEO} />
+
   <section class="sec" id="heavy-industrial">
     <span id="tier-heavy" class="anchor-offset" aria-hidden="true"></span>
     <div class="wrap">
@@ -424,6 +431,11 @@ const jsonLd = [
     </div>
   </section>
 
+  {PRODUCTS_GEO.faqs?.length ? (
+    <section class="sec"><div class="wrap">
+      <FaqAccordion items={PRODUCTS_GEO.faqs} heading="Frequently Asked Questions" />
+    </div></section>
+  ) : null}
   <CatalogCtaBand />
 </BaseLayout>
 

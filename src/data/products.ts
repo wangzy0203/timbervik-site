@@ -1,3 +1,4 @@
+import { INDUSTRY_SOLUTIONS } from './solutions';
 import { getAsset } from './assets';
 import type {
   AuxiliariesPageData,
@@ -48,10 +49,68 @@ export const MACHINE_TIERS: {
   },
 ];
 
+// Derive backlinks from the same recommendations shown on solution pages.
+function relatedSolutionSlugs(slug: ProductSeriesSlug) {
+  return INDUSTRY_SOLUTIONS.filter(s => s.recommendedSeriesSlugs.includes(slug)).map(s => s.slug);
+}
+
 export const PRODUCT_SERIES: ProductSeries[] = [
   // 1. TV-PS (Heavy Industrial)
   {
     slug: 'tv-ps',
+    "geoSummary": "The TIMBERVIK TV-PS series comprises chain-apron pallet crushers, tracked crushers (TV-PST), and horizontal grinders (TV-HG) built for nailed pallets and construction formwork. Spanning 1200-1800 mm feed widths, 90-315 kW electric or 160-600+ HP diesel power, and 10-60+ t/h capacity, TV-PS combines PLC auto-reverse with overband magnetic separation for 30-80 mm boiler fuel.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-PS Pallet & Formwork Crusher (TV-PS1200–1600 / PST / HG)",
+        "TV-SR / TV-DS Dual-Shaft & Stump Crusher (TV-DS800–1200 / SR3000)"
+      ],
+      "rows": [
+        [
+          "Cutting Action & RPM",
+          "High-inertia impact hammers / horizontal grinder tips behind hydraulic press rollers",
+          "Low-RPM high-torque counter-rotating alloy claws (TV-DS) or rotary tub hammer rotor (TV-SR3000)"
+        ],
+        [
+          "Primary Feedstock",
+          "Stacked nailed pallets, demolition formwork, crates, waste timber",
+          "Bulky furniture, heavy tramp-iron crates (TV-DS), or 1.2–2.4 m uprooted tree stumps (TV-SR3000)"
+        ],
+        [
+          "Output Sizing & Passes",
+          "Single-pass calibrated 30–80 mm nail-free boiler fuel chips (with grate & overband magnet)",
+          "Primary coarse torn shred / volume reduction ahead of secondary sizing or land-clearing mulch"
+        ],
+        [
+          "Rated Throughput & Power",
+          "10–60+ t/h; 90–315 kW electric or 160–600+ HP diesel",
+          "3–25 t/h (TV-DS, 37–250 kW electric) / 15–40 t/h (TV-SR3000, 200–315 kW or 300–450 HP)"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-PS when converting nailed pallets or formwork into 30–80 mm boiler fuel in one continuous pass.",
+          "Choose TV-SR / TV-DS when crushing 1.2–2.4 m stumps or pre-shredding bulky, heavy-steel demolition waste quietly before secondary grinding."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-PS vs. TV-SR / TV-DS"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Processes dry to moderately wet waste timber and weathered demolition formwork (typically 10–45% moisture); keep concrete grit minimal and pair with a coarse discharge screen when processing muddy site debris."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Inspect alloy swing hammers, replaceable horizontal grinder tips, and rotor liners after each shift on nailed timber; rotate or swap tips in matched balanced sets using the included commissioning starter kit to preserve rotor balance."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Chain apron hoppers, inclined discharge belts, and overband magnet gantries unbolt at flanged joints so TV-PS1200, TV-PS1400, and TV-PS1600 load inside standard 40HQ high-cube containers; oversized TV-HG or tracked TV-PST builds ship via 40HQ or flat-rack per order packing drawing."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-ps'),
+    compareSeriesSlugs: ['tv-sr'],
+    showDealerLink: false,
     code: 'TV-PS',
     name: 'Pallet & Formwork Crusher / Horizontal Grinder',
     shortName: 'Pallet & Formwork Crusher',
@@ -233,7 +292,7 @@ export const PRODUCT_SERIES: ProductSeries[] = [
       },
     ],
     seo: {
-      title: 'TV-PS Pallet & Formwork Crusher / Horizontal Grinder | TIMBERVIK',
+      title: 'TV-PS Pallet Crusher & Horizontal Grinder | TIMBERVIK',
       description:
         'Industrial 10–60+ t/h pallet and construction formwork crushers and horizontal grinders with chain apron feed and overband magnetic nail extraction.',
     },
@@ -242,6 +301,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 2. TV-DC (Heavy Industrial)
   {
     slug: 'tv-dc',
+    "geoSummary": "The TIMBERVIK TV-DC industrial drum wood chipper series (TV-DC215 to TV-DC2116) processes 120-500 mm logs, irregular sawmill slabs, and forestry slash at 3-50 t/h (up to 80 t/h) using 30-400 kW electric or optional 60-200 HP diesel power. Dynamically balanced staggered-knife rotors and hydraulic dual press rollers output uniform 15-35 mm plant chips.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-DC Industrial Drum Wood Chipper (TV-DC215–2116)",
+        "TV-PC Industrial Disc Wood Chipper (TV-PC600 / TV-PC1210)"
+      ],
+      "rows": [
+        [
+          "Cutting Geometry",
+          "Wide horizontal staggered-knife drum rotor + hydraulic dual press rollers + bottom screen",
+          "Heavy solid radial flywheel disc slicing at fixed angle against precision counter-knife"
+        ],
+        [
+          "Optimal Feedstock",
+          "Irregular sawmill slabs, branches, logging slash, bundled offcuts, and logs up to 500 mm",
+          "Straight debarked roundwood logs (up to 450 mm) and bamboo culms"
+        ],
+        [
+          "Throughput & Power",
+          "3–50 t/h (up to 80 t/h); 30–400 kW electric (60–200 HP diesel optional on DC215–218)",
+          "3–45 t/h; 30–250 kW electric or 60–350+ HP diesel"
+        ],
+        [
+          "Output Chip Grade",
+          "Uniform 15–35 mm chips for biomass boilers, pellet hammer mills (TV-WC1200), and MDF",
+          "Ultra-uniform, minimal-fines chips graded for chemical pulp digesters, OSB, and particleboard"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-DC when feeding mixed slabs, crooked limbs, and variable-length timber via continuous horizontal conveyors.",
+          "Choose TV-PC when chipping straight debarked logs or bamboo where strict low-fines pulp or OSB chip thickness governs revenue."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-DC vs. TV-PC"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Handles green timber and wet sawmill slabs cleanly up to 45% moisture during primary chipping; for pellet plants, dry the 15–35 mm chips down to 10–15% moisture before secondary TV-WC1200 hammer milling."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Raise the upper roller housing via the hydraulic lift cylinders to inspect alloy flying knives and bed-knife clearance at shift intervals; regrind full knife sets simultaneously on a straight-blade knife grinder to retain CNC dynamic rotor balance."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Flanged discharge hoods, motor brackets, and modular conveyor sections dismantle so TV-DC215 through TV-DC2110 pack inside standard 20GP or 40HQ containers; TV-DC2113 and TV-DC2116 ship via 40HQ, open-top, or flat-rack per conveyor layout."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-dc'),
+    compareSeriesSlugs: ['tv-pc'],
+    showDealerLink: false,
     code: 'TV-DC',
     name: 'Industrial Drum Wood Chipper',
     shortName: 'Industrial Drum Chipper',
@@ -439,6 +551,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 3. TV-PC (Heavy Industrial)
   {
     slug: 'tv-pc',
+    "geoSummary": "The TIMBERVIK TV-PC radial disc wood chipper series (TV-PC600 and TV-PC1210) slices straight debarked roundwood logs up to 450 mm and bamboo at 3-45 t/h with 30-250 kW electric or 60-350+ HP diesel power. Its wear-plate armored flywheel disc and quick-set knife cassette produce uniform, minimal-fines chips for pulp, OSB, and particleboard mills.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-PC Industrial Disc Wood Chipper (TV-PC600 / TV-PC1210)",
+        "TV-DC Industrial Drum Wood Chipper (TV-DC215–2116)"
+      ],
+      "rows": [
+        [
+          "Fines & Sliver Control",
+          "Fixed radial slicing angle delivers minimal sawdust fines and tight chip thickness uniformity",
+          "Screen-controlled drum chipping handles wide irregular shapes with slightly higher fines on brittle dry wood"
+        ],
+        [
+          "Feedstock Shape Requirement",
+          "Best on straight debarked roundwood (150–450 mm) and bamboo; crooked brush bridges the spout",
+          "Wide rectangular throat with dual hydraulic rollers pulls crooked branches, slabs, and offcuts smoothly"
+        ],
+        [
+          "Discharge Architecture",
+          "Top-blower centrifugal chute (truck/pile loading) or bottom discharge onto vibrating chip screen",
+          "Bottom or rear belt discharge paired with inclined outfeed conveyor"
+        ],
+        [
+          "Peak Plant Capacity",
+          "3–12 t/h (TV-PC600) to 15–45 t/h (TV-PC1210)",
+          "3–80 t/h across six frame sizes (TV-DC215 to TV-DC2116)"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-PC for paper pulp mills, OSB/particleboard plants, and export chip yards selling graded low-fines chips from straight logs or bamboo.",
+          "Choose TV-DC for biomass power stations, pellet lines, and sawmills processing mixed slabs, edgings, and forestry residues."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-PC vs. TV-DC"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Green debarked roundwood (25–50% moisture) slices cleanest with lowest fines on a radial disc; very dry brittle logs (< 15% moisture) generate more pin chips and require sharper knife bevels."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Maintain tight radial knife-to-anvil clearance via the quick-set knife cassette and inspect armored disc wear plates periodically; sharpen matched knife sets on a straight-blade grinder and pair with an upstream debarker to eliminate bark sand."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Top-blower chutes, angled feed spouts, and motor skids separate at bolted structural flanges so both TV-PC600 and TV-PC1210 load inside standard 40HQ high-cube containers."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-pc'),
+    compareSeriesSlugs: ['tv-dc'],
+    showDealerLink: false,
     code: 'TV-PC',
     name: 'Industrial Disc Wood Chipper',
     shortName: 'Industrial Disc Chipper',
@@ -622,6 +787,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 4. TV-SR (Heavy Industrial)
   {
     slug: 'tv-sr',
+    "geoSummary": "The TIMBERVIK TV-SR / TV-DS series pairs low-RPM, high-torque dual-shaft electric shredders (TV-DS800/1200, 37-250 kW, 3-25 t/h) with the grapple-fed TV-SR3000 rotary tub stump crusher (200-315 kW electric or 300-450 HP diesel, 15-40 t/h). It handles whole pallets, bulky furniture, and 1.2-2.4 m uprooted stumps without manual pre-splitting.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-SR / TV-DS Dual-Shaft & Stump Crusher (TV-DS800–1200 / SR3000)",
+        "TV-PS Pallet & Formwork Crusher (TV-PS1200–1600 / PST / HG)"
+      ],
+      "rows": [
+        [
+          "Feed Geometry",
+          "Top-loaded wide shear chamber (TV-DS) or grapple-fed 1.2–2.4 m rotating tub (TV-SR3000)",
+          "Horizontal 1200–1800 mm steel slat chain apron conveyor with hydraulic press rollers"
+        ],
+        [
+          "Impurity & Root Tolerance",
+          "Highest tolerance for soil-laden stumps, heavy steel brackets, and awkward furniture frames",
+          "High tolerance for pallet nails, staples, and formwork ties with PLC overload reverse"
+        ],
+        [
+          "Noise & Dust Profile",
+          "Low-RPM shearing on TV-DS produces minimal airborne dust and low acoustic load",
+          "High-energy impact crushing maximizes throughput; requires enclosed discharge or misting"
+        ],
+        [
+          "Output Specification",
+          "Coarse primary shred (requires secondary TV-PS/TV-WC if uniform boiler or pellet sizing is needed)",
+          "Calibrated 30–80 mm nail-free fuel chips ready for industrial biomass boilers"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-SR / TV-DS for whole 1.2–2.4 m tree stumps or low-dust primary pre-shredding of heavy-impurity timber.",
+          "Choose TV-PS when steady pallet/formwork streams require single-pass 30–80 mm fuel output with integrated overband iron extraction."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-SR / TV-DS vs. TV-PS"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Tolerates high-moisture freshly uprooted stumps and green root balls (up to 50–60% moisture on TV-SR3000) as well as dry demolition timber (TV-DS800/1200); shake loose soil and stones from root balls prior to tub loading to extend hammer life."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Monitor heat-treated alloy claw edge clearance and locking spacers on TV-DS weekly, and check TV-SR3000 bottom hammer tips daily during abrasive soil-laden stump campaigns; maintain planetary reducer oil changes on schedule."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Top feed hoppers and service ladders unbolt at flange joints so TV-DS800 and TV-DS1200 pack cleanly inside standard 40HQ containers; TV-SR3000 ships via 40HQ or flat-rack depending on rotary tub diameter and axle configuration."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-sr'),
+    compareSeriesSlugs: ['tv-ps'],
+    showDealerLink: false,
     code: 'TV-SR',
     name: 'Dual-Shaft Wood Shredder & Stump Crusher',
     shortName: 'Dual-Shaft & Stump Crusher',
@@ -798,6 +1016,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 5. TV-BC (Commercial & Municipal)
   {
     slug: 'tv-bc',
+    "geoSummary": "The TIMBERVIK TV-BC mobile brush chipper series (TV-BC150 to TV-BC450 and remote-tracked TV-BCT) delivers 32-450 HP diesel power across 120-500 mm branch diameters at 1.5-30 t/h. Dual hydraulic press rollers, perimeter safety interlocks, and bolted 360-degree detachable chutes serve municipal arborist fleets and wet tropical plantations; yard-tow chassis is standard with optional braked highway axle.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-BC Mobile Diesel & Tracked Brush Chipper (TV-BC150–450 / BCT)",
+        "TV-PTO Tractor 3-Point Hitch Chipper (TV-PTO100S–250R)"
+      ],
+      "rows": [
+        [
+          "Power Architecture",
+          "Onboard 32–450 HP diesel engine (autonomous operation without tractor)",
+          "Driven by customer's existing 18–110 HP farm tractor via guarded 540 RPM PTO shaft"
+        ],
+        [
+          "Tier 1 Emission Compliance",
+          "Standard export diesels for Tier 2/3; EU/US/AU fleets must specify certified EPA Tier 4 / EU Stage V engine option",
+          "Zero onboard combustion engine — completely bypasses EU Stage V and US EPA Tier 4 import filings"
+        ],
+        [
+          "Mobility & Terrain",
+          "Towable behind crew trucks (yard-tow standard; optional braked highway axle) or remote-tracked (TV-BCT)",
+          "Follows any Cat I/II 3-point hitch tractor through orchards, mud, and rural estates"
+        ],
+        [
+          "Max Feed & Throughput",
+          "120–350 mm (up to 500 mm on TV-BC450 grapple station); 1.5–30 t/h",
+          "100–300 mm (4\"–12\"); 2–10 t/h class"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-BC for municipal arborist fleets without tractors, highway/utility crews, or off-grid tropical oil-palm and rubberwood plantations.",
+          "Choose TV-PTO when buyers already own 18–110 HP tractors and want lowest landed cost with zero diesel emission compliance hurdles."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-BC vs. TV-PTO"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Built for fresh green canopy limbs and high-moisture fibrous tropical brush (50–65% moisture on oil-palm fronds and rubberwood branches) using dual hydraulic press rollers, no-stress RPM feed control, and tight anti-wrap wiper clearances."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Flip or resharpen reversible alloy chipper blades and inspect the bed knife every 25–50 operating hours (shorter on gritty roadside timber), lubricate grouped bearing grease points daily, and service diesel fuel/water separators on schedule."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "The 360-degree discharge chute unbolts at a structural flange and the infeed tray folds flat, lowering shipping height so multiple TV-BC150 or TV-BC200 units pack efficiently inside 20GP or 40HQ containers; exact counts are fixed on the factory packing drawing."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-bc'),
+    compareSeriesSlugs: ['tv-pto', 'tv-mc'],
+    showDealerLink: false,
     code: 'TV-BC',
     name: 'Mobile Diesel & Tracked Brush Chipper',
     shortName: 'Mobile Brush Chipper',
@@ -995,6 +1266,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 6. TV-WC (Commercial & Municipal)
   {
     slug: 'tv-wc',
+    "geoSummary": "The TIMBERVIK TV-WC sawdust mill and heavy hammer mill series (TV-WC420 to TV-WC1200) grinds wood chips, slabs, and branches up to 300 mm into 1-12 mm sawdust at 0.3-10 t/h using 7.5-160 kW electric or 15-100 HP diesel drives. Quick-swap 4-6 mm screens calibrate <= 5-6 mm wood fiber specifically for biomass pellet ring dies.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-WC Sawdust Mill & Heavy Hammer Mill (TV-WC420–1200)",
+        "TV-WS Wood Shaving Machine (TV-WS420–1000)"
+      ],
+      "rows": [
+        [
+          "Cutting Mechanism",
+          "Pre-chipping knives (WC420–1000) + high-speed teardrop hammer rotor + 1–12 mm perforated screen",
+          "Staggered helical planer knives slicing clean flakes against pneumatic hold-down timber feed"
+        ],
+        [
+          "Output Morphology & Size",
+          "1–12 mm granular/fibrous wood sawdust (<= 5–6 mm pellet grade; 2–4 mm charcoal briquette grade)",
+          "0.2–1.5 mm soft, springy, low-dust curled wood flakes (zero sharp splinters)"
+        ],
+        [
+          "Rated Capacity & Power",
+          "0.3–10 t/h; 7.5–160 kW electric or 15–100 HP diesel (WC420–1000)",
+          "0.2–2.5 t/h; 7.5–75 kW electric or optional diesel"
+        ],
+        [
+          "Target Industries",
+          "Biomass wood pellet plants, charcoal briquette extruders, wood-flour and mushroom substrate mills",
+          "Equine stables, poultry houses, dairy cattle barns, and bagged retail pet bedding plants"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-WC when you need calibrated fine sawdust (<= 5–6 mm) for pelletizing, briquetting, or boiler suspension firing.",
+          "Choose TV-WS when producing dust-sensitive, absorbent curled shavings for horse, poultry, or dairy bedding."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-WC vs. TV-WS"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Single-pass TV-WC420–1000 handles air-dried branches and slabs up to ~30–35% moisture, but industrial fine grinding through 4–6 mm screens on TV-WC1200 achieves highest t/h and lowest specific kWh/t at 10–18% moisture (dry green chips before fine hammer milling to prevent screen blinding)."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Flip four-corner reversible tungsten-edge hammers evenly across all four corners before replacement to keep rotor balance intact, and inspect 1–12 mm perforated screens via the quick-clamp side doors when sawdust particle size drifts upward."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "TV-WC420–800 ship in fumigation-free ISPM-15 plywood crates suitable for mixed dealer containers; TV-WC1000 and belt-fed TV-WC1200 pack steel-braced inside 20GP/40HQ containers with cyclone ducting and baghouse sections nested efficiently."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-wc'),
+    compareSeriesSlugs: ['tv-ws'],
+    showDealerLink: false,
     code: 'TV-WC',
     name: 'Sawdust Mill & Heavy Hammer Mill',
     shortName: 'Sawdust & Hammer Mill',
@@ -1183,7 +1507,7 @@ export const PRODUCT_SERIES: ProductSeries[] = [
       },
     ],
     seo: {
-      title: 'TV-WC Sawdust Mill & Heavy Hammer Mill (0.3–10 t/h) | TIMBERVIK',
+      title: 'TV-WC Wood Sawdust & Hammer Mill (0.3-10 t/h) | TIMBERVIK',
       description:
         'Wood crushers, sawdust machines, and industrial hammer mills (TV-WC420 to TV-WC1200) producing 1–12 mm sawdust for biomass pellet and briquette lines.',
     },
@@ -1192,6 +1516,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 7. TV-WS (Commercial & Municipal)
   {
     slug: 'tv-ws',
+    "geoSummary": "The TIMBERVIK TV-WS wood shaving series (TV-WS420 to dual-box TV-WS1000) slices debarked pine and softwood logs or cants up to 250 mm into 0.2-1.5 mm soft, low-dust curled shavings at 0.2-2.5 t/h with 7.5-75 kW power. Helical planer knives and pneumatic hold-down feeds serve equine stables, poultry houses, and dairy cattle barns.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-WS Wood Shaving Machine (TV-WS420–1000)",
+        "TV-WC Sawdust Mill & Heavy Hammer Mill (TV-WC420–1200)"
+      ],
+      "rows": [
+        [
+          "Bedding Dust & Footpad Safety",
+          "Clean helical slicing yields curled flakes with minimal sub-0.2 mm airway dust and no splinters",
+          "Impact hammer grinding generates fine dust unsuitable for equine airways and commercial horse stables"
+        ],
+        [
+          "Feedstock Requirement",
+          "Debarked pine, spruce, poplar logs, square cants, or sawmill offcuts (Dia./W <= 60–250 mm)",
+          "Mixed wood chips (15–35 mm), branches, slabs, and dry timber scraps (bark acceptable for fuel)"
+        ],
+        [
+          "Thickness Calibration",
+          "Micro-adjustable knife projection dials 0.2–0.5 mm (poultry/pet) to 0.8–1.5 mm (fluffy equine stalls)",
+          "Swappable 1–12 mm perforated screens calibrate granular sawdust fineness"
+        ],
+        [
+          "Downstream Plant Modules",
+          "Optional dryer (green logs > 20% moisture) + rotary trommel deduster + 20–25 kg hydraulic baler",
+          "Cyclone separator + rotary airlock + pulse-bag dust collector -> wood pellet or briquette press"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-WS for commercial horse, poultry, dairy cattle, or small-pet curled wood shaving production.",
+          "Choose TV-WC for wood pellet sawdust (<= 5–6 mm), charcoal briquettes, or industrial biomass powder."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-WS vs. TV-WC"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Green debarked softwood logs (25–45% moisture) actually shave into cleaner, lower-dust curls than brittle bone-dry wood; whenever raw timber exceeds 20% moisture, route wet shavings through a downstream airflow or rotary dryer to <= 15–18% before baling to prevent mold."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Regrind helical planer knives cleanly on a straight-blade knife grinder as soon as flake edges begin tearing or fine dust rises; keep pneumatic hold-down pressure calibrated and replace knives in matched weight sets to preserve cutterhead balance."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Compact skid footprints allow TV-WS420–800 units to co-load cleanly inside mixed 20GP/40HQ dealer containers, while a full commercial TV-WS1000 line with trommel dedusting screen, cyclone, and hydraulic baler packs into dedicated 40HQ ocean containers."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-ws'),
+    compareSeriesSlugs: ['tv-wc'],
+    showDealerLink: false,
     code: 'TV-WS',
     name: 'Wood Shaving Machine (Equine & Poultry Bedding)',
     shortName: 'Wood Shaving Machine',
@@ -1366,7 +1743,7 @@ export const PRODUCT_SERIES: ProductSeries[] = [
       },
     ],
     seo: {
-      title: 'TV-WS Wood Shaving Machine for Equine & Poultry Bedding | TIMBERVIK',
+      title: 'TV-WS Wood Shaving Machine (Horse & Poultry) | TIMBERVIK',
       description:
         'Commercial and heavy dual-box wood shaving machines (TV-WS420 to TV-WS1000) producing 0.2–1.5 mm low-dust curled shavings for horse stables and poultry farms.',
     },
@@ -1375,6 +1752,59 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 8. TV-PTO (Commercial & Municipal)
   {
     slug: 'tv-pto',
+    "geoSummary": "The TIMBERVIK TV-PTO series connects directly to 18-110 HP farm tractors via a guarded 540 RPM Cat I/II 3-point hitch, chipping 100-300 mm (4-12 inch) limbs in gravity (S) or dual hydraulic roller (R) builds. With zero onboard combustion engine, TV-PTO legally bypasses EU Stage V and US EPA Tier 4 diesel import rules.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-PTO Tractor 3-Point Hitch Chipper (TV-PTO100S–250R)",
+        "TV-BC Mobile Diesel & Tracked Brush Chipper (TV-BC150–450 / BCT)"
+      ],
+      "rows": [
+        [
+          "Capital & Compliance Cost",
+          "Lowest cost per inch of capacity; zero non-road engine customs certificates required",
+          "Higher BOM when fitted with certified EPA Tier 4 / EU Stage V diesel engine and DPF/SCR"
+        ],
+        [
+          "Feed System Options",
+          "Gravity self-feed (100S/150S) or hydraulic forced-feed (150R/200R/250R with self-contained pump or tractor remotes)",
+          "Dual hydraulic forced-feed rollers + no-stress anti-jam control across commercial sizes"
+        ],
+        [
+          "Maintenance Complexity",
+          "Minimal: alloy blades, counter-knife, V-belts, PTO shear bolts, and grease fittings only",
+          "Adds diesel engine oil/fuel filters, radiator cleaning, starter battery, and aftertreatment service"
+        ],
+        [
+          "Best-Fit Buyer Profile",
+          "Tier 1 (EU, UK, US, Canada, AU/NZ) machinery dealers, farms, orchards, and rural contractors",
+          "Municipal arborists, roadside line-clearance crews without tractors, and Tier 2/3 tropical plantations"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-PTO for Tier 1 dealer stocking and tractor-owning farms seeking compliance-free, low-maintenance chipping up to 300 mm.",
+          "Choose TV-BC when independent towable or remote-tracked mobility without a tractor is mandatory."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-PTO vs. TV-BC"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Processes green orchard prunings and seasoned hardwood limbs cleanly (15–55% moisture); for crooked, leafy, or fibrous wet branches, specify hydraulic R-series (TV-PTO150R/200R/250R) rather than gravity S-series."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Reverse or regrind dual-edge flywheel blades as chip throw velocity drops, verify counter-knife clearance and V-belt tension periodically, and stock spare PTO driveline shear bolts inside the tractor cab for instant overload recovery."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Foldable feed hoppers and bolted 360-degree discharge chutes nest inside stackable steel-framed export crates, allowing high-density 20GP/40HQ mixed dealer loads alongside TV-MC units and co-loaded spare parts."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-pto'),
+    compareSeriesSlugs: ['tv-bc', 'tv-mc'],
+    showDealerLink: true,
     code: 'TV-PTO',
     name: 'Tractor 3-Point Hitch PTO Wood Chipper',
     shortName: 'Tractor PTO Chipper',
@@ -1565,6 +1995,65 @@ export const PRODUCT_SERIES: ProductSeries[] = [
   // 9. TV-MC (Compact & Farm / Dealer Wholesale)
   {
     slug: 'tv-mc',
+    "geoSummary": "The TIMBERVIK TV-MC compact garden shredder series (TV-MC50, MC100, mini-tracked MC100T, MC130, and 4-7.5 kW electric TV-MCE) chips 50-130 mm orchard and estate branches into 10-40 mm mulch at 0.3-1.8 t/h. Available with EPA/Euro V engines and stackable KD steel crates, TV-MC anchors mixed 20GP and 40HQ overseas dealer wholesale containers.",
+    "comparisonTable": {
+      "columns": [
+        "Engineering Dimension",
+        "TV-MC Compact Garden Shredder (TV-MC50–130 / MC100T / MCE)",
+        "TV-BC Mobile Brush Chipper (TV-BC150–450)",
+        "TV-PTO Tractor PTO Chipper (TV-PTO100S–250R)"
+      ],
+      "rows": [
+        [
+          "Power & Drive Class",
+          "7–22 HP gas/air-cooled diesel (EPA/Euro V opt.) or 4–7.5 kW electric (TV-MCE)",
+          "32–450 HP liquid-cooled industrial diesel",
+          "18–110 HP tractor 540 RPM PTO (zero onboard engine)"
+        ],
+        [
+          "Max Branch Diameter",
+          "50–130 mm",
+          "120–350 mm (up to 500 mm on BC450)",
+          "100–300 mm (4\"–12\")"
+        ],
+        [
+          "Mobility & Access",
+          "Hand-push, yard tow bar, or mini rubber tracks (TV-MC100T, 260–350 kg) for narrow terraces",
+          "Towable commercial trailer or remote-tracked TV-BCT",
+          "Tractor Cat I/II 3-point hitch mounted"
+        ],
+        [
+          "Primary Buyer & Channel",
+          "Hardware/garden importers, orchards, vineyards, nurseries, retail wholesale dealers",
+          "Municipal arborist crews, roadside contractors, tropical plantations",
+          "Farm machinery dealers & tractor-owning estates in EU/NA/AU"
+        ],
+        [
+          "Selection Rule",
+          "Choose TV-MC for compact orchard/estate branches <= 130 mm, narrow terraced rows (MC100T), or high-turn 20GP/40HQ retail dealer stock.",
+          "Choose TV-BC for daily commercial tree-service fleets exceeding 130 mm diameter.",
+          "Choose TV-PTO when tractor-owning customers want 100–300 mm capacity without onboard engine upkeep."
+        ]
+      ],
+      "caption": "Selection Boundary: TV-MC vs. TV-BC & TV-PTO"
+    },
+    "operations": [
+      {
+        "label": "Feedstock Moisture Tolerance:",
+        "text": "Processes fresh green orchard prunings and dry garden branches up to 50–130 mm cleanly; avoid feeding dense vine mats or wet palm fronds without trimming side shoots, as gravity self-feeding drums perform best on steady woody branches."
+      },
+      {
+        "label": "Wear-Part Maintenance Rhythm:",
+        "text": "Flip reversible hardened alloy drum blades when self-feeding pull weakens, verify belt tension and counter-knife gap after the initial break-in shift, and follow standard 420cc OHV engine oil and air-filter intervals on gasoline units."
+      },
+      {
+        "label": "20GP / 40HQ Container Packing Logic:",
+        "text": "Knock-down (KD) steel-frame export crates nest feed hoppers, wheel/tow assemblies, and flanged TV-MC130 chutes flat inside stackable frames, maximizing 20GP/40HQ mixed-container density alongside TV-PTO and compact TV-WC/TV-WS models."
+      }
+    ],
+    relatedSolutionSlugs: relatedSolutionSlugs('tv-mc'),
+    compareSeriesSlugs: ['tv-bc', 'tv-pto'],
+    showDealerLink: true,
     code: 'TV-MC',
     name: 'Compact Gasoline & Electric Garden Shredder',
     shortName: 'Compact Garden Shredder',
@@ -1746,7 +2235,7 @@ export const PRODUCT_SERIES: ProductSeries[] = [
       },
     ],
     seo: {
-      title: 'TV-MC Compact Gasoline & Electric Garden Shredder | TIMBERVIK',
+      title: 'TV-MC Compact Gas & Electric Garden Shredder | TIMBERVIK',
       description:
         '7–22 HP hand-push, yard-tow, electric, and mini rubber-tracked garden shredders (TV-MC50 to TV-MC130, TV-MCE) for orchards and 20GP/40HQ dealer wholesale.',
     },
@@ -1772,6 +2261,68 @@ export function getSeriesBySlug(slug: string): ProductSeries | undefined {
 
 export const AUXILIARIES_DATA: AuxiliariesPageData = {
   slug: 'auxiliaries',
+  "geoSummary": "TIMBERVIK supplies seven factory-matched auxiliary modules—VFD-interlocked chain apron feeders, overband and head-pulley nail magnets, trough/ring log debarkers, hydraulic log splitters, straight-blade knife grinders, cyclone/trommel/dryer/baler systems, and 1-2 year co-loaded wear-parts packs—engineered with 380V/50Hz, 480V/60Hz, or 220V/60Hz PLC cabinets and CAD foundation footprints.",
+  "comparisonTable": {
+    "columns": [
+      "Auxiliary Module",
+      "Matched TIMBERVIK Main Series",
+      "Matched Main Power Band",
+      "Feed Width / Placement / Key Sizing Spec",
+      "Primary Integration Role"
+    ],
+    "rows": [
+      [
+        "Heavy Chain Apron Feeder & Outfeed Belt",
+        "TV-PS, TV-DC, TV-WC1200",
+        "30–400 kW electric / 160–600+ HP diesel",
+        "1200–1800 mm steel slat chain width (TV-PS), 1000–1200 mm belt infeed (TV-WC1200); VFD amperage-interlocked to main motor",
+        "Eliminates surge stalling during wheel-loader/excavator feeding and enables direct truck or high-pile discharge"
+      ],
+      [
+        "Overband & Head-Pulley Magnetic Separator",
+        "TV-PS, TV-SR / TV-DS",
+        "37–315 kW electric / 160–600+ HP diesel",
+        "Suspended cross-belt overband magnet positioned over flat discharge belt + optional magnetic head pulley at belt nose with side scrap chute",
+        "Dual-stage continuous extraction of pallet nails, screws, staples, and tramp steel ahead of boilers or TV-WC1200 mills"
+      ],
+      [
+        "Log Debarker (Trough / Ring)",
+        "TV-DC, TV-PC, TV-WS",
+        "30–400 kW (TV-DC/TV-PC) / 15–75 kW (TV-WS)",
+        "Installed upstream of chipper infeed conveyor; matched to 120–500 mm log diameter",
+        "Removes bark, sand, and soil grit to meet low-ash wood pellet specs, clean pulp/OSB chips, and bright bedding flakes"
+      ],
+      [
+        "Hydraulic Log Splitter",
+        "TV-DC, TV-PC, TV-WS",
+        "30–250 kW primary lines / 15–75 kW shavers",
+        "Pre-splits oversized 500–900 mm trunks down to <= 250–450 mm intake limits",
+        "Prevents oversizing the primary chipper or shaver rotor when yards receive occasional oversized butt logs"
+      ],
+      [
+        "Straight-Blade Knife Grinder",
+        "TV-DC, TV-PC, TV-BC, TV-PTO, TV-WS",
+        "All knife-rotor series (7.5–400 kW / 18–450 HP)",
+        "Precision straight-edge wet grinding rail maintaining factory bevel angle across matched multi-knife sets",
+        "Cuts consumable replacement spend, preserves rotor dynamic balance, and lowers chipper kWh/t"
+      ],
+      [
+        "Cyclone, Trommel Screen, Dryer & Hydraulic Baler",
+        "TV-WC, TV-WS",
+        "7.5–160 kW (TV-WC) / 7.5–75 kW (TV-WS)",
+        "High-static suction fan + rotary airlock + pulse-bag dust collector; airflow/rotary dryer for green logs > 20% moisture; trommel removes < 0.2 mm fines ahead of 20–25 kg baler",
+        "Delivers clean dust-controlled pellet sawdust capture (TV-WC) or low-dust retail-baled equine/poultry bedding (TV-WS)"
+      ],
+      [
+        "1–2 Year Co-Loaded Wear-Parts Pack",
+        "All 9 TIMBERVIK Series",
+        "Full lineup (TV-PS to TV-MC)",
+        "Alloy knives, 4-edge counter-knives, tungsten-edge hammers, 1–12 mm screens, matched V-belts, spherical bearings & hydraulic seals packed inside main 20GP/40HQ container",
+        "Eliminates urgent air-freight downtime during the first 12–24 months at container-load factory pricing"
+      ]
+    ],
+    "caption": "Auxiliary-to-Main-Machine Engineering Matching Table"
+  },
   code: 'AUX-LINE',
   name: 'Turnkey Lines & Auxiliary Equipment',
   eyebrow: 'SYSTEM INTEGRATION · MATCHED MODULES FOR HIGHER UPTIME',
@@ -1928,8 +2479,8 @@ export const AUXILIARIES_DATA: AuxiliariesPageData = {
     },
   ],
   seo: {
-    title: 'Turnkey Wood Processing Lines & Auxiliary Equipment | TIMBERVIK',
+    title: 'Wood Processing Line Auxiliaries & Conveyors | TIMBERVIK',
     description:
-      'Factory-matched chain apron feeders, outfeed conveyors, overband magnetic separators, log debarkers, hydraulic splitters, knife grinders, cyclones, balers, and 1–2 year wear-parts packs.',
+      'Factory-matched chain feeders, overband nail magnets, log debarkers, splitters, knife grinders, cyclones & balers for turnkey lines. Request a quote.',
   },
 };

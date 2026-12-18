@@ -1,5 +1,5 @@
 import { BRAND_ASSETS, CATALOG_DOWNLOAD, getAsset } from './assets';
-import type { FooterColumn, NavLinkItem, SeoMeta } from './types';
+import type { GeoContent, FooterColumn, NavLinkItem, SeoMeta } from './types';
 
 export const SITE_CONFIG = {
   siteUrl: 'https://www.timbervik.com',
@@ -171,9 +171,9 @@ export const HOME_SECTIONS = {
 
 export const HOME_SEO: SeoMeta = {
   title:
-    'TIMBERVIK — Heavy-Duty Wood Chippers, Shredders & Sawdust Mills | Direct Factory',
+    'TIMBERVIK | Industrial Wood Chippers, Crushers & Mills',
   description:
-    'Direct manufacturer of heavy-duty pallet crushers, industrial drum and disc wood chippers, dual-shaft shredders, mobile brush chippers, sawdust hammer mills, bedding shavers, and PTO/compact wholesale fleets.',
+    'Direct factory for TV-PS/SR crushers, TV-DC/PC chippers, TV-WC/WS mills, and TV-BC/PTO/MC units (0.2-80 t/h, 380V/480V). Request a factory quote.',
 };
 
 export const RFQ_POWER_OPTIONS = [
@@ -203,3 +203,45 @@ export const RFQ_ROLE_OPTIONS = [
     label: 'Equine / Poultry / Cattle Bedding Producer',
   },
 ] as const;
+
+export const HOME_GEO: GeoContent = {
+  "geoSummary": "TIMBERVIK manufactures industrial, commercial, and compact wood processing machinery across two 100,000 m² campuses in Zhengzhou, China (facility founded in 1973, ISO 9001/14001/45001). Nine dedicated series span 0.2-80 t/h, pairing 380V/480V electric drives and emission-free TV-PTO chippers for Tier 1 markets with heavy diesel fleets for Tier 2/3 operations.",
+  "faqs": [
+    {
+      "question": "How should buyers in Europe, North America, and Australia navigate EU Stage V and US EPA Tier 4 diesel emission rules?",
+      "answer": "Standard export diesel engines built for Tier 2/3 regions do not carry EU Stage V or US EPA Tier 4 Final certification and cannot clear customs in regulated markets. Buyers in the EU, UK, US, Canada, and Australia either deploy engine-free 540 RPM TV-PTO tractor chippers (18–110 HP, zero non-road engine filings), select stationary 3-phase electric builds (380V/50Hz or 480V/60Hz), stock EPA/Euro V compliant TV-MC compact shredders, or explicitly specify certified EPA Tier 4 / EU Stage V engine options on TV-BC mobile models during quotation."
+    },
+    {
+      "question": "Can TIMBERVIK customize electrical motors and control cabinets for local industrial power grids?",
+      "answer": "Yes. All stationary electric TIMBERVIK machines and turnkey auxiliary lines—covering TV-PS, TV-DC, TV-PC, TV-DS, TV-WC, and TV-WS—are built to order with 380V/50Hz, 480V/60Hz (North America), or 220V/60Hz 3-phase motors and VFD/PLC control cabinets. Compact TV-MCE garden shredders also support 220V single-phase or 380V 3-phase power."
+    },
+    {
+      "question": "What warranty and complimentary spare parts are included with every TIMBERVIK machine?",
+      "answer": "Every machine carries a 12-month warranty from delivery on non-wear core structural components—including the main frame, rotor housing, main shaft, and gearbox—against manufacturing or material defects, with free replacement parts shipped. In addition, every unit ships with a complimentary first wear-parts starter kit matched to its tier (extra alloy blades or hammers, counter-knife or spare screen, drive belts, bolts, and basic tools on compact/farm units), backed by 24–48h remote video diagnostics and lifetime factory-cost stocked spares via DHL/FedEx."
+    },
+    {
+      "question": "How does TIMBERVIK verify machine quality and optimize 20GP/40HQ ocean shipping before dispatch?",
+      "answer": "Every unit passes our 4-stage QC protocol across two 100,000 m² ISO 9001/14001/45001 campuses: plate and weld sign-off (QC-01), CNC bearing-seat machining and individual dynamic rotor balancing (QC-02), RAL 2004/2009 matte powder coating (QC-03), and archived 100% live-load timber test video (QC-04, with SGS/BV third-party audit available). Bolted flanged discharge chutes, foldable PTO hoppers, modular conveyors, and stackable KD steel crates allow both heavy lines and mixed-SKU dealer orders to maximize 20GP and 40HQ container utilization."
+    }
+  ]
+};
+export const PRODUCTS_GEO: GeoContent = {
+  "faqs": [
+    {
+      "question": "How are TIMBERVIK's 9 machinery series partitioned across Heavy Industrial, Commercial & Municipal, and Compact Wholesale tiers?",
+      "answer": "Heavy Industrial (TV-PS pallet/formwork crushers, TV-DC drum chippers, TV-PC disc chippers, TV-SR/DS dual-shaft and stump crushers) covers 3–80 t/h industrial plants and recycling yards. Commercial & Municipal (TV-BC mobile diesel/tracked brush chippers, TV-WC sawdust hammer mills, TV-WS bedding shavers, TV-PTO 540 RPM tractor chippers) serves tree-care fleets, sawmills, pellet workshops, and bedding producers. Compact Wholesale (TV-MC50–130, MC100T, MCE) delivers 50–130 mm stackable-crate garden shredders for orchards and 20GP/40HQ distributors."
+    },
+    {
+      "question": "How do I choose between a knife wood chipper (TV-DC / TV-PC / TV-BC) and an impact crusher or dual-shaft shredder (TV-PS / TV-SR)?",
+      "answer": "Use a knife chipper only on clean, metal-free logs, sawmill slabs, bamboo, or branches where uniform 15–50 mm wood chips are required (TV-DC for mixed slabs/branches, TV-PC for low-fines straight logs, TV-BC/TV-PTO for mobile brush). Whenever raw timber contains pallet nails, screws, formwork ties, soil-laden root balls, or bulky demolition waste, specify a TV-PS chain-apron impact crusher with overband magnet or a TV-DS/TV-SR3000 low-RPM shredder/stump crusher so tramp steel does not shatter high-speed knives."
+    },
+    {
+      "question": "What is the difference between TV-WC sawdust hammer mills and TV-WS wood shaving machines?",
+      "answer": "TV-WC mills use hammer rotors and 1–12 mm perforated screens to grind chips or branches into granular fibrous sawdust (such as <= 5–6 mm wood fiber for high-friction wood pellet ring dies or 2–4 mm dust for charcoal briquettes). TV-WS machines use staggered helical planer knives to slice debarked softwood logs or cants into soft, absorbent, low-dust 0.2–1.5 mm curled wood shavings engineered specifically for equine stables, poultry houses, and dairy cattle barns."
+    },
+    {
+      "question": "Can overseas buyers combine different TIMBERVIK series and auxiliary modules in a single 20GP or 40HQ container order?",
+      "answer": "Yes. Industrial buyers routinely ship primary chippers or crushers together with bolted chain feeders, overband magnetic separators, cyclones, knife grinders, and 1–2 year wear-parts packs inside shared 40HQ containers. Machinery dealers can mix TV-MC compact shredders, TV-PTO tractor chippers, compact TV-WC/WS units, and palletized spare blades inside one 20GP or 40HQ trial container, with exact packing geometry confirmed on a factory container loading drawing prior to production."
+    }
+  ]
+};

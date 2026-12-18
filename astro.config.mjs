@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { parse } from 'yaml';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,7 +16,7 @@ const siteUrl = (process.env.SITE_URL || 'https://www.timbervik.com')
   .replace(/\/+$/, '');
 
 const KNOWN_PREFIXES =
-  'images|downloads|products|solutions|cases|about|service|dealers|contact|privacy|terms|thank-you|api|sitemap-index\\.xml';
+  'blog|llms\\.txt|images|downloads|products|solutions|cases|about|service|dealers|contact|privacy|terms|thank-you|api|sitemap-index\\.xml';
 
 async function walkFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
@@ -89,13 +90,59 @@ function subpathBaseIntegration(base) {
   };
 }
 
+const buildDate = new Date().toISOString().slice(0, 10);
+const articleDates = new Map();
+for (const file of await walkFiles(fileURLToPath(new URL('./src/content/blog/', import.meta.url)))) {
+  if (!file.endsWith('.md')) continue;
+  const [, frontmatter] = (await fs.readFile(file, 'utf8')).split(/^---\s*$/m);
+  const { slug, updatedDate } = parse(frontmatter);
+  if (articleDates.has(slug)) throw new Error(`Duplicate blog slug: ${slug}`);
+  articleDates.set(slug, updatedDate);
+}
+
+const manifest = JSON.parse(await fs.readFile(new URL('./src/data/asset-manifest.json', import.meta.url), 'utf8'));
+const images = new Map(Object.values(manifest.assets).map(asset => [asset.src, asset]));
+
+function sizeGuideImages(node) {
+  const image = node.type === 'image' && images.get(node.url);
+  if (image) {
+    node.data ??= {};
+    node.data.hProperties = {
+      ...node.data.hProperties, width: image.width, height: image.height, loading: 'lazy',
+    };
+  }
+  node.children?.forEach(sizeGuideImages);
+}
+
+// The approved files repeat the frontmatter FAQ at the end of the body.
+// Keep the source intact and render that section once via FaqAccordion.
+function guideMarkdown() {
+  return (tree, file) => {
+    if (!file.data.astro?.frontmatter?.faq) return;
+    sizeGuideImages(tree);
+    const index = tree.children.findIndex(node =>
+      node.type === 'heading' && node.depth === 2 &&
+      node.children[0]?.value === 'Frequently Asked Questions'
+    );
+    if (index < 0) return;
+    let end = index + 1;
+    while (end < tree.children.length && !(tree.children[end].type === 'heading' && tree.children[end].depth <= 2)) end++;
+    tree.children.splice(index, end - index);
+  };
+}
+
 export default defineConfig({
+  markdown: { smartypants: false, remarkPlugins: [guideMarkdown] },
   site: siteUrl,
   ...(normalizedBase ? { base: normalizedBase } : {}),
   output: 'static',
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      serialize(item) {
+        const slug = new URL(item.url).pathname.match(/\/blog\/([^/]+)\/$/)?.[1];
+        return { ...item, lastmod: articleDates.get(slug) ?? buildDate };
+      },
       filter: (page) =>
         !page.includes('/thank-you') && !page.includes('/404'),
     }),

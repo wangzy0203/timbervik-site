@@ -1,4 +1,6 @@
 ---
+import GeoBlocks from '../components/GeoBlocks.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StaticHonorsWall from '../components/StaticHonorsWall.astro';
 import CatalogCtaBand from '../components/CatalogCtaBand.astro';
@@ -6,6 +8,7 @@ import EngineeringRfqForm from '../components/EngineeringRfqForm.astro';
 import {
   HERO_DATA,
   HOME_SECTIONS,
+  HOME_GEO,
   HOME_SEO,
   TIER_JUMP_CAPSULES,
 } from '../data/site';
@@ -25,7 +28,7 @@ import {
   QC_STAGES,
 } from '../data/about';
 import { WEAR_PARTS_TIERS } from '../data/service';
-import { SITE_CONTACT, buildCanonicalUrl, withBase } from '../lib/seo';
+import { buildFaqJsonLd, ORGANIZATION_REF, SITE_CONTACT, buildCanonicalUrl, withBase } from '../lib/seo';
 
 const heavySeries = getSeriesByTier('heavy-industrial');
 const commercialSeries = getSeriesByTier('commercial-municipal');
@@ -58,11 +61,7 @@ const webSiteJsonLd = {
   name: SITE_CONTACT.legalName,
   alternateName: SITE_CONTACT.brandName,
   url: buildCanonicalUrl('/', Astro.site),
-  publisher: {
-    '@type': 'Organization',
-    name: SITE_CONTACT.legalName,
-    url: buildCanonicalUrl('/', Astro.site),
-  },
+  publisher: ORGANIZATION_REF,
 };
 ---
 
@@ -71,7 +70,7 @@ const webSiteJsonLd = {
   description={HOME_SEO.description}
   canonicalPath="/"
   ogImage={HERO_DATA.image.src}
-  jsonLd={webSiteJsonLd}
+  jsonLd={HOME_GEO.faqs?.length ? [webSiteJsonLd, buildFaqJsonLd(HOME_GEO.faqs)] : webSiteJsonLd}
 >
   <!-- FLOATING SIGNAL ORANGE ENGINEERING SCALE RAIL (1:1 Scroll-Driven, Desktop >= 1280px) -->
   <nav class="tv-eng-rail" data-eng-rail aria-label="Engineering Page Scale">
@@ -192,6 +191,8 @@ const webSiteJsonLd = {
   </nav>
 
   <!-- SECTION 01: PARTITIONED 9-SERIES TECHNICAL CATALOG MATRIX -->
+  <GeoBlocks content={HOME_GEO} />
+
   <section class="sec" id="catalog">
     <div class="wrap">
       <div class="sec-top">
@@ -812,6 +813,11 @@ const webSiteJsonLd = {
   </section>
 
   <!-- CATALOG & ENGINEERING CTA BAND -->
+  {HOME_GEO.faqs?.length ? (
+    <section class="sec"><div class="wrap">
+      <FaqAccordion items={HOME_GEO.faqs} heading="Frequently Asked Questions" />
+    </div></section>
+  ) : null}
   <CatalogCtaBand
     primaryLabel="Open Full RFQ Page"
     primaryHref="/contact/"

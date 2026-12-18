@@ -1,4 +1,6 @@
 ---
+import GeoBlocks from '../../components/GeoBlocks.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SpecTable from '../../components/SpecTable.astro';
@@ -43,6 +45,10 @@ const productJsonLd = buildProductJsonLd(
     category: 'Wood Processing Machinery > Turnkey Line Auxiliaries',
     images: AUXILIARIES_DATA.photos.map((p) => p.image.src),
     additionalProperty: [
+      ...summaryColumns.map(({ key, label }) => ({
+        name: label,
+        value: [...new Set(summaryRows.map(row => row[key as keyof typeof row]))].join(' | '),
+      })),
       { name: 'Integrated Modules', value: `${AUXILIARIES_DATA.modules.length} Line Auxiliaries` },
       { name: 'Electrical Control Options', value: AUXILIARIES_DATA.voltageOptions.join(' | ') },
     ],
@@ -97,6 +103,7 @@ const jsonLd = [
   </section>
 
   <!-- 1. FOUR REAL AUXILIARY & PRODUCTION-LINE PHOTOS -->
+  <GeoBlocks content={AUXILIARIES_DATA} />
   <section class="sec sec-bone" id="line-photos">
     <div class="wrap">
       <div class="sec-top">
@@ -236,6 +243,8 @@ const jsonLd = [
       />
     </div>
   </section>
+
+  <GuideGrid series={[AUXILIARIES_DATA.slug]} />
 
   <CatalogCtaBand
     eyebrow="TURNKEY LINE ENGINEERING"

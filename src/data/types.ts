@@ -74,7 +74,25 @@ export interface ExportConfigInfo {
   bulletPoints: string[];
 }
 
-export interface ProductSeries {
+export interface GeoTable {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+  footnote?: string;
+}
+
+export interface GeoContent {
+  operations?: { label: string; text: string }[];
+  geoSummary?: string;
+  comparisonTable?: GeoTable;
+  capacityTable?: GeoTable;
+  faqs?: FaqItem[];
+}
+
+export interface ProductSeries extends GeoContent {
+  relatedSolutionSlugs: SolutionSlug[];
+  compareSeriesSlugs: ProductSeriesSlug[];
+  showDealerLink: boolean;
   slug: ProductSeriesSlug;
   code: string;
   name: string;
@@ -130,7 +148,7 @@ export interface AuxiliaryPhoto {
   image: ImageAsset;
 }
 
-export interface AuxiliariesPageData {
+export interface AuxiliariesPageData extends GeoContent {
   slug: 'auxiliaries';
   code: string;
   name: string;
@@ -159,7 +177,7 @@ export interface ChallengeSolution {
   solution: string;
 }
 
-export interface SolutionPage {
+export interface SolutionPage extends GeoContent {
   slug: SolutionSlug;
   code: string;
   title: string;

@@ -1,0 +1,63 @@
+---
+import { GUIDE_CTA } from '../../data/guide-cta';
+import { withBase } from '../../lib/seo';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CatalogCtaBand from '../../components/CatalogCtaBand.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
+import { buildBreadcrumbJsonLd, buildCanonicalUrl } from '../../lib/seo';
+
+const title = 'Wood Processing & Biomass Engineering Guides';
+const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Engineering Guides' }];
+const entries = (await getCollection('blog')).sort((a, b) =>
+  b.data.pubDate.localeCompare(a.data.pubDate) || a.id.localeCompare(b.id)
+);
+const categories = [...new Set(entries.map(({ data }) => data.category))];
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  url: buildCanonicalUrl('/blog/', Astro.site),
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: entries.map(({ data }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: data.title,
+      url: buildCanonicalUrl(`/blog/${data.slug}/`, Astro.site),
+    })),
+  },
+};
+---
+<BaseLayout title="Wood Chipper & Biomass Engineering Guides | TIMBERVIK" description="Technical guides on EU Stage V/EPA Tier 4 PTO compliance, drum vs disc chipping, nailed pallet magnets, wet palm brush, bedding lines & 20GP/40HQ loads." activeNav="blog" canonicalPath="/blog/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs, Astro.site), collection]}>
+  <Breadcrumbs items={breadcrumbs} />
+  <header class="page-header page-header-bone">
+    <div class="wrap">
+      <span class="sec-num">ENGINEERING LIBRARY · TECHNICAL GUIDES & SIZING</span>
+      <h1 class="page-title">{title}</h1>
+      <p class="page-lead">Field-tested engineering guides covering EU Stage V and EPA Tier 4 power selection, drum versus disc chipper sizing, magnetic nail extraction on demolition pallets, wet oil-palm anti-wrap feeding, low-dust bedding plants, and 20GP/40HQ container packing logic.</p>
+      <div class="page-header-actions">
+        <a class="btn-primary" href={withBase('/contact/')}>Consult Factory Engineers</a>
+        <a class="btn-secondary" href={withBase('/products/')}>Browse All 9 Series</a>
+      </div>
+    </div>
+  </header>
+  <div class="wrap guide-filters" data-guide-filters role="group" aria-label="Filter engineering guides by category">
+    <button type="button" aria-pressed="true" data-category="">All Guides</button>
+    {categories.map(category => (
+      <button type="button" aria-pressed="false" data-category={category}>{category}</button>
+    ))}
+  </div>
+  <p class="wrap mono" role="status">Showing <span data-guide-count>{entries.length}</span> of {entries.length} Engineering Guides</p>
+  <GuideGrid entries={entries} />
+  <CatalogCtaBand {...GUIDE_CTA} />
+</BaseLayout>
+<style>
+  [role="status"] { margin-block: 18px 0; font-size: 13px; }
+  .guide-filters { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 32px; }
+  button { padding: 12px 16px; color: var(--graphite); background: var(--white); border: 1px solid var(--grid-line); font-size: 14px; cursor: pointer; }
+  button:hover { border-color: var(--orange); }
+  button[aria-pressed="true"] { background: var(--graphite); color: var(--white); border-color: var(--graphite); border-bottom-color: var(--orange); }
+</style>

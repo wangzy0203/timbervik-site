@@ -174,6 +174,7 @@ textarea {
 }
 
 .main-nav a {
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -2302,7 +2303,12 @@ html.tv-scroll-lock body {
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
-@media (max-width: 1120px) {
+@media (max-width: 1359px) {
+  .main-nav { gap: 14px; }
+  .header-inner { gap: 12px; }
+}
+
+@media (max-width: 1239px) {
   .main-nav,
   .header-actions .btn-secondary {
     display: none;
@@ -2312,6 +2318,9 @@ html.tv-scroll-lock body {
     display: inline-flex;
   }
 
+}
+
+@media (max-width: 1120px) {
   .hero-grid,
   .page-header-inner,
   .mfg-layout,

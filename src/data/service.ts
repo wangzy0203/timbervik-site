@@ -150,7 +150,7 @@ export const SERVICE_FAQS: FaqItem[] = [
 ];
 
 export const SERVICE_SEO: SeoMeta = {
-  title: '12-Month Warranty, Free Wear-Parts Kits & Lifetime Spares | TIMBERVIK',
+  title: '12-Month Warranty & Wood Chipper Wear Parts | TIMBERVIK',
   description:
-    '12-month non-wear core warranty, 3-tier complimentary first wear-parts kits, 24–48h remote video support, and factory-cost alloy knives, hammers, screens & bearings via DHL/FedEx.',
+    '12-month non-wear core warranty, free first wear-parts kits, 24-48h video support, and factory-cost knives, hammers & screens via DHL/FedEx. Order parts.',
 };

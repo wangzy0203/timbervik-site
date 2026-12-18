@@ -99,7 +99,9 @@ export const DEALER_FAQS: FaqItem[] = [
 ];
 
 export const DEALERS_SEO: SeoMeta = {
-  title: 'Machinery Dealers & 20GP/40HQ Mixed-Container Wholesale | TIMBERVIK',
+  title: 'Wood Chipper Wholesale & 20GP/40HQ Dealers | TIMBERVIK',
   description:
     'Partner with TIMBERVIK for 20GP/40HQ mixed-container wholesale across TV-MC compact shredders, emission-free TV-PTO tractor chippers, and TV-BC mobile chippers.',
 };
+
+export const CONTAINER_ENGINEERING_NOTE = "Fixed welded discharge chutes and protruding feed hoppers create wasted vertical clearance inside standard 20GP (approx. 2.28 m door height) and 40HQ (approx. 2.58 m door height) ocean containers, driving up landed freight cost per unit. TIMBERVIK engineers 360-degree discharge chutes on TV-BC, TV-PTO, and TV-MC130 with bolted flanged collars, builds foldable Cat I/II PTO feed hoppers, and packages TV-MC and compact TV-WC/TV-WS machines in stackable knock-down (KD) steel-frame crates. Nesting detached chutes, tow bars, and co-loaded spare-blade packs inside crate voids maximizes floor and vertical cube density across mixed-SKU shipments; exact unit counts per 20GP or 40HQ container are finalized on a factory loading layout drawing matched to each order's SKU mix and crate dimensions.";

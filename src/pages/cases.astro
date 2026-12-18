@@ -26,7 +26,7 @@ const seriesFilters = PRODUCT_SERIES.map((series) => ({
 
 const pageTitle = '27 Verified Field Cases Across 9 Machine Series | TIMBERVIK';
 const pageDescription =
-  'Inspect 27 real field deployments and live factory material trials across all 9 TIMBERVIK series: TV-PS, TV-DC, TV-PC, TV-SR, TV-BC, TV-WC, TV-WS, TV-PTO, and TV-MC.';
+  'Review 27 verified field cases and live factory timber trials across all 9 TIMBERVIK series (TV-PS to TV-MC). Request trial video for your feedstock.';
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd(breadcrumbs, Astro.site);
 
@@ -48,7 +48,7 @@ const collectionJsonLd = {
       '@type': 'ListItem',
       position: idx + 1,
       name: c.title,
-      url: buildCanonicalUrl(c.productUrl, Astro.site),
+      url: buildCanonicalUrl(`/cases/#${c.id}`, Astro.site),
     })),
   },
 };
@@ -116,7 +116,7 @@ const collectionJsonLd = {
       <div class="cases-grid" id="casesLibraryGrid">
         {
           REAL_CASES.map((c, idx) => (
-            <article class="case-cell" data-series={c.seriesSlug}>
+            <article id={c.id} class="case-cell" data-series={c.seriesSlug}>
               <div class="case-photo">
                 <img
                   src={withBase(c.image.src)}
@@ -180,6 +180,8 @@ const collectionJsonLd = {
 </BaseLayout>
 
 <style>
+  .case-cell { scroll-margin-top: calc(var(--header-h) + 20px); }
+
   .case-cell[hidden] {
     display: none;
   }

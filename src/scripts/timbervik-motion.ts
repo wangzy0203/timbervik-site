@@ -460,6 +460,26 @@ function initProductStageTabs() {
      2) Toggle visibility & capture lastRects + newHeight
      3) Lock old min-height -> transition to newHeight -> FLIP only moved cards
    ============================================================================ */
+function initGuideFilter() {
+  const filters = document.querySelector<HTMLElement>('[data-guide-filters]');
+  if (!filters) return;
+  const buttons = filters.querySelectorAll<HTMLButtonElement>('button');
+  const cards = document.querySelectorAll<HTMLElement>('[data-guide-category]');
+  for (const button of buttons) {
+    const select = () => {
+      const category = button.dataset.category;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      cards.forEach(card => {
+        card.hidden = !!category && card.dataset.guideCategory !== category;
+      });
+      const count = document.querySelector('[data-guide-count]');
+      if (count) count.textContent = String(Array.from(cards).filter(card => !card.hidden).length);
+    };
+    button.addEventListener('click', select);
+    registerCleanup(() => button.removeEventListener('click', select));
+  }
+}
+
 function initCasesFilter() {
   const tablist = document.querySelector<HTMLElement>('.filter-tabs');
   const grid = document.getElementById('casesLibraryGrid') as HTMLElement | null;
@@ -1383,6 +1403,7 @@ function bootPage() {
   initInspectTabs();
   initProductStageTabs();
   initCasesFilter();
+  initGuideFilter();
   initFaqAccordions();
   initScrollDrivenNarratives();
   initSelectForRfqButtons();

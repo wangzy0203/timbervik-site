@@ -1,4 +1,6 @@
 ---
+import GeoBlocks from '../../components/GeoBlocks.astro';
+import GuideGrid from '../../components/GuideGrid.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -124,6 +126,8 @@ const faqJsonLd = buildFaqJsonLd(solution.faqs);
       }
     </div>
   </section>
+
+  <GeoBlocks content={solution} />
 
   <section class="sec sec-bone">
     <div class="wrap">
@@ -371,6 +375,8 @@ const faqJsonLd = buildFaqJsonLd(solution.faqs);
       />
     </div>
   </section>
+
+  <GuideGrid series={solution.recommendedSeriesSlugs} />
 
   <CatalogCtaBand
     eyebrow={`${solution.code} · LINE QUOTATION`}

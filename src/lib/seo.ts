@@ -1,3 +1,7 @@
+import { PRODUCT_SERIES } from '../data/products';
+
+export const ORGANIZATION_REF = { '@id': 'https://www.timbervik.com/#organization' };
+
 export const SITE_CONTACT = {
   brandName: 'TIMBERVIK',
   legalName: 'TIMBERVIK Wood Processing Machinery',
@@ -22,6 +26,7 @@ export interface BreadcrumbItem {
 }
 
 export interface ProductSpecProperty {
+  description?: string;
   name: string;
   value: string;
 }
@@ -32,6 +37,8 @@ export interface ProductJsonLdInput {
   description: string;
   url: string;
   category?: string;
+  flagshipModel?: string;
+  variants?: { model: string; properties: ProductSpecProperty[] }[];
   images?: string[];
   additionalProperty?: ProductSpecProperty[];
 }
@@ -126,6 +133,9 @@ export function buildOrganizationJsonLd(site?: URL | string): Record<string, unk
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_CONTACT.legalName,
+    ...ORGANIZATION_REF,
+    knowsAbout: PRODUCT_SERIES.map(({ name }) => name),
+    areaServed: 'Worldwide',
     alternateName: SITE_CONTACT.brandName,
     url: buildCanonicalUrl('/', origin),
     logo: buildOgImageUrl('/images/brand/primary-horizontal-light.svg', origin),
@@ -181,11 +191,17 @@ export function buildProductJsonLd(
       '@type': 'Brand',
       name: SITE_CONTACT.brandName,
     },
-    manufacturer: {
-      '@type': 'Organization',
-      name: SITE_CONTACT.legalName,
-      url: buildCanonicalUrl('/', site),
-    },
+    manufacturer: ORGANIZATION_REF,
+    mpn: product.flagshipModel,
+    model: product.flagshipModel,
+    hasVariant: product.variants?.map(({ model, properties }) => ({
+      '@type': 'Product',
+      name: model,
+      sku: model,
+      model,
+      manufacturer: ORGANIZATION_REF,
+      additionalProperty: properties.map(prop => ({ '@type': 'PropertyValue', ...prop })),
+    })),
     ...(product.images && product.images.length > 0
       ? { image: product.images.map((img) => buildOgImageUrl(img, site)) }
       : {}),
@@ -233,5 +249,40 @@ export function buildFaqJsonLd(faqs: FaqItem[]): Record<string, unknown> {
         text: faq.answer,
       },
     })),
+  };
+}
+
+export interface ArticleJsonLdInput {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified: string;
+  authorName: string;
+  keywords: string[];
+  articleSection: string;
+}
+
+export function buildArticleJsonLd(
+  article: ArticleJsonLdInput,
+  site?: URL | string
+): Record<string, unknown> {
+  const canonical = buildCanonicalUrl(article.url, site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: article.title,
+    description: article.description,
+    url: canonical,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    image: [buildOgImageUrl(article.image, site)],
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    articleSection: article.articleSection,
+    keywords: article.keywords.join(', '),
+    inLanguage: 'en',
+    author: { ...ORGANIZATION_REF, name: article.authorName },
+    publisher: ORGANIZATION_REF,
   };
 }

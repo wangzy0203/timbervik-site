@@ -67,7 +67,7 @@ export const MANUFACTURING_KPIS: ManufacturingKpi[] = [
   },
   {
     label: 'Annual Sales Scale',
-    value: 'RMB 200M (Approx. USD 28M)',
+    value: 'Approx. USD 28M',
   },
   {
     label: 'Patents & Global Reach',
@@ -345,7 +345,7 @@ export const ABOUT_FAQS: FaqItem[] = [
 ];
 
 export const ABOUT_SEO: SeoMeta = {
-  title: 'Manufacturing Campuses & 4-Stage Quality Protocol | TIMBERVIK',
+  title: 'ISO 9001 Wood Chipper Factory & 4-Stage QC | TIMBERVIK',
   description:
-    'Two modern campuses covering 100,000 m² (Founded 1973), 300+ staff, 50+ patents, ISO 9001/14001/45001 certification, 4-stage verifiable QC, and global 20GP/40HQ container dispatch.',
+    'Founded in 1973 across two 100,000 m² campuses with 300+ staff, 50+ patents, ISO 9001/14001/45001, and 4-stage live-load QC. Schedule a factory audit.',
 };

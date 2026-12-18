@@ -3,6 +3,41 @@ import type { SolutionPage, SolutionSlug } from './types';
 export const INDUSTRY_SOLUTIONS: SolutionPage[] = [
   {
     slug: 'biomass-power-pellet-plants',
+    "geoSummary": "TIMBERVIK biomass power and wood pellet pre-processing lines (1-80 t/h) separate primary chipping (TV-DC drum or TV-PC disc, 15-35 mm chips) from secondary TV-WC1200 hammer milling to <= 5-6 mm sawdust at 10-15% moisture. Configured for 380V/480V/220V plants, every line targets high-friction wood pellet ring dies rather than grain or forage feed mills.",
+    "capacityTable": {
+      "columns": [
+        "Capacity Tier",
+        "Typical Feedstock",
+        "Primary & Secondary TIMBERVIK Models",
+        "Reference Main Power Range",
+        "Target Output Specification"
+      ],
+      "rows": [
+        [
+          "Small Workshop (1–3 t/h)",
+          "Branches, sawmill offcuts, dry timber scraps (<= 220 mm)",
+          "Single-pass TV-WC800 or TV-WC1000 + cyclone & baghouse collector",
+          "37–75 kW electric (or 60–100 HP diesel mobile)",
+          "<= 5–6 mm wood pellet sawdust (4–6 mm screen) or 2–4 mm charcoal briquette dust"
+        ],
+        [
+          "Medium Commercial Plant (5–20 t/h)",
+          "Mixed sawmill slabs, debarked logs (<= 250 mm), bamboo",
+          "TV-DC216 / TV-DC218 (or TV-PC600 for straight logs) + drying stage + TV-WC1200 + cyclone/pulse baghouse",
+          "145–270 kW combined main motors (380V/480V 3-phase)",
+          "15–35 mm boiler chips or <= 5–6 mm uniform dry sawdust (10–15% moisture) for wood pellet ring dies"
+        ],
+        [
+          "Heavy Industrial Plant (25–80 t/h)",
+          "Roundwood logs (<= 500 mm), bark-stripped pulp/OSB logs, forestry slash",
+          "Upstream trough/ring debarker + TV-DC2110–TV-DC2116 (or TV-PC1210 15–45 t/h) + parallel TV-WC1200 hammer mills (for pellet lines)",
+          "220–400 kW primary chipper (+ 90–160 kW per TV-WC1200 stage)",
+          "15–35 mm CHP boiler/MDF chips, low-fines pulp/OSB chips, or high-tonnage <= 5–6 mm pellet line feed"
+        ]
+      ],
+      "caption": "Capacity-Tier Line Configuration Matrix",
+      "footnote": "Reference line configurations; final motor power, conveyors, and electrical cabinets are engineered per timber density, moisture, and local grid standards."
+    },
     code: 'SOL-01',
     title: 'Biomass Power & Wood Pellet Pre-Processing',
     eyebrow: 'SOLUTION 01 · BIOMASS FUEL & PELLET LINES',
@@ -96,13 +131,48 @@ export const INDUSTRY_SOLUTIONS: SolutionPage[] = [
     ],
     seo: {
       title:
-        'Biomass Power & Wood Pellet Pre-Processing Solutions | TIMBERVIK',
+        'Biomass Power & Wood Pellet Pre-Processing | TIMBERVIK',
       description:
         'Industrial wood chipping and <= 5–6 mm sawdust milling lines (TV-DC, TV-PC, TV-WC1200) engineered for wood pellet plants and biomass CHP boilers.',
     },
   },
   {
     slug: 'pallet-sawmill-recycling',
+    "geoSummary": "TIMBERVIK nailed pallet and construction formwork recycling lines (3-60+ t/h) replace fragile knife chippers with 1200-1800 mm chain apron feeders, TV-PS impact crushers or TV-DS low-RPM dual-shaft pre-shredders, PLC current-sensing overload reverse, and dual-stage overband plus magnetic head-pulley ferrous extraction to output nail-free 30-80 mm industrial boiler fuel.",
+    "capacityTable": {
+      "columns": [
+        "Capacity Tier",
+        "Typical Feedstock",
+        "Primary & Secondary TIMBERVIK Models",
+        "Reference Main Power Range",
+        "Target Output Specification"
+      ],
+      "rows": [
+        [
+          "Small Recycling Depot (3–15 t/h)",
+          "Whole nailed pallets, shipping crates, waste furniture",
+          "TV-DS800 (quiet low-dust pre-shred) or TV-PS1200 + 1200 mm chain apron + suspended overband magnet",
+          "37–110 kW electric (or 160–200 HP diesel on PS1200)",
+          "Coarse primary shred (TV-DS800) or nail-free 30–80 mm boiler fuel chips (TV-PS1200)"
+        ],
+        [
+          "Medium Commercial Yard (15–35 t/h)",
+          "Stacked pallets, concrete formwork panels, mixed C&D timber",
+          "TV-PS1400 or tracked TV-PST (optional TV-DS1200 pre-shredder for heavy steel) + overband magnet + magnetic head pulley",
+          "132–250 kW electric or 240–450 HP diesel",
+          "Clean 30–80 mm industrial CHP boiler fuel + continuous side-chute ferrous scrap recovery"
+        ],
+        [
+          "Heavy Industrial Facility (30–60+ t/h)",
+          "High-volume demolition timber, formwork, land-clearing debris",
+          "TV-PS1600 or TV-HG horizontal grinder (1500–1800 mm feed) + dual-stage magnetics + optional secondary TV-WC1200",
+          "220–315 kW electric or 300–600+ HP diesel",
+          "High-tonnage nail-free 30–80 mm power-plant fuel or secondary <= 12 mm briquette/pellet feed"
+        ]
+      ],
+      "caption": "Capacity-Tier Line Configuration Matrix",
+      "footnote": "Reference line configurations; final motor power, conveyors, and electrical cabinets are engineered per timber density, moisture, and local grid standards."
+    },
     code: 'SOL-02',
     title: 'Nail-Embedded Pallet, Formwork & Sawmill Recycling',
     eyebrow: 'SOLUTION 02 · PALLET & DEMOLITION WOOD RECYCLING',
@@ -196,13 +266,48 @@ export const INDUSTRY_SOLUTIONS: SolutionPage[] = [
     ],
     seo: {
       title:
-        'Pallet, Formwork & Sawmill Wood Waste Recycling Solutions | TIMBERVIK',
+        'Nailed Pallet & Formwork Wood Recycling Line | TIMBERVIK',
       description:
         'Heavy-duty nailed pallet crushers, dual-shaft shredders, chain apron feeders, and overband magnetic iron separators (3–60+ t/h) for wood waste recyclers.',
     },
   },
   {
     slug: 'municipal-land-clearing',
+    "geoSummary": "TIMBERVIK municipal tree care and tropical plantation clearing fleets (1.5-40 t/h) combine anti-wrap dual hydraulic press-roller brush chippers (TV-BC, remote-tracked TV-BCT) for wet oil-palm fronds and canopy limbs with grapple-fed TV-SR3000 rotary tub crushers for 1.2-2.4 m uprooted stumps, alongside yard-tow or optional braked highway axles and engine-free TV-PTO units.",
+    "capacityTable": {
+      "columns": [
+        "Capacity Tier",
+        "Typical Feedstock",
+        "Primary & Secondary TIMBERVIK Models",
+        "Reference Main Power Range",
+        "Target Output Specification"
+      ],
+      "rows": [
+        [
+          "Small Municipal / Rural Crew (1.5–4 t/h)",
+          "Pruned canopy limbs, park brush, orchard branches (100–200 mm)",
+          "TV-BC150 / TV-BC200 (yard-tow standard; optional braked highway axle) or tractor-mounted TV-PTO150R / TV-PTO200R",
+          "32–75 HP diesel (TV-BC) or 30–80 HP 540 RPM tractor PTO",
+          "20–50 mm tipper-loaded arborist mulch chips (20–40 mm on TV-PTO)"
+        ],
+        [
+          "Medium Contractor / Plantation (5–15 t/h)",
+          "Wet oil-palm fronds, rubberwood limbs, wet roadside slopes (160–350 mm)",
+          "TV-BC250 / TV-BC300 (anti-wrap dual hydraulic rollers) or remote-control tracked TV-BCT + depot straight-blade knife grinder",
+          "50–220 HP diesel (standard Tier 2/3 or optional EPA/Stage V)",
+          "20–50 mm zero-burn plantation mulch or haul-out biomass chips"
+        ],
+        [
+          "Heavy Land-Clearing & Replanting (15–40 t/h)",
+          "Whole trunks up to 500 mm & uprooted 1.2–2.4 m rubber/oil-palm stumps",
+          "TV-BC450 grapple-crane mobile chipping station (15–30 t/h) + TV-SR3000 rotary tub stump crusher (15–40 t/h)",
+          "260–450 HP diesel (TV-BC450) / 300–450 HP diesel or 200–315 kW electric (TV-SR3000)",
+          "High-volume roadside biomass chips + coarse soil-tolerant plantation root shred without open burning"
+        ]
+      ],
+      "caption": "Capacity-Tier Line Configuration Matrix",
+      "footnote": "Reference line configurations; final motor power, conveyors, and electrical cabinets are engineered per timber density, moisture, and local grid standards."
+    },
     code: 'SOL-03',
     title: 'Municipal Tree Care, Forestry & Tropical Land Clearing',
     eyebrow: 'SOLUTION 03 · MOBILE & PLANTATION CLEARING',
@@ -295,13 +400,48 @@ export const INDUSTRY_SOLUTIONS: SolutionPage[] = [
     ],
     seo: {
       title:
-        'Municipal Tree Care, Forestry & Tropical Land Clearing Solutions | TIMBERVIK',
+        'Municipal Tree Care & Plantation Clearing | TIMBERVIK',
       description:
         'Mobile diesel and tracked brush chippers (TV-BC, TV-BCT), rotary stump crushers (TV-SR3000), and tractor PTO chippers for municipal crews and plantations.',
     },
   },
   {
     slug: 'bedding-dealer-distribution',
+    "geoSummary": "TIMBERVIK combines turnkey low-dust curled wood shaving plants (TV-WS420-1000, optional drying above 20% moisture, rotary trommel dedusting, and 20-25 kg hydraulic balers at 0.2-2.5 t/h for equine, poultry, and dairy cattle bedding) with 20GP/40HQ mixed-SKU dealer wholesale containers uniting EPA/Euro V TV-MC shredders and emission-free 540 RPM TV-PTO chippers.",
+    "capacityTable": {
+      "columns": [
+        "Capacity Tier",
+        "Typical Feedstock / Business Scope",
+        "Primary & Secondary TIMBERVIK Models",
+        "Reference Main Power Range",
+        "Target Output Specification"
+      ],
+      "rows": [
+        [
+          "Small Farm Bedding / 20GP Trial Dealer (0.2–0.6 t/h)",
+          "Debarked softwood cants (<= 120 mm) or entry 20GP mixed dealer container",
+          "Bedding: TV-WS420 / TV-WS600 + cyclone screen; Dealer 20GP: TV-MC50/100/100T + TV-PTO100S/150R + TV-WC420/500",
+          "7.5–22 kW electric (TV-WS) / 7–15 HP gas & 18–60 HP tractor PTO",
+          "0.2–1.5 mm soft curled horse/poultry shavings or high-turn retail dealer inventory + co-loaded spare blades"
+        ],
+        [
+          "Medium Commercial Bedding Plant (0.8–1.2 t/h)",
+          "Debarked pine/spruce/poplar logs & sawmill edgings (<= 160 mm)",
+          "TV-WS800 + optional airflow dryer (green logs > 20% moisture) + rotary trommel dedusting screen + semi-auto hydraulic baler",
+          "30–37 kW primary shaver (+ matched dryer/screen/baler motors)",
+          "Low-dust 0.2–0.5 mm poultry/pet or 0.8–1.5 mm equine shavings (<= 15–18% moisture) in 20–25 kg wrapped bales"
+        ],
+        [
+          "Heavy Commercial Bedding / 40HQ Regional Dealer (1.5–2.5 t/h)",
+          "Continuous <= 250 mm debarked softwood logs or full-range 40HQ dealer container",
+          "Bedding: TV-WS1000 heavy dual-box shaver + rotary dryer + trommel deduster + auto baler; Dealer 40HQ: TV-BC150/200 + TV-PTO150R/200R + TV-MC100/100T + TV-WS600/800",
+          "55–75 kW primary shaver (380V/480V/220V) / mixed dealer fleet",
+          "Continuous commercial 20–25 kg export-ready equine/poultry/dairy cattle bedding bales or regional stocking fleet + 1–2 year wear-parts pack"
+        ]
+      ],
+      "caption": "Capacity-Tier Line Configuration Matrix",
+      "footnote": "Reference line configurations; final motor power, conveyors, and electrical cabinets are engineered per timber density, moisture, and local grid standards."
+    },
     code: 'SOL-04',
     title: 'Equine/Poultry Bedding & Dealer Container Wholesale',
     eyebrow: 'SOLUTION 04 · BEDDING PLANTS & 20GP/40HQ DEALERS',
@@ -395,7 +535,7 @@ export const INDUSTRY_SOLUTIONS: SolutionPage[] = [
     ],
     seo: {
       title:
-        'Equine/Poultry Bedding & 20GP/40HQ Dealer Wholesale Solutions | TIMBERVIK',
+        'Equine/Poultry Bedding & Dealer Wholesale | TIMBERVIK',
       description:
         'Low-dust 0.2–1.5 mm curled wood shaving lines (TV-WS + dryer + baler) and mixed-container 20GP/40HQ dealer wholesale programs (TV-MC & emission-free TV-PTO).',
     },

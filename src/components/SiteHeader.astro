@@ -3,7 +3,7 @@ import BrandLogo from './BrandLogo.astro';
 import { SITE_CONTACT, withBase } from '../lib/seo';
 
 export interface Props {
-  activeNav?: 'products' | 'solutions' | 'cases' | 'about' | 'service' | 'dealers' | 'contact' | '';
+  activeNav?: 'blog' | 'products' | 'solutions' | 'cases' | 'about' | 'service' | 'dealers' | 'contact' | '';
 }
 
 const { activeNav = '' } = Astro.props;
@@ -12,6 +12,7 @@ const navItems = [
   { key: 'products', label: 'Products', href: withBase('/products/') },
   { key: 'solutions', label: 'Solutions', href: withBase('/solutions/') },
   { key: 'cases', label: 'Cases', href: withBase('/cases/') },
+  { key: 'blog', label: 'Guides', href: withBase('/blog/') },
   { key: 'about', label: 'About', href: withBase('/about/') },
   { key: 'service', label: 'Service', href: withBase('/service/') },
   { key: 'dealers', label: 'Dealers', href: withBase('/dealers/') },
