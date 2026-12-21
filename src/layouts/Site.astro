@@ -1,0 +1,81 @@
+---
+import pages from '../data/pages.json';
+import organization from '../data/organization.json';
+import navigation from './navigation.html?raw';
+import footer from './footer.html?raw';
+
+interface Props {
+  route: string;
+  content: string;
+}
+interface Metadata {
+  title: string;
+  socialTitle?: string;
+  description: string;
+  image: string;
+  noindex?: boolean;
+  bodyClass?: string;
+  schema: object[];
+}
+
+const { route, content } = Astro.props;
+const page: Metadata = pages[route as keyof typeof pages];
+if (!page) throw new Error('Missing metadata for ' + route);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = Astro.site!.origin + base;
+const canonical = root + route;
+const socialTitle = page.socialTitle ?? page.title;
+const section = '/' + route.split('/')[1] + '/';
+const menu = navigation.replace(
+  '<a data-route="' + section + '"',
+  '<a aria-current="page" data-route="' + section + '"'
+);
+
+// These fragments are checked-in markup. The browser uses unprefixed data-route
+// and data-page keys to carry the selected configuration between pages.
+function withBase(html: string) {
+  return base ? html.replace(/(\s(?:href|src|srcset)=")\/(?!\/)/g, '$1' + base + '/') : html;
+}
+
+function structuredData(item: object) {
+  return JSON.stringify(item)
+    .replaceAll('https://www.timbervik.com/', root + '/')
+    .replaceAll('<', '\\u003c');
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>{page.title}</title>
+    <meta content={page.description} name="description" />
+    <link href={canonical} rel="canonical" />
+    <link href={base + '/images/brand/icon-app-simplified.svg'} rel="icon" type="image/svg+xml" />
+    {page.noindex && <meta content="noindex, nofollow" name="robots" />}
+    <meta content="website" property="og:type" />
+    <meta content={organization.name} property="og:site_name" />
+    <meta content={socialTitle} property="og:title" />
+    <meta content={page.description} property="og:description" />
+    <meta content={canonical} property="og:url" />
+    <meta content={root + page.image} property="og:image" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content={socialTitle} name="twitter:title" />
+    <meta content={page.description} name="twitter:description" />
+    <meta content={root + page.image} name="twitter:image" />
+    <meta content="true" name="astro-view-transitions-enabled" />
+    <meta content="animate" name="astro-view-transitions-fallback" />
+    {[organization, ...page.schema].map(item => (
+      <script is:inline type="application/ld+json" set:html={structuredData(item)} />
+    ))}
+    {route === '/contact/' && <meta content="form-action 'none'" http-equiv="Content-Security-Policy" />}
+    <link href={base + '/design.css'} rel="stylesheet" />
+    <script is:inline defer src={base + '/site.js'}></script>
+  </head>
+  <body class={page.bodyClass} data-page={route}>
+    <Fragment set:html={withBase(menu)} />
+    <main id="main-content" set:html={withBase(content)}></main>
+    <Fragment set:html={withBase(footer)} />
+  </body>
+</html>

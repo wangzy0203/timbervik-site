@@ -1,6 +1,6 @@
 # TIMBERVIK Wood Processing Machinery
 
-> TIMBERVIK (https://www.timbervik.com) is a direct manufacturer of industrial, commercial, and compact wood processing and biomass pre-processing machinery. Manufacturing facility founded in 1973 in Xingyang, Zhengzhou, Henan, China, operating two modern campuses covering 100,000 m² (150 mu) with 300+ staff (>20% R&D and process engineers), 50+ patents, and ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 management systems. All machinery carries a 12-month warranty on core non-wear structural components (main frame, rotor housing, main shaft, gearbox) plus a complimentary first wear-parts starter kit tailored to equipment tier.
+> TIMBERVIK (https://www.timbervik.com) is a direct manufacturer of industrial, commercial, and compact wood processing and biomass pre-processing machinery. All machinery carries a 12-month warranty on core non-wear structural components (main frame, rotor housing, main shaft, gearbox) plus a complimentary first wear-parts starter kit tailored to equipment tier.
 
 ## Official Export Contact
 
@@ -54,8 +54,8 @@
 
 - [Full Machinery Catalog](https://www.timbervik.com/products/): Partitioned 3-tier overview of all 9 series (42 models) and 7 auxiliary modules.
 - [Industry Solutions Overview](https://www.timbervik.com/solutions/): Feedstock-to-output process architecture across 4 industrial and fleet verticals.
-- [27 Verified Field Cases](https://www.timbervik.com/cases/): Documented deployments and live factory timber tests across all 9 series.
-- [Manufacturing Campuses & 4-Stage QC](https://www.timbervik.com/about/): Two 100,000 m² campuses, ISO 9001/14001/45001, CNC dynamic rotor balancing, and 100% live-load test videos.
+- [Cases](https://www.timbervik.com/cases/)
+- [Manufacturing Campuses & 4-Stage QC](https://www.timbervik.com/about/)
 - [12-Month Warranty & Wear Parts](https://www.timbervik.com/service/): 3-tier complimentary first wear-parts kits, 24-48h remote video diagnostics, and lifetime factory-cost spares via DHL/FedEx.
 - [Dealers & 20GP/40HQ Mixed-Container Wholesale](https://www.timbervik.com/dealers/): Mixed-SKU trial and regional dealer container programs, co-loaded spare parts, and distributor support.
 - [Request Engineering Quotation](https://www.timbervik.com/contact/): Direct factory FOB/CIF quotation and 20GP/40HQ container loading plan desk (24-48h response SLA).

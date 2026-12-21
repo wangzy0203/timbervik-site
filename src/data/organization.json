@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TIMBERVIK Wood Processing Machinery",
+  "@id": "https://www.timbervik.com/#organization",
+  "knowsAbout": [
+    "Pallet & Formwork Crusher / Horizontal Grinder",
+    "Industrial Drum Wood Chipper",
+    "Industrial Disc Wood Chipper",
+    "Dual-Shaft Wood Shredder & Stump Crusher",
+    "Mobile Diesel & Tracked Brush Chipper",
+    "Sawdust Mill & Heavy Hammer Mill",
+    "Wood Shaving Machine (Equine & Poultry Bedding)",
+    "Tractor 3-Point Hitch PTO Wood Chipper",
+    "Compact Gasoline & Electric Garden Shredder"
+  ],
+  "areaServed": "Worldwide",
+  "alternateName": "TIMBERVIK",
+  "url": "https://www.timbervik.com/",
+  "logo": "https://www.timbervik.com/images/brand/primary-horizontal-light.svg",
+  "foundingDate": "1973",
+  "description": "TIMBERVIK Wood Processing Machinery manufactures full-range wood chippers, pallet and\n          formwork crushers, dual-shaft shredders, sawdust mills, and wood shaving machines.\n          Facility founded in 1973 in Zhengzhou, Henan, China.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Xingyang Industrial Zone",
+    "addressLocality": "Zhengzhou",
+    "addressRegion": "Henan",
+    "addressCountry": "CN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "sales@timbervik.com",
+    "telephone": "+86-175-0399-6333",
+    "availableLanguage": [
+      "English"
+    ]
+  }
+}

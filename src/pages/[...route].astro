@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+
+export function getStaticPaths() {
+  const views = import.meta.glob<string>('../views/**/index.html', {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  });
+  return Object.entries(views).map(([file, content]) => {
+    const directory = file.slice('../views/'.length, -'index.html'.length);
+    return {
+      params: { route: directory.slice(0, -1) || undefined },
+      props: { route: '/' + directory, content },
+    };
+  });
+}
+---
+<Site {...Astro.props} />
