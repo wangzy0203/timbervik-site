@@ -1141,3 +1141,8 @@ details.geo-summary-box{margin:24px 0 0;border-top:1px solid var(--line);max-wid
 }
 
 @media(min-width:1111px){.bar #links>a,.bar>.download,.bar>.btn-primary{white-space:nowrap}}
+
+.rfq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.rfq-status{margin-top:14px;font-size:14.5px;line-height:1.5;font-weight:600}
+.rfq-status.is-success{color:#155e2d;background:#edf8f0;border-left:3px solid #155e2d;padding:12px 14px}
+.rfq-status.is-fallback{color:#7c2d12;background:#fff4ed;border-left:3px solid var(--orange);padding:12px 14px}

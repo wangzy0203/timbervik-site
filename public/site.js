@@ -159,7 +159,7 @@ if(one('form')){
  if(known(params.get('unit')))field('notes').value=params.get('unit').toUpperCase();
  const reset=()=>{review.hidden=true;one('#sheet').replaceChildren();one('[data-rfq-mailto]').removeAttribute('href');one('[data-rfq-whatsapp]').removeAttribute('href')};
  const preset=field('material').value;
- const art=one('.contactArt img'),generic=art.src,root=new URL('images/',document.currentScript.src);
+ const art=one('.contactArt img'),generic=art.src,root=new URL('images/',document.currentScript.src),apiEndpoint=new URL('api/inquiry.php',document.currentScript.src).href;
  const genericLabel=art.alt;
  function powerConfig(){
   const k=choice.value.toLowerCase(),power=field('power'),info=one('#powerConfig');
@@ -193,24 +193,84 @@ if(one('form')){
  form.addEventListener('input',reset);
  form.addEventListener('change',reset);
  one('#edit').onclick=()=>{reset();choice.focus()};
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
   e.preventDefault();reset();
+  const docLang=(document.documentElement.lang||'en').toLowerCase().slice(0,2);
+  const ui={
+   en:{sending:'Submitting your specification to our export desk...',offline:'Offline preview mode: click Send via WhatsApp or Send via Email below to transmit your specification sheet.',sent:'Inquiry submitted to TIMBERVIK Export Desk. Reference ID: ',fallback:'Direct server dispatch is temporarily unavailable. Your specification sheet is ready below — click Send via WhatsApp or Send via Email to dispatch immediately.',btn:'Engineering Specification Sheet',btnBusy:'Submitting...'},
+   de:{sending:'Ihre Spezifikation wird an das Export-Ingenieurteam übermittelt...',offline:'Offline-Vorschaumodus: Klicken Sie unten auf „Per WhatsApp senden“ oder „Per E-Mail senden“.',sent:'Anfrage im TIMBERVIK-Werk registriert. Referenznummer: ',fallback:'Direktübermittlung derzeit nicht erreichbar. Ihr Spezifikationsblatt steht unten für den Versand per WhatsApp oder E-Mail bereit.',btn:'Spezifikationsblatt erstellen',btnBusy:'Wird gesendet...'},
+   ru:{sending:'Отправляем спецификацию в экспортный отдел завода...',offline:'Режим офлайн-просмотра: нажмите «Отправить в WhatsApp» или «Отправить по E-Mail» ниже.',sent:'Запрос зарегистрирован на заводе TIMBERVIK. Номер обращения: ',fallback:'Прямая отправка на сервер временно недоступна. Лист спецификации готов ниже для отправки через WhatsApp или E-Mail.',btn:'Сформировать лист спецификации',btnBusy:'Отправка...'}
+  }[docLang]||{sending:'Submitting...',offline:'Offline mode.',sent:'Inquiry submitted. Reference ID: ',fallback:'Direct server dispatch unavailable. Use WhatsApp or Email below.',btn:'Submit',btnBusy:'Submitting...'};
+  const statusEl=one('[data-rfq-status]',form), submitBtn=one('button[type=submit]',form), modeNote=one('#tyModeNote',form);
   let lines=[];
+  const payload={lang:docLang,page:page||location.pathname};
   for(const control of all('input,select,textarea',form)){
-   if(control.disabled||!control.value.trim())continue;
-   const label=control.labels[0].textContent.replace(' *','').trim();
+   if(control.disabled)continue;
+   const val=control.value.trim();
+   if(control.name)payload[control.name]=val;
+   if(!val||control.name==='website')continue;
+   const label=(control.labels&&control.labels[0]?control.labels[0].textContent:control.name).replace(' *','').trim();
    const term=document.createElement('dt'),value=document.createElement('dd');
-   term.textContent=label;value.textContent=control.value.trim();one('#sheet').append(term,value);
-   lines.push(label+': '+value.textContent);
+   term.textContent=label;value.textContent=val;one('#sheet').append(term,value);
+   lines.push(label+': '+val);
   }
   const body=encodeURIComponent(lines.join('\n'));
   one('[data-rfq-mailto]').href='mailto:'+form.dataset.email+'?subject=TIMBERVIK%20Engineering%20RFQ&body='+body;
   one('[data-rfq-whatsapp]').href='https://wa.me/'+form.dataset.whatsappDigits+'?text='+body;
-  review.hidden=false;review.focus();review.scrollIntoView({block:'start'});
+  const finish=(msg,isOk,receiptId)=>{
+   if(statusEl){statusEl.textContent=msg;statusEl.classList.toggle('is-success',Boolean(isOk));statusEl.classList.toggle('is-fallback',!isOk)}
+   if(modeNote&&receiptId){modeNote.textContent=msg}
+   review.hidden=false;review.focus();review.scrollIntoView({block:'start'});
+  };
+  if(location.protocol!=='http:'&&location.protocol!=='https:'){
+   finish(ui.offline,false,null);
+   return;
+  }
+  if(submitBtn){submitBtn.disabled=true;submitBtn.textContent=ui.btnBusy}
+  if(statusEl){statusEl.textContent=ui.sending;statusEl.classList.remove('is-success','is-fallback')}
+  try{
+   const res=await fetch(apiEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+   let data=null;
+   try{data=await res.json()}catch{}
+   if(res.ok&&data&&data.ok){
+    const msg=ui.sent+(data.id||'OK')+(data.message?' — '+data.message:'');
+    if(typeof window.tvTrack==='function'){
+     window.tvTrack('form_submit',{form_id:'contactRfqForm',page_lang:docLang,series:payload.series||'unspecified',delivery:'api'});
+     window.tvTrack('generate_lead',{form_id:'contactRfqForm',page_lang:docLang,series:payload.series||'unspecified',method:'inquiry_php'});
+    }
+    finish(msg,true,data.id);
+   }else if((res.status===422||res.status===429)&&data&&data.message){
+    if(statusEl){statusEl.textContent=data.message;statusEl.classList.add('is-fallback')}
+   }else{
+    finish((data&&data.message?data.message+' ':'')+ui.fallback,false,null);
+   }
+  }catch{
+   finish(ui.fallback,false,null);
+  }finally{
+   if(submitBtn){submitBtn.disabled=false;submitBtn.textContent=ui.btn}
+  }
  };
  one('button[type=submit]',form).disabled=false;
  addEventListener('pagehide',()=>{form.reset();reset()});
 }
+// Zero-PII conversion event delegation (gated inside window.tvTrack on production host)
+document.addEventListener('click',e=>{
+ const link=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+ if(!link||typeof window.tvTrack!=='function')return;
+ const href=link.getAttribute('href')||'';
+ const docLang=(document.documentElement.lang||'en').toLowerCase().slice(0,2);
+ const area=link.closest('footer')?'footer':link.closest('header')?'header':link.closest('.rfq-fallback-bar')?'rfq_fallback':'body';
+ if(/wa\.me\//i.test(href)){
+  window.tvTrack('whatsapp_click',{page_path:page||location.pathname,page_lang:docLang,link_area:area});
+ }else if(/^mailto:/i.test(href)){
+  window.tvTrack('email_inquiry_click',{page_path:page||location.pathname,page_lang:docLang,link_area:area});
+ }else if(/^tel:/i.test(href)){
+  window.tvTrack('phone_click',{page_path:page||location.pathname,page_lang:docLang,link_area:area});
+ }else if(/\.pdf(?:$|[?#])/i.test(href)||link.hasAttribute('download')){
+  const file=href.split('/').pop().split('?')[0]||'catalog.pdf';
+  window.tvTrack('catalogue_download',{page_path:page||location.pathname,page_lang:docLang,file_name:file,link_area:area});
+ }
+});
 // Two separate camera rigs, both rendering the complete closed TV-DC line.
 // Relative media URL follows the script, including offline file navigation.
 if(one('.opening')){
