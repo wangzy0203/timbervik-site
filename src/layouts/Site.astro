@@ -1,8 +1,12 @@
 ---
 import pages from '../data/pages.json';
 import organization from '../data/organization.json';
-import navigation from './navigation.html?raw';
-import footer from './footer.html?raw';
+import navigationEn from './navigation.html?raw';
+import footerEn from './footer.html?raw';
+import navigationDe from './navigation-de.html?raw';
+import footerDe from './footer-de.html?raw';
+import navigationRu from './navigation-ru.html?raw';
+import footerRu from './footer-ru.html?raw';
 
 interface Props {
   route: string;
@@ -13,6 +17,8 @@ interface Metadata {
   socialTitle?: string;
   description: string;
   image: string;
+  lang?: string;
+  alternates?: Record<string, string>;
   noindex?: boolean;
   bodyClass?: string;
   schema: object[];
@@ -22,20 +28,84 @@ const { route, content } = Astro.props;
 const page: Metadata = pages[route as keyof typeof pages];
 if (!page) throw new Error('Missing metadata for ' + route);
 
+const lang: 'en' | 'de' | 'ru' =
+  page.lang === 'de' ? 'de' : page.lang === 'ru' ? 'ru' : 'en';
+const localeMap: Record<string, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  ru: 'ru_RU',
+};
+const ogLocale = localeMap[lang] ?? 'en_US';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const root = Astro.site!.origin + base;
 const canonical = root + route;
 const socialTitle = page.socialTitle ?? page.title;
-const section = '/' + route.split('/')[1] + '/';
-const menu = navigation.replace(
-  '<a data-route="' + section + '"',
-  '<a aria-current="page" data-route="' + section + '"'
-);
+
+const navRaw = lang === 'de' ? navigationDe : lang === 'ru' ? navigationRu : navigationEn;
+const footerRaw = lang === 'de' ? footerDe : lang === 'ru' ? footerRu : footerEn;
+
+const segments = route.split('/').filter(Boolean);
+const activeRoute =
+  lang === 'en'
+    ? segments.length ? '/' + segments[0] + '/' : '/'
+    : segments.length > 1 ? '/' + segments[0] + '/' + segments[1] + '/' : '/' + segments[0] + '/';
+
+function fallbackTarget(targetLang: 'en' | 'de' | 'ru'): string {
+  if (page.alternates?.[targetLang]) return page.alternates[targetLang];
+  if (targetLang === 'en') return route.replace(/^\/(de|ru)\//, '/') || '/';
+  if (route.startsWith('/products/')) return `/${targetLang}/products/`;
+  if (route.startsWith('/contact/')) return `/${targetLang}/contact/`;
+  return `/${targetLang}/`;
+}
+
+const langLinks = [
+  { code: 'en' as const, short: 'EN', full: 'English', href: fallbackTarget('en') },
+  { code: 'de' as const, short: 'DE', full: 'Deutsch', href: fallbackTarget('de') },
+  { code: 'ru' as const, short: 'RU', full: 'Русский', href: fallbackTarget('ru') },
+];
+
+const langAria = lang === 'de' ? 'Sprache wählen' : lang === 'ru' ? 'Выбор языка' : 'Language switcher';
+const langSwitcherHtml =
+  `<div class="lang-switch" role="navigation" aria-label="${langAria}">` +
+  langLinks
+    .map(l =>
+      l.code === lang
+        ? `<a aria-current="true" class="lang-pill active" href="${l.href}" hreflang="${l.code}">${l.short}</a>`
+        : `<a class="lang-pill" href="${l.href}" hreflang="${l.code}">${l.short}</a>`
+    )
+    .join('') +
+  `</div>`;
+
+const footerLangsHtml =
+  `<span class="footer-langs">` +
+  langLinks
+    .map(l =>
+      l.code === lang
+        ? `<span aria-current="true">${l.full}</span>`
+        : `<a href="${l.href}" hreflang="${l.code}">${l.full}</a>`
+    )
+    .join('<span aria-hidden="true">·</span>') +
+  `</span>`;
+
+let menu = navRaw.replace('<!--LANG_SWITCH-->', langSwitcherHtml);
+if (activeRoute !== '/' || lang !== 'en') {
+  menu = menu.replace(
+    `<a data-route="${activeRoute}"`,
+    `<a aria-current="page" data-route="${activeRoute}"`
+  );
+}
+const footerHtml = footerRaw.replace('<!--FOOTER_LANGS-->', footerLangsHtml);
+
+const alternatesEntries = page.alternates
+  ? Object.entries(page.alternates)
+  : [];
+const isContactRoute = route === '/contact/' || route === '/de/contact/' || route === '/ru/contact/';
 
 // These fragments are checked-in markup. The browser uses unprefixed data-route
 // and data-page keys to carry the selected configuration between pages.
 function withBase(html: string) {
-  return base ? html.replace(/(\s(?:href|src|srcset)=")\/(?!\/)/g, '$1' + base + '/') : html;
+  return base ? html.replace(/(\s(?:href|src|srcset|poster)=")\/(?!\/)/g, '$1' + base + '/') : html;
 }
 
 function structuredData(item: object) {
@@ -45,17 +115,28 @@ function structuredData(item: object) {
 }
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>{page.title}</title>
     <meta content={page.description} name="description" />
-    <link href={canonical} rel="canonical" />
+    {!page.noindex && <link href={canonical} rel="canonical" />}
+    {alternatesEntries.map(([hreflang, target]) => (
+      <link href={root + target} hreflang={hreflang} rel="alternate" />
+    ))}
+    <link href={base + '/llms.txt'} rel="alternate" title="TIMBERVIK LLMs Summary" type="text/plain" />
+    <link href={base + '/llms-full.txt'} rel="alternate" title="TIMBERVIK Complete Technical Dossier" type="text/plain" />
     <link href={base + '/images/brand/icon-app-simplified.svg'} rel="icon" type="image/svg+xml" />
     {page.noindex && <meta content="noindex, nofollow" name="robots" />}
     <meta content="website" property="og:type" />
     <meta content={organization.name} property="og:site_name" />
+    <meta content={ogLocale} property="og:locale" />
+    {alternatesEntries
+      .filter(([code]) => code !== lang && code !== 'x-default' && localeMap[code])
+      .map(([code]) => (
+        <meta content={localeMap[code]} property="og:locale:alternate" />
+      ))}
     <meta content={socialTitle} property="og:title" />
     <meta content={page.description} property="og:description" />
     <meta content={canonical} property="og:url" />
@@ -69,13 +150,13 @@ function structuredData(item: object) {
     {[organization, ...page.schema].map(item => (
       <script is:inline type="application/ld+json" set:html={structuredData(item)} />
     ))}
-    {route === '/contact/' && <meta content="form-action 'none'" http-equiv="Content-Security-Policy" />}
+    {isContactRoute && <meta content="form-action 'none'" http-equiv="Content-Security-Policy" />}
     <link href={base + '/design.css'} rel="stylesheet" />
     <script is:inline defer src={base + '/site.js'}></script>
   </head>
   <body class={page.bodyClass} data-page={route}>
     <Fragment set:html={withBase(menu)} />
     <main id="main-content" set:html={withBase(content)}></main>
-    <Fragment set:html={withBase(footer)} />
+    <Fragment set:html={withBase(footerHtml)} />
   </body>
 </html>

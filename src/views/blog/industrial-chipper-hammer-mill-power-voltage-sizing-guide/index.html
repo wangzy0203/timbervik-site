@@ -1,0 +1,132 @@
+<nav aria-label="Breadcrumb" class="breadcrumbs"> <div class="wrap"> <ol class="breadcrumb-list"> <li> <a data-route="/" href="/">Home</a> </li><li> <span aria-hidden="true" class="breadcrumb-sep">/</span> <a data-route="/blog/" href="/blog/">Engineering Guides</a> </li><li> <span aria-hidden="true" class="breadcrumb-sep">/</span> <span aria-current="page">Industrial Wood Chipper Power, Voltage &amp; Emission Sizing</span> </li> </ol> </div> </nav>
+<article>
+<header class="wrap guide-heading">
+  <span class="sec-num">Compliance &amp; Power Selection · Market Focus: Industrial Timber Yards, Pellet Plants &amp; Off-Grid Forestry Sites</span>
+  <h1 class="page-title">Industrial Wood Chipper Power, Voltage &amp; Emission Sizing</h1>
+  <div class="mono">Author: TIMBERVIK Engineering Team · Published: <time datetime="2026-12-22">2026-12-22</time> · Updated: <time datetime="2026-12-22">2026-12-22</time> · 9 min read</div>
+  <img alt="Debarked roundwood logs up to 450 mm" fetchpriority="high" height="1200" src="/images/cases/tv-pc/tv-pc-case-02-2k.webp" width="1600"/>
+</header>
+<div class="wrap geo-blocks"><aside class="geo-summary-box"><strong class="sec-num">KEY ENGINEERING TAKEAWAY</strong><p>Stationary 3-phase electric wood processing lines (380V/50Hz, 480V/60Hz, or 220V/60Hz) eliminate diesel emission filings and fuel volatility on yards with adequate transformer capacity, using soft-starters and VFD-interlocked infeed conveyors (AUX-01) to absorb peak timber shock loads. Where sites operate off-grid, match standard export diesels for Tier 2/3 markets or explicitly quoted EU Stage V / EPA Tier 4 engines for regulated regions.</p></aside></div>
+<div class="wrap guide-layout">
+<div class="guide-body">
+  <p><strong>Direct Engineering Summary:</strong> Undersized site transformers, mismatched starter cabinets, or non-compliant diesel engines stall commissioning faster than any mechanical defect. When planning a <code>30–400 kW</code> stationary plant or a <code>160–600+ HP</code> mobile crushing yard across <a data-route="/products/tv-dc/" href="/products/tv-dc/">TV-DC drum chippers</a>, <a data-route="/products/tv-pc/" href="/products/tv-pc/">TV-PC disc chippers</a>, <a data-route="/products/tv-ps/" href="/products/tv-ps/">TV-PS pallet crushers</a>, <a data-route="/products/tv-sr/" href="/products/tv-sr/">TV-DS dual-shaft shredders</a>, and <a data-route="/products/tv-wc/" href="/products/tv-wc/">TV-WC hammer mills</a>, confirm electrical grid frequency, starting current limits, VFD conveyor interlocking, and regional non-road emission rules before fabrication starts.</p>
+  <hr/>
+  <h2 id="three-phase-voltage-and-starter-architecture">3-Phase Voltage Matching &amp; Motor Starting Strategy</h2>
+  <p>TIMBERVIK manufactures stationary industrial electrical cabinets to match regional power grids directly: <strong>380V / 50Hz</strong> (Europe, CIS, Asia, Australia, Africa), <strong>480V / 60Hz</strong> (United States, Canada), and <strong>220V / 60Hz</strong> (selected Latin American and East Asian industrial zones). Frequency differences matter mechanically: a 60 Hz motor runs 20% faster than a 50 Hz motor of the same pole count, so pulley ratios and motor windings must be matched at the factory rather than swapped casually on site.</p>
+  <p><img alt="TIMBERVIK industrial workshop full-load motor and electrical cabinet QC bay" height="675" loading="lazy" src="/images/factory/workshop-load-qc.webp" width="1200"/></p>
+  <p>High-inertia chipper drums, solid radial discs, and heavy pallet-crusher rotors draw substantial inrush current during startup. Match the starting cabinet to motor kW class:</p>
+  <ul>
+    <li><strong>7.5–30 kW Compact &amp; Mid-Size Lines (<code>TV-WC420–600</code>, <code>TV-WS420–800</code>):</strong> Star-delta (Y-Δ) reduced-voltage starters limit inrush spikes reliably on small workshop transformers.</li>
+    <li><strong>37–200 kW Production Lines (<code>TV-DC215–2110</code>, <code>TV-PC600–1210</code>, <code>TV-PS1200–1400</code>, <code>TV-WC800–1200</code>):</strong> Electronic soft-starters ramp heavy drums and hammer rotors smoothly over 15–30 seconds, reducing V-belt slip and avoiding main-breaker nuisance trips.</li>
+    <li><strong>220–400 kW Heavy Industrial Stations (<code>TV-DC2113–2116</code>, <code>TV-PS1600</code>, <code>TV-SR3000</code>):</strong> Soft-starters or medium/high-voltage motor packages paired with PLC current monitoring protect plant substations during continuous 16–24 hour shifts.</li>
+  </ul>
+  <hr/>
+  <h2 id="vfd-infeed-current-interlocking">Preventing Overload Trips with VFD Infeed Interlocking</h2>
+  <p>When a wheel loader drops a dense bundle of hardwood slabs or stacked formwork panels onto a fixed-speed conveyor, rotor current can jump above rated amperage in under two seconds. Pairing main drives with an <a data-route="/products/auxiliaries/#chain-conveyor" href="/products/auxiliaries/#chain-conveyor">AUX-01 VFD-interlocked chain apron feeder</a> closes that risk loop automatically.</p>
+  <p>Current transformers inside the PLC control cabinet track main rotor amperage continuously. Once load approaches roughly 85–90% of rated current, the PLC slows the infeed VFD proportionally; if an uncrushable steel bracket or massive knot spikes load further on <code>TV-PS</code> or <code>TV-DS</code>, the cabinet pauses and reverses the feeder and press roller automatically until rotor torque clears.</p>
+  <hr/>
+  <h2 id="electric-vs-diesel-power-matrix">Electric Grid vs. Diesel Drive Matrix Across Industrial Series</h2>
+  <div class="spec-table-wrap" tabindex="0"><table>
+    <thead>
+      <tr>
+        <th align="left">TIMBERVIK Series</th>
+        <th align="left">Stationary Electric Range</th>
+        <th align="left">Diesel Option Range</th>
+        <th align="left">Emission &amp; Deployment Boundary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td align="left"><strong><code>TV-DC215–2116</code></strong></td>
+        <td align="left">30–400 kW (380V/480V/220V)</td>
+        <td align="left">60–200 HP mobile opt. on <code>DC215–218</code></td>
+        <td align="left">Electric preferred for pellet/board mills (zero exhaust); diesel mobile suited to off-grid Tier 2/3 timber yards</td>
+      </tr>
+      <tr>
+        <td align="left"><strong><code>TV-PC600 / PC1210</code></strong></td>
+        <td align="left">30–250 kW (380V/480V/220V)</td>
+        <td align="left">60–350+ HP skid/mobile</td>
+        <td align="left">Stationary electric for pulp/OSB plants; diesel available in standard export or quoted EPA / EU Stage V spec</td>
+      </tr>
+      <tr>
+        <td align="left"><strong><code>TV-PS1200–1600 / PST / HG</code></strong></td>
+        <td align="left">90–315 kW (<code>PS1200–1600</code>, <code>HG</code> opt.)</td>
+        <td align="left">160–600+ HP (<code>PS</code>, tracked <code>PST</code>, <code>HG</code>)</td>
+        <td align="left">Fixed recycling depots save operating cost on 3-phase electric; tracked/mobile sites specify regional emission tier</td>
+      </tr>
+      <tr>
+        <td align="left"><strong><code>TV-DS800 / DS1200 / SR3000</code></strong></td>
+        <td align="left">37–250 kW dual electric (<code>DS</code>); 200–315 kW (<code>SR3000</code>)</td>
+        <td align="left">300–450 HP diesel (<code>SR3000</code>)</td>
+        <td align="left">Dual-shaft <code>TV-DS</code> runs exclusively on quiet, zero-exhaust electric drives; <code>TV-SR3000</code> supports yard diesel</td>
+      </tr>
+      <tr>
+        <td align="left"><strong><code>TV-WC420–1200</code> &amp; <code>TV-WS420–1000</code></strong></td>
+        <td align="left">7.5–160 kW (<code>WC</code>) / 7.5–75 kW (<code>WS</code>)</td>
+        <td align="left">15–100 HP (<code>WC420–1000</code>) / opt. on <code>WS420–800</code></td>
+        <td align="left">Indoor pellet and bedding lines standardize on 3-phase electric paired with baghouse dust collectors</td>
+      </tr>
+      <tr>
+        <td align="left"><strong><code>TV-BC150–450</code> &amp; <code>TV-BCT</code></strong></td>
+        <td align="left">12V/24V engine electrical</td>
+        <td align="left">32–450 HP diesel</td>
+        <td align="left">Tier 2/3 forestry uses standard export diesels; EU/UK/US/CA/AU require quoted Stage V / Tier 4 or engine-free <code>TV-PTO</code></td>
+      </tr>
+    </tbody>
+  </table></div>
+  <hr/>
+  <h2 id="transformer-and-hardwood-headroom">Sizing Transformer Headroom for Dense Hardwoods</h2>
+  <p>Rated throughput tables assume steady feeding of medium-density timber such as pine, spruce, or poplar. When a plant processes dry beech, oak, eucalyptus, acacia, or frozen Russian birch logs, specific cutting energy increases by roughly 20–35%. Always budget two margins during substation planning:</p>
+  <ol>
+    <li><strong>Main-Line vs. Auxiliary kW Summation:</strong> Include total connected load for chain apron feeders, outfeed conveyors, overband magnet drives, hydraulic lift power packs, and high-static cyclone fans (often 15–30% on top of main chipper or hammer-mill motor kW).</li>
+    <li><strong>One Frame Step Up for Dry Hardwood:</strong> If a mill plans continuous 15 t/h chipping on dry hardwood slabs, stepping from <code>TV-DC218</code> (90–110 kW) to <code>TV-DC2110</code> (160–220 kW) keeps operating current comfortably below thermal trip limits and reduces belt and bearing stress.</li>
+  </ol>
+  <p>Share your substation kVA limit, target voltage/frequency, timber species, and destination country via our <a data-route="/contact/" href="/contact/?series=auxiliaries">Engineering RFQ Desk</a> to receive a full electrical kW load schedule and CAD foundation drawing within 24–48 hours.</p>
+  <hr/>
+</div>
+<aside class="guide-tools">
+  <nav aria-label="On This Page">
+    <strong class="sec-num">On This Page</strong>
+    <a href="#three-phase-voltage-and-starter-architecture">3-Phase Voltage &amp; Starters</a>
+    <a href="#vfd-infeed-current-interlocking">VFD Infeed Interlocking</a>
+    <a href="#electric-vs-diesel-power-matrix">Electric vs. Diesel Matrix</a>
+    <a href="#transformer-and-hardwood-headroom">Transformer &amp; Hardwood Headroom</a>
+    <a href="#faq">Frequently Asked Questions</a>
+  </nav>
+  <div class="matches">
+    <h2>Matched TIMBERVIK Series</h2>
+    <div class="match">
+      <strong>AUX-01 · VFD Chain Feeder &amp; PLC Cabinet</strong>
+      <p class="mono">380V/50Hz · 480V/60Hz · 220V/60Hz · Amperage-interlocked feed control</p>
+      <div class="match-actions"><a data-route="/products/auxiliaries/" href="/products/auxiliaries/">View Auxiliaries</a><a class="btn-primary" data-route="/contact/" href="/contact/?series=auxiliaries">Quote Line</a></div>
+    </div>
+    <div class="match">
+      <strong>TV-DC · Industrial Drum Chipper</strong>
+      <p class="mono">30–400 kW Electric / Optional 60–200 HP Diesel · 3–80 t/h</p>
+      <div class="match-actions"><a data-route="/products/tv-dc/" href="/products/tv-dc/">View Specs</a><a class="btn-primary" data-route="/contact/" href="/contact/?series=tv-dc">Quote TV-DC</a></div>
+    </div>
+    <div class="match">
+      <strong>TV-PS · Pallet &amp; Formwork Crusher</strong>
+      <p class="mono">90–315 kW Electric / 160–600+ HP Diesel · PLC Auto-Reverse</p>
+      <div class="match-actions"><a data-route="/products/tv-ps/" href="/products/tv-ps/">View Specs</a><a class="btn-primary" data-route="/contact/" href="/contact/?series=tv-ps">Quote TV-PS</a></div>
+    </div>
+  </div>
+  <div class="match">
+    <strong>Need an Electrical Load Schedule?</strong>
+    <p>Send site voltage, transformer kVA, timber species, and hourly output target for a complete 24–48h engineering package.</p>
+    <a class="btn-primary" data-route="/contact/" href="/contact/?series=auxiliaries">Request Load Schedule</a>
+  </div>
+</aside>
+</div>
+<section class="sec sec-bone" id="faq">
+  <div class="wrap"><div class="sec-top"><div><h2 class="sec-h2">Frequently Asked Questions</h2></div></div><div class="faq-list" data-reveal="fade">
+    <details class="faq-item"><summary>Can TIMBERVIK build 480V/60Hz North American or 220V/60Hz 3-phase electrical cabinets?</summary><div class="faq-panel"><p>Yes. All stationary electric TIMBERVIK series (TV-PS, TV-DC, TV-PC, TV-DS, TV-WC, TV-WS) and turnkey auxiliary lines are built to order in 380V/50Hz, 480V/60Hz, or 220V/60Hz with matched motor windings, pulley ratios, and PLC/soft-starter cabinets.</p></div></details>
+    <details class="faq-item"><summary>Why do industrial electric wood chippers avoid EU Stage V and EPA Tier 4 delays?</summary><div class="faq-panel"><p>Non-road emission regulations apply to internal combustion engines. Stationary 3-phase electric chippers, crushers, and hammer mills contain no combustion engine, produce zero local exhaust emissions, and clear customs cleanly across the EU, UK, US, Canada, and Australia.</p></div></details>
+    <details class="faq-item"><summary>How does VFD-interlocked conveyor feeding prevent breaker trips during loader operation?</summary><div class="faq-panel"><p>Current sensors inside the PLC cabinet track main rotor amperage continuously. As an oversized log or stacked pallet enters the rotor, the PLC reduces infeed VFD speed—or reverses the chain apron briefly on TV-PS/TV-DS units—preventing overload trips and belt burn.</p></div></details>
+    <details class="faq-item"><summary>Should an off-grid forestry yard choose standard export diesel or certified Stage V / Tier 4 diesel?</summary><div class="faq-panel"><p>In Tier 1 regulated markets (EU, UK, US, Canada, Australia/NZ), diesel machinery must carry valid EU Stage V or EPA Tier 4 Final certification—or buyers switch to engine-free 540 RPM TV-PTO or 3-phase electric builds. In Tier 2/3 off-grid forestry regions (CIS, SE Asia, Latin America, Africa, Middle East), standard industrial export diesels deliver lower purchase cost and straightforward local servicing.</p></div></details>
+  </div></div>
+</section>
+</article>
+<section class="wrap guide-section"><h2 class="sec-h2"><a data-route="/blog/" href="/blog/">Related Engineering Guides</a></h2><div class="guide-grid"><article data-guide-category="Compliance &amp; Power Selection"><a data-route="/blog/eu-stage-v-epa-tier-4-wood-chipper-vs-pto-guide/" href="/blog/eu-stage-v-epa-tier-4-wood-chipper-vs-pto-guide/"><img alt="Felled orchard &amp; woodland limbs up to 150 mm" height="480" loading="lazy" src="/images/cases/tv-pto/tv-pto-case-02-2k.webp" width="640"/><div class="guide-info"><span class="mono">Compliance &amp; Power Selection · 8 min read</span><h3>EU Stage V &amp; EPA Tier 4 Wood Chipper vs PTO Guide</h3><p>Compare EU Stage V and US EPA Tier 4 diesel wood chippers against 540 RPM TV-PTO and 380V/480V electric builds to cut import compliance cost and delays.</p><div class="tags"><strong>Matched Series</strong><span>TV-PTO</span><span>TV-BC</span><span>TV-MC</span></div><strong class="mono">Read Guide -&gt;</strong></div></a></article><article data-guide-category="Biomass &amp; Pellet Engineering"><a data-route="/blog/drum-vs-disc-wood-chipper-biomass-pellet-sizing/" href="/blog/drum-vs-disc-wood-chipper-biomass-pellet-sizing/"><img alt="Logs, sawmill slabs &amp; forestry thinnings" height="480" loading="lazy" src="/images/cases/tv-dc/tv-dc-case-01-2k.webp" width="640"/><div class="guide-info"><span class="mono">Biomass &amp; Pellet Engineering · 8 min read</span><h3>Drum vs Disc Wood Chipper for Biomass Pellet Sizing</h3><p>Compare TV-DC drum chippers and TV-PC disc chippers on chip uniformity, fines rate, power sizing, and TV-WC1200 hammer milling to &lt;= 5-6 mm pellet sawdust.</p><div class="tags"><strong>Matched Series</strong><span>TV-DC</span><span>TV-PC</span><span>TV-WC</span></div><strong class="mono">Read Guide -&gt;</strong></div></a></article><article data-guide-category="Waste Wood &amp; Recycling"><a data-route="/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/" href="/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/"><img alt="1.2–2.4 m uprooted tree stumps &amp; root balls" height="480" loading="lazy" src="/images/cases/tv-sr/tv-sr-case-01-2k.webp" width="640"/><div class="guide-info"><span class="mono">Waste Wood &amp; Recycling · 9 min read</span><h3>Tree Stump &amp; Demolition Wood: Dual-Shaft vs Tub Crusher</h3><p>Select between low-RPM TV-DS800/1200 dual-shaft shredders, TV-SR3000 rotary tub stump crushers, and TV-PS/TV-HG horizontal grinders.</p><div class="tags"><strong>Matched Series</strong><span>TV-SR</span><span>TV-PS</span><span>AUX-02</span></div><strong class="mono">Read Guide -&gt;</strong></div></a></article></div></section>
+<div class="wrap"><a data-route="/blog/" href="/blog/">&lt;- Back to All Engineering Guides</a></div>
+<section class="cta-band"><div class="wrap cta-band-inner"><div class="cta-band-copy"><span class="cta-band-eyebrow">POWER &amp; LINE ENGINEERING DESK · 24-48H SLA</span><h2 class="cta-band-title">Match Voltage, Starters &amp; Emissions Before Fabrication</h2><p class="cta-band-lead">Send your site grid standard, timber density, and hourly output target for a custom kW schedule and FOB/CIF quote.</p></div><div class="cta-band-actions"><a class="btn-primary" data-route="/contact/" href="/contact/?series=auxiliaries">Request Engineering Quote</a><a class="btn-dark" data-route="/downloads/timbervik-catalog-2026-en.pdf" download="" href="/downloads/timbervik-catalog-2026-en.pdf">2026 Catalog (13.7 MB)</a><a class="btn-dark" href="https://wa.me/8617503996333" rel="noopener noreferrer" target="_blank">WhatsApp +86 175 0399 6333</a></div></div></section>

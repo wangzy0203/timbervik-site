@@ -103,7 +103,7 @@ if(one('#model0')){
  picks.forEach((sel,i)=>sel.onchange=()=>compare(i));raw.onchange=()=>compare();
  rows.forEach((r,i)=>one('button',r).onclick=()=>{picks[0].value=i;compare();one('.picker').scrollIntoView({block:'start'});picks[0].focus({preventScroll:true})});
  compare(0,true);
-}else if(page!=='/contact/')carry();
+}else if(!page.endsWith('/contact/'))carry();
 if(one('#casesLibraryGrid')){
  const buttons=all('[data-filter-series]'),items=all('.case-cell');
  function filter(k){

@@ -31,7 +31,7 @@ export default defineConfig({
       hooks: {
         'astro:build:done': async ({ dir }) => {
           if (site + base === production) return;
-          for (const file of ['robots.txt', 'llms.txt']) {
+          for (const file of ['robots.txt', 'llms.txt', 'llms-full.txt']) {
             const url = new URL(file, dir);
             const text = await readFile(url, 'utf8');
             await writeFile(url, text.replaceAll(production, site + base));

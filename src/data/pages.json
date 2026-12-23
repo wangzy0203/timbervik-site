@@ -1,4 +1,66 @@
 {
+  "/": {
+    "title": "TIMBERVIK | Industrial Wood Chippers, Crushers & Mills",
+    "description": "Direct factory wood chippers, pallet crushers, dual-shaft shredders, sawdust mills & shaving machines across 3 tiers (380V/480V, PTO, Stage V).",
+    "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TIMBERVIK Wood Processing Machinery",
+        "alternateName": "TIMBERVIK",
+        "url": "https://www.timbervik.com/",
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How should buyers in Europe, North America, and Australia navigate EU Stage V and US EPA Tier 4 diesel emission rules?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard export diesel engines built for Tier 2/3 regions do not carry EU Stage V or US EPA Tier 4 Final certification and cannot clear customs in regulated markets. Buyers in the EU, UK, US, Canada, and Australia either deploy engine-free 540 RPM TV-PTO tractor chippers (18–110 HP, zero non-road engine filings), select stationary 3-phase electric builds (380V/50Hz or 480V/60Hz), stock EPA/Euro V compliant TV-MC compact shredders, or explicitly specify certified EPA Tier 4 / EU Stage V engine options on TV-BC mobile models during quotation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can TIMBERVIK customize electrical motors and control cabinets for local industrial power grids?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All stationary electric TIMBERVIK machines and turnkey auxiliary lines—covering TV-PS, TV-DC, TV-PC, TV-DS, TV-WC, and TV-WS—are built to order with 380V/50Hz, 480V/60Hz (North America), or 220V/60Hz 3-phase motors and VFD/PLC control cabinets. Compact TV-MCE garden shredders also support 220V single-phase or 380V 3-phase power."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What warranty and complimentary spare parts are included with every TIMBERVIK machine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every machine carries a 12-month warranty from delivery on non-wear core structural components—including the main frame, rotor housing, main shaft, and gearbox—against manufacturing or material defects, with free replacement parts shipped. In addition, every unit ships with a complimentary first wear-parts starter kit matched to its tier (extra alloy blades or hammers, counter-knife or spare screen, drive belts, bolts, and basic tools on compact/farm units), backed by 24–48h remote video diagnostics and lifetime factory-cost stocked spares via DHL/FedEx."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does TIMBERVIK verify machine quality and optimize 20GP/40HQ ocean shipping before dispatch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every rotor, weldment, and finished chipper follows documented traceability from laser plate blanking through 100% live timber testing. Bolted flanged discharge chutes, foldable PTO hoppers, modular conveyors, and stackable KD steel crates allow both heavy lines and mixed-SKU dealer orders to maximize 20GP and 40HQ container utilization."
+            }
+          }
+        ]
+      }
+    ],
+    "alternates": {
+      "en": "/",
+      "de": "/de/",
+      "ru": "/ru/",
+      "x-default": "/"
+    }
+  },
   "/404.html": {
     "title": "404 — Page Not Found | TIMBERVIK Wood Processing Machinery",
     "description": "The requested TIMBERVIK page could not be located. Navigate to our wood chippers, pallet crushers, industry solutions, or export quotation desk.",
@@ -8,9 +70,9 @@
   },
   "/about/": {
     "title": "ISO 9001 Wood Chipper Factory & 4-Stage QC | TIMBERVIK",
-    "description": "TIMBERVIK Wood Processing Machinery manufactures full-range wood chippers, pallet and\n          formwork crushers, dual-shaft shredders, sawdust mills, and wood shaving machines.\n          Facility founded in 1973 in Zhengzhou, Henan, China.",
+    "description": "TIMBERVIK manufacturing facility founded in 1973 in Zhengzhou: 2 campuses (100,000 m²), 300+ staff, ISO 9001/14001/45001, CNC rotor balance & 4-stage QC.",
     "image": "/images/factory/aerial-campus-east.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -46,7 +108,7 @@
             "name": "What is the scale of TIMBERVIK’s manufacturing campuses?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "TIMBERVIK Wood Processing Machinery manufactures full-range wood chippers, pallet and\n          formwork crushers, dual-shaft shredders, sawdust mills, and wood shaving machines.\n          Facility founded in 1973 in Zhengzhou, Henan, China. Approx. USD 28M 50+ Patents · Exported to 50+ Countries ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018"
+              "text": "TIMBERVIK operates two modern production campuses spanning 100,000 m² (150 mu) in Xingyang, Zhengzhou, Henan, China, with 300+ employees, approx. RMB 200M (USD 28M) annual sales, 50+ patented technologies, exports to 50+ countries, and ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications."
             }
           },
           {
@@ -56,6 +118,198 @@
               "@type": "Answer",
               "text": "Every export shipment includes Commercial Invoice (CI), Packing List (PL), Bill of Lading (BL), Certificate of Origin (CO), and ISPM-15 compliant export crating documentation alongside English operation manuals."
             }
+          }
+        ]
+      }
+    ]
+  },
+  "/blog/": {
+    "title": "Wood Chipper & Biomass Engineering Guides | TIMBERVIK",
+    "description": "10 wood processing engineering guides: knife clearance, rotor balance, hydraulic rollers, voltage sizing, stump shredders, Stage V/PTO & 20GP/40HQ loads.",
+    "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Guides"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Wood Processing & Biomass Engineering Guides",
+        "url": "https://www.timbervik.com/blog/",
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Chipper Knife Clearance, Regrinding & Rotor Balance Guide",
+              "url": "https://www.timbervik.com/blog/chipper-knife-clearance-regrinding-rotor-balance-maintenance/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Municipal & Orchard Brush Chipper Hydraulic Roller Tuning",
+              "url": "https://www.timbervik.com/blog/municipal-orchard-brush-hydraulic-feed-roller-tuning/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Industrial Wood Chipper Power, Voltage & Emission Sizing",
+              "url": "https://www.timbervik.com/blog/industrial-chipper-hammer-mill-power-voltage-sizing-guide/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Tree Stump & Demolition Wood: Dual-Shaft vs Tub Crusher",
+              "url": "https://www.timbervik.com/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "20GP vs 40HQ Wood Chipper Container Loading Guide",
+              "url": "https://www.timbervik.com/blog/container-loading-flanged-chute-wood-chipper-20gp-40hq/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Low-Dust Wood Shavings Line for Horse & Poultry Bedding",
+              "url": "https://www.timbervik.com/blog/low-dust-wood-shavings-horse-poultry-bedding-line/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Chipping Oil Palm Fronds & Wet Brush Without Wrapping",
+              "url": "https://www.timbervik.com/blog/oil-palm-fronds-wet-tropical-branches-anti-wrap-chipping/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "name": "Drum vs Disc Wood Chipper for Biomass Pellet Sizing",
+              "url": "https://www.timbervik.com/blog/drum-vs-disc-wood-chipper-biomass-pellet-sizing/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "name": "EU Stage V & EPA Tier 4 Wood Chipper vs PTO Guide",
+              "url": "https://www.timbervik.com/blog/eu-stage-v-epa-tier-4-wood-chipper-vs-pto-guide/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "name": "Crushing Nail-Embedded Pallets & Formwork with Magnets",
+              "url": "https://www.timbervik.com/blog/nail-embedded-pallet-formwork-crusher-magnetic-separation/"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "/blog/chipper-knife-clearance-regrinding-rotor-balance-maintenance/": {
+    "title": "Chipper Knife Clearance, Regrinding & Rotor Balance Guide",
+    "description": "Calibrate 0.5-1.5 mm knife-to-anvil clearance, wet-grind full sets on AUX-05, and protect CNC dynamic rotor balance and bearings across TV-DC to TV-WC.",
+    "image": "/images/products/tv-pc/tv-pc-detail-02-knife-cassette.webp",
+    "lastmod": "2026-12-22",
+    "bodyClass": "articlePage",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Chipper Knife Clearance, Regrinding & Rotor Balance Guide",
+        "description": "Calibrate 0.5-1.5 mm knife-to-anvil clearance, wet-grind full sets on AUX-05, and protect CNC dynamic rotor balance and bearings across TV-DC to TV-WC.",
+        "url": "https://www.timbervik.com/blog/chipper-knife-clearance-regrinding-rotor-balance-maintenance/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.timbervik.com/blog/chipper-knife-clearance-regrinding-rotor-balance-maintenance/"
+        },
+        "image": [
+          "https://www.timbervik.com/images/products/tv-pc/tv-pc-detail-02-knife-cassette.webp"
+        ],
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "articleSection": "Maintenance & Wear Parts",
+        "keywords": "wood chipper knife clearance 0.5-1.5 mm, chipper knife regrinding bevel angle, CNC dynamic rotor balance wood chipper, 4-edge counter-knife anvil rotation, hammer mill screen wear parts",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://www.timbervik.com/#organization",
+          "name": "TIMBERVIK Engineering Team"
+        },
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What clearance should be set between chipper flying knives and the counter-knife?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Maintain a uniform 0.5-1.5 mm gap across the full cutting width (0.5-1.0 mm on TV-PC radial disc chippers and 0.8-1.5 mm on TV-BC/TV-PTO brush chippers). Gaps wider than 2.0 mm allow wet bark and fibrous limbs to fold rather than shear, increasing power draw and shaft wrapping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I replace just one damaged knife on a multi-knife drum or disc chipper?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Replacing a single chipped knife with a full-width new knife creates an asymmetric mass load on a high-speed dynamically balanced rotor. Always install or regrind complete matched-weight knife sets together and verify opposing blade pairs weigh equally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I preserve hammer-mill rotor balance when flipping hammers on TV-WC or TV-PS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flip symmetrical hammers in complete opposing 180-degree rows rather than one row at a time, and weigh replacement sets on a bench scale before assembly. Inspect hammer pins and perforated screen seating during the same service stop."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are chipper knives, hammers, and perforated screens covered under the 12-month warranty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TIMBERVIK's 12-month warranty covers non-wear structural components (main frame, rotor housing, main shaft, gearbox) against manufacturing or material defects. Normal wear consumables are excluded from defect warranty, but every machine ships with a complimentary first wear-parts starter kit and lifetime factory-cost spare supply via DHL/FedEx or container co-load."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Guides",
+            "item": "https://www.timbervik.com/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Chipper Knife Clearance, Regrinding & Rotor Balance Guide"
           }
         ]
       }
@@ -373,12 +627,77 @@
     ],
     "bodyClass": "articlePage"
   },
-  "/blog/": {
-    "title": "Wood Chipper & Biomass Engineering Guides | TIMBERVIK",
-    "description": "Technical guides on EU Stage V/EPA Tier 4 PTO compliance, drum vs disc chipping, nailed pallet magnets, wet palm brush, bedding lines & 20GP/40HQ loads.",
-    "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
-    "lastmod": "2026-12-18",
+  "/blog/industrial-chipper-hammer-mill-power-voltage-sizing-guide/": {
+    "title": "Industrial Wood Chipper Power, Voltage & Emission Sizing",
+    "description": "Match 30-400 kW 3-phase grids (380V/480V/220V), soft-starters, VFD infeed interlocking, and certified Stage V / Tier 4 vs standard off-grid diesels.",
+    "image": "/images/cases/tv-pc/tv-pc-case-02-2k.webp",
+    "lastmod": "2026-12-22",
+    "bodyClass": "articlePage",
     "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Industrial Wood Chipper Power, Voltage & Emission Sizing",
+        "description": "Match 30-400 kW 3-phase grids (380V/480V/220V), soft-starters, VFD infeed interlocking, and certified Stage V / Tier 4 vs standard off-grid diesels.",
+        "url": "https://www.timbervik.com/blog/industrial-chipper-hammer-mill-power-voltage-sizing-guide/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.timbervik.com/blog/industrial-chipper-hammer-mill-power-voltage-sizing-guide/"
+        },
+        "image": [
+          "https://www.timbervik.com/images/cases/tv-pc/tv-pc-case-02-2k.webp"
+        ],
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "articleSection": "Compliance & Power Selection",
+        "keywords": "380V 480V 220V electric wood chipper sizing, soft starter wood chipper PLC cabinet, VFD interlocked chain feeder amperage, industrial wood crusher diesel vs electric",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://www.timbervik.com/#organization",
+          "name": "TIMBERVIK Engineering Team"
+        },
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can TIMBERVIK build 480V/60Hz North American or 220V/60Hz 3-phase electrical cabinets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All stationary electric TIMBERVIK series (TV-PS, TV-DC, TV-PC, TV-DS, TV-WC, TV-WS) and turnkey auxiliary lines are built to order in 380V/50Hz, 480V/60Hz, or 220V/60Hz with matched motor windings, pulley ratios, and PLC/soft-starter cabinets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do industrial electric wood chippers avoid EU Stage V and EPA Tier 4 delays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Non-road emission regulations apply to internal combustion engines. Stationary 3-phase electric chippers, crushers, and hammer mills contain no combustion engine, produce zero local exhaust emissions, and clear customs cleanly across the EU, UK, US, Canada, and Australia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does VFD-interlocked conveyor feeding prevent breaker trips during loader operation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Current sensors inside the PLC cabinet track main rotor amperage continuously. As an oversized log or stacked pallet enters the rotor, the PLC reduces infeed VFD speed—or reverses the chain apron briefly on TV-PS/TV-DS units—preventing overload trips and belt burn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should an off-grid forestry yard choose standard export diesel or certified Stage V / Tier 4 diesel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Tier 1 regulated markets (EU, UK, US, Canada, Australia/NZ), diesel machinery must carry valid EU Stage V or EPA Tier 4 Final certification—or buyers switch to engine-free 540 RPM TV-PTO or 3-phase electric builds. In Tier 2/3 off-grid forestry regions (CIS, SE Asia, Latin America, Africa, Middle East), standard industrial export diesels deliver lower purchase cost and straightforward local servicing."
+            }
+          }
+        ]
+      },
       {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
@@ -392,56 +711,15 @@
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "Engineering Guides"
+            "name": "Engineering Guides",
+            "item": "https://www.timbervik.com/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Industrial Wood Chipper Power, Voltage & Emission Sizing"
           }
         ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "Wood Processing & Biomass Engineering Guides",
-        "url": "https://www.timbervik.com/blog/",
-        "mainEntity": {
-          "@type": "ItemList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "20GP vs 40HQ Wood Chipper Container Loading Guide",
-              "url": "https://www.timbervik.com/blog/container-loading-flanged-chute-wood-chipper-20gp-40hq/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Low-Dust Wood Shavings Line for Horse & Poultry Bedding",
-              "url": "https://www.timbervik.com/blog/low-dust-wood-shavings-horse-poultry-bedding-line/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Chipping Oil Palm Fronds & Wet Brush Without Wrapping",
-              "url": "https://www.timbervik.com/blog/oil-palm-fronds-wet-tropical-branches-anti-wrap-chipping/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Drum vs Disc Wood Chipper for Biomass Pellet Sizing",
-              "url": "https://www.timbervik.com/blog/drum-vs-disc-wood-chipper-biomass-pellet-sizing/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 5,
-              "name": "EU Stage V & EPA Tier 4 Wood Chipper vs PTO Guide",
-              "url": "https://www.timbervik.com/blog/eu-stage-v-epa-tier-4-wood-chipper-vs-pto-guide/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 6,
-              "name": "Crushing Nail-Embedded Pallets & Formwork with Magnets",
-              "url": "https://www.timbervik.com/blog/nail-embedded-pallet-formwork-crusher-magnetic-separation/"
-            }
-          ]
-        }
       }
     ]
   },
@@ -548,6 +826,102 @@
       }
     ],
     "bodyClass": "articlePage"
+  },
+  "/blog/municipal-orchard-brush-hydraulic-feed-roller-tuning/": {
+    "title": "Municipal & Orchard Brush Chipper Hydraulic Roller Tuning",
+    "description": "Set hydraulic press-roller pressure, feed speed, and overload reverse on TV-BC, TV-BCT, and TV-PTO R-series chippers for forked hardwoods and brush.",
+    "image": "/images/cases/tv-bc/tv-bc-case-02-2k.webp",
+    "lastmod": "2026-12-22",
+    "bodyClass": "articlePage",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Municipal & Orchard Brush Chipper Hydraulic Roller Tuning",
+        "description": "Set hydraulic press-roller pressure, feed speed, and overload reverse on TV-BC, TV-BCT, and TV-PTO R-series chippers for forked hardwoods and brush.",
+        "url": "https://www.timbervik.com/blog/municipal-orchard-brush-hydraulic-feed-roller-tuning/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.timbervik.com/blog/municipal-orchard-brush-hydraulic-feed-roller-tuning/"
+        },
+        "image": [
+          "https://www.timbervik.com/images/cases/tv-bc/tv-bc-case-02-2k.webp"
+        ],
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "articleSection": "Forestry & Plantation Clearing",
+        "keywords": "hydraulic press roller wood chipper tuning, municipal brush chipper anti-wrap, gravity vs hydraulic PTO wood chipper, tracked slope brush chipper TV-BCT, braked highway axle wood chipper",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://www.timbervik.com/#organization",
+          "name": "TIMBERVIK Engineering Team"
+        },
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When should an orchard or municipal crew step up from gravity feed to hydraulic press rollers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gravity self-feed (TV-MC50/100 or TV-PTO100S/150S) works well on straight, trimmed branches up to 100-150 mm. Once crews handle wide Y-forks, bushy street-tree tops, or continuous commercial clearing above 150 mm, hydraulic dual press rollers on TV-PTO150R-250R and TV-BC200-300 cut chainsaw pre-trimming time substantially and meter intake load safely."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should operators set hydraulic roller speed for dense hardwood versus light green brush?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Reduce hydraulic flow speed to roughly 40-60% when feeding dense oak, beech, or frozen hardwood near maximum diameter so rotor RPM stays stable without repeated overload pauses. Open flow toward 80-100% on light leafy prunings and hedge trimmings to maintain clear discharge flow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the TV-BCT tracked brush chipper work in muddy orchards and roadside embankments?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. TV-BCT combines a 50-220 HP diesel hydraulic-feed chipper (160-320 mm max diameter) with a wireless remote-control rubber or steel tracked undercarriage, allowing crews to climb slopes and wet ground without towing damage or trailer rutting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the standard TV-BC trailer axle support public highway towing in Europe or North America?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. TV-BC ships standard with an off-road / yard-use towable chassis for work-site movement. For public road towing, specify the optional braked highway axle with DOT/ECE lighting and a 2-inch US ball or 50 mm EU coupler at quotation."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Guides",
+            "item": "https://www.timbervik.com/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Municipal & Orchard Brush Chipper Hydraulic Roller Tuning"
+          }
+        ]
+      }
+    ]
   },
   "/blog/nail-embedded-pallet-formwork-crusher-magnetic-separation/": {
     "title": "Crushing Nail-Embedded Pallets & Formwork with Magnets",
@@ -757,12 +1131,108 @@
     ],
     "bodyClass": "articlePage"
   },
+  "/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/": {
+    "title": "Tree Stump & Demolition Wood: Dual-Shaft vs Tub Crusher",
+    "description": "Select between low-RPM TV-DS800/1200 dual-shaft shredders, TV-SR3000 rotary tub stump crushers (1.2-2.4 m), and TV-PS/TV-HG horizontal grinders.",
+    "image": "/images/cases/tv-sr/tv-sr-case-01-2k.webp",
+    "lastmod": "2026-12-22",
+    "bodyClass": "articlePage",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Tree Stump & Demolition Wood: Dual-Shaft vs Tub Crusher",
+        "description": "Select between low-RPM TV-DS800/1200 dual-shaft shredders, TV-SR3000 rotary tub stump crushers (1.2-2.4 m), and TV-PS/TV-HG horizontal grinders.",
+        "url": "https://www.timbervik.com/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.timbervik.com/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/"
+        },
+        "image": [
+          "https://www.timbervik.com/images/cases/tv-sr/tv-sr-case-01-2k.webp"
+        ],
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-22",
+        "articleSection": "Waste Wood & Recycling",
+        "keywords": "rotary tub stump crusher 1.2-2.4 m TV-SR3000, dual-shaft wood shredder TV-DS1200 vs TV-PS, soil contaminated root ball shredding, demolition wood tramp steel shredder",
+        "inLanguage": "en",
+        "author": {
+          "@id": "https://www.timbervik.com/#organization",
+          "name": "TIMBERVIK Engineering Team"
+        },
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What maximum stump diameter can the TV-SR3000 rotary tub stump crusher accept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The grapple-fed TV-SR3000 accepts whole uprooted tree stumps and root balls from 1.2 to 2.4 m in diameter directly from an excavator without manual pre-splitting, outputting 15-40 t/h of coarse biomass shred on 200-315 kW electric or 300-450 HP diesel power."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is a TV-DS dual-shaft shredder better than a TV-PS pallet crusher?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Specify a low-RPM TV-DS800 or TV-DS1200 when processing bulky demolition furniture, heavy metal-bracketed shipping crates, or urban indoor recycling loads requiring low noise, low dust, and maximum tramp-steel tolerance. Specify TV-PS when converting standard nailed pallets and formwork into calibrated 30-80 mm boiler chips in a single pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can shredded stump material be burned directly in biomass CHP boilers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Coarse TV-SR3000 stump shred works directly as hog fuel in moving-grate industrial biomass boilers once screened for loose soil and stones. If a smaller stoker boiler requires tighter 30-80 mm sizing and nail removal, pass the screened material through a secondary TV-PS crusher with an AUX-02 overband magnet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are heavy TV-SR and TV-PS recycling units shipped overseas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TIMBERVIK builds modular bolted hoppers, conveyors, and magnet gantries so TV-PS1200-1600 and TV-DS800/1200 dismantle cleanly into standard 40HQ high-cube containers; wide-tub TV-SR3000 and oversized TV-HG configurations are confirmed on a custom 40HQ or flat-rack loading plan during quotation."
+            }
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering Guides",
+            "item": "https://www.timbervik.com/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Tree Stump & Demolition Wood: Dual-Shaft vs Tub Crusher"
+          }
+        ]
+      }
+    ]
+  },
   "/cases/": {
-    "title": "Cases | TIMBERVIK Wood Processing Machinery",
-    "description": "Reference specifications subject to feedstock & moisture",
-    "socialTitle": "Cases",
+    "title": "Wood Processing Field Cases (27) | TIMBERVIK",
+    "description": "27 wood processing field scenarios across 9 TIMBERVIK series: nailed pallets, biomass chipping, municipal tree care, bedding shavings & PTO fleets.",
+    "socialTitle": "Wood Processing Field Cases (27)",
     "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -784,8 +1254,8 @@
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Cases",
-        "description": "Reference specifications subject to feedstock & moisture",
+        "name": "Wood Processing Field Cases (27)",
+        "description": "27 wood processing field scenarios across 9 TIMBERVIK series: nailed pallets, biomass chipping, municipal tree care, bedding shavings & PTO fleets.",
         "url": "https://www.timbervik.com/cases/",
         "isPartOf": {
           "@type": "WebSite",
@@ -967,7 +1437,7 @@
     "title": "Request Engineering Quotation & Export RFQ | TIMBERVIK",
     "description": "Submit timber diameter, hourly tonnage, 380V/480V power, and destination port for 24-48h FOB/CIF quotes and 20GP/40HQ container loading plans.",
     "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1007,13 +1477,160 @@
           }
         }
       }
+    ],
+    "alternates": {
+      "en": "/contact/",
+      "de": "/de/contact/",
+      "ru": "/ru/contact/",
+      "x-default": "/contact/"
+    }
+  },
+  "/de/": {
+    "lang": "de",
+    "alternates": {
+      "en": "/",
+      "de": "/de/",
+      "ru": "/ru/",
+      "x-default": "/"
+    },
+    "title": "Industrielle Holzhacker & Altholzbrecher ab Werk | TIMBERVIK",
+    "description": "TIMBERVIK fertigt Holzhacker, Palettenbrecher, Zweiwellen-Schredder, Hammermühlen & Hobelspänemaschinen in 3 Klassen (380V/50Hz, Traktor-PTO, EU Stage V).",
+    "image": "/images/products/tv-dc/tv-dc-white-4x3-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TIMBERVIK Holzzerkleinerungs- & Biomassemaschinen (DE)",
+        "url": "https://www.timbervik.com/de/",
+        "inLanguage": "de",
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Welche TIMBERVIK-Maschinen lassen sich ohne EU-Stage-V-Motorenzulassung in die EU importieren?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sämtliche motorlosen 540-U/min-Traktor-Zapfwellenhacker (TV-PTO100S bis TV-PTO250R) sowie alle stationären 380V/50Hz-Elektromaschinen (TV-DC, TV-PC, TV-PS, TV-DS, TV-WC, TV-WS, TV-MCE) benötigen keine Verbrennungsmotor-Abgaszulassung. Für mobile Dieselgeräte erstellen wir auf Anfrage Angebote mit zertifiziertem EU-Stage-V-Motor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Eignen sich TV-WS Hobelspänemaschinen für staubarme Pferde- und Geflügeleinstreu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ja. TV-WS420 bis TV-WS1000 schneiden über spiralförmige Hobelmesser weiche, elastische Lockenspäne mit einstellbarer Dicke von 0,2-1,5 mm, kombinierbar mit Trockner, Trommelsieb zur Entstaubung unter 0,2 mm und 20-25-kg-Ballenpresse."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "In welcher Sprache erfolgen Angebotserstellung, Handbücher und technischer Support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anfragen über unser deutsches Formular werden innerhalb von 24-48 Stunden von unserem Export-Ingenieurteam bearbeitet. Technische Datenblätter, Betriebsanleitungen, der 2026-Katalog (13,7 MB PDF) sowie Remote-Video-Support stehen standardmäßig auf Englisch bereit."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/de/contact/": {
+    "lang": "de",
+    "alternates": {
+      "en": "/contact/",
+      "de": "/de/contact/",
+      "ru": "/ru/contact/",
+      "x-default": "/contact/"
+    },
+    "title": "Werksangebot & Container-Ladeplan anfordern (DE) | TIMBERVIK",
+    "description": "FOB/CIF-Werksangebot, 380V/50Hz Auslegung und 20GP/40HQ Verladeplan innerhalb von 24-48 Stunden direkt vom TIMBERVIK Export-Ingenieurteam.",
+    "image": "/images/tour/101741.jpg",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite (DE)",
+            "item": "https://www.timbervik.com/de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Angebot anfragen"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "TIMBERVIK Werksangebot & Container-Ladeplan",
+        "url": "https://www.timbervik.com/de/contact/",
+        "inLanguage": "de",
+        "mainEntity": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      }
+    ]
+  },
+  "/de/products/": {
+    "lang": "de",
+    "alternates": {
+      "en": "/products/",
+      "de": "/de/products/",
+      "ru": "/ru/products/",
+      "x-default": "/products/"
+    },
+    "title": "Holzhacker, Schredder & Hammermühlen (9 Baureihen) | TIMBERVIK",
+    "description": "Alle 9 TIMBERVIK Baureihen (42 Modelle) & 7 Peripherie-Module in 3 Leistungsklassen: Schwerindustrie (TV-PS/DC/PC/SR), Gewerbe (TV-PTO/BC/WC/WS) & TV-MC.",
+    "image": "/images/products/tv-ps/tv-ps-white-4x3-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Startseite (DE)",
+            "item": "https://www.timbervik.com/de/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Produktmatrix"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "TIMBERVIK Produktmatrix in drei Leistungsklassen",
+        "url": "https://www.timbervik.com/de/products/",
+        "inLanguage": "de",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK (DE)",
+          "url": "https://www.timbervik.com/de/"
+        }
+      }
     ]
   },
   "/dealers/": {
     "title": "Wood Chipper Wholesale & 20GP/40HQ Dealers | TIMBERVIK",
     "description": "Partner with TIMBERVIK for 20GP/40HQ mixed-container wholesale across TV-MC compact shredders, emission-free TV-PTO tractor chippers, and TV-BC mobile chippers.",
     "image": "/images/shipping/ship-09-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1086,59 +1703,44 @@
       }
     ]
   },
-  "/": {
-    "title": "TIMBERVIK | Industrial Wood Chippers, Crushers & Mills",
-    "description": "TIMBERVIK Wood Processing Machinery manufactures full-range wood chippers, pallet and\n          formwork crushers, dual-shaft shredders, sawdust mills, and wood shaving machines.\n          Facility founded in 1973 in Zhengzhou, Henan, China.",
-    "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
-    "lastmod": "2026-12-18",
+  "/downloads/": {
+    "title": "2026 English Machinery Catalog & Technical Downloads | TIMBERVIK",
+    "description": "Direct 13.7 MB PDF download of the 2026 TIMBERVIK English wood processing machinery catalog covering 9 series, 42 models, 7 auxiliaries & QC specs.",
+    "image": "/images/factory/workshop-steel-frame-staging.webp",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "TIMBERVIK Wood Processing Machinery",
-        "alternateName": "TIMBERVIK",
-        "url": "https://www.timbervik.com/",
-        "publisher": {
-          "@id": "https://www.timbervik.com/#organization"
-        }
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Catalog & Downloads"
+          }
+        ]
       },
       {
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How should buyers in Europe, North America, and Australia navigate EU Stage V and US EPA Tier 4 diesel emission rules?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Standard export diesel engines built for Tier 2/3 regions do not carry EU Stage V or US EPA Tier 4 Final certification and cannot clear customs in regulated markets. Buyers in the EU, UK, US, Canada, and Australia either deploy engine-free 540 RPM TV-PTO tractor chippers (18–110 HP, zero non-road engine filings), select stationary 3-phase electric builds (380V/50Hz or 480V/60Hz), stock EPA/Euro V compliant TV-MC compact shredders, or explicitly specify certified EPA Tier 4 / EU Stage V engine options on TV-BC mobile models during quotation."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can TIMBERVIK customize electrical motors and control cabinets for local industrial power grids?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. All stationary electric TIMBERVIK machines and turnkey auxiliary lines—covering TV-PS, TV-DC, TV-PC, TV-DS, TV-WC, and TV-WS—are built to order with 380V/50Hz, 480V/60Hz (North America), or 220V/60Hz 3-phase motors and VFD/PLC control cabinets. Compact TV-MCE garden shredders also support 220V single-phase or 380V 3-phase power."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What warranty and complimentary spare parts are included with every TIMBERVIK machine?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every machine carries a 12-month warranty from delivery on non-wear core structural components—including the main frame, rotor housing, main shaft, and gearbox—against manufacturing or material defects, with free replacement parts shipped. In addition, every unit ships with a complimentary first wear-parts starter kit matched to its tier (extra alloy blades or hammers, counter-knife or spare screen, drive belts, bolts, and basic tools on compact/farm units), backed by 24–48h remote video diagnostics and lifetime factory-cost stocked spares via DHL/FedEx."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How does TIMBERVIK verify machine quality and optimize 20GP/40HQ ocean shipping before dispatch?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every rotor, weldment, and finished chipper follows documented traceability from laser plate blanking through 100% live timber testing. Bolted flanged discharge chutes, foldable PTO hoppers, modular conveyors, and stackable KD steel crates allow both heavy lines and mixed-SKU dealer orders to maximize 20GP and 40HQ container utilization."
-            }
-          }
-        ]
+        "@type": "WebPage",
+        "name": "2026 English Machinery Catalog & Technical Downloads",
+        "description": "Direct 13.7 MB web-optimized PDF download of the 2026 TIMBERVIK English catalog covering all 9 series, 42 models, 7 auxiliary modules, compliance boundaries, and wear-parts reference.",
+        "url": "https://www.timbervik.com/downloads/",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
+        },
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
       }
     ]
   },
@@ -1168,140 +1770,11 @@
     ],
     "bodyClass": "legal"
   },
-  "/products/auxiliaries/": {
-    "title": "Wood Processing Line Auxiliaries & Conveyors | TIMBERVIK",
-    "description": "Factory-matched chain feeders, overband nail magnets, log debarkers, splitters, knife grinders, cyclones & balers for turnkey lines. Request a quote.",
-    "image": "/images/cases/tv-pc/tv-pc-case-01-2k.webp",
-    "lastmod": "2026-12-18",
-    "schema": [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.timbervik.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Products",
-            "item": "https://www.timbervik.com/products/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Turnkey Auxiliaries"
-          }
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": "TIMBERVIK Turnkey Lines & Auxiliary Equipment",
-        "sku": "AUX-LINE",
-        "description": "Factory-matched chain feeders, overband nail magnets, log debarkers, splitters, knife grinders, cyclones & balers for turnkey lines. Request a quote.",
-        "url": "https://www.timbervik.com/products/auxiliaries/",
-        "category": "Wood Processing Machinery > Turnkey Line Auxiliaries",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
-        },
-        "manufacturer": {
-          "@id": "https://www.timbervik.com/#organization"
-        },
-        "image": [
-          "https://www.timbervik.com/images/cases/tv-pc/tv-pc-case-01-2k.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-detail-02-overband-magnet.webp",
-          "https://www.timbervik.com/images/cases/tv-wc/tv-wc-case-03-2k.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-detail-01-chain-conveyor-roller.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Module",
-            "value": "AUX-01 | AUX-02 | AUX-03 | AUX-04 | AUX-05 | AUX-06 | AUX-07"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Equipment / Sub-System",
-            "value": "Chain Feeder & Outfeed Belt | Overband / Drum Magnet | Log Debarker (Trough / Ring) | Hydraulic Log Splitter | Straight-Blade Knife Grinder | Cyclone, Screen & Baler Line | 1–2 Year Wear-Parts Pack"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Matched Host Series",
-            "value": "TV-DC / TV-PS / TV-WC1200 | TV-PS / TV-SR | TV-DC / TV-PC | TV-DC / TV-PC / TV-WS | TV-BC / TV-PTO / TV-DC / TV-WS | TV-WS / TV-WC | All TIMBERVIK Series"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Primary Line Function",
-            "value": "Mechanized continuous infeed & high-pile or truck-loading discharge | Extracts nails, screws & tramp metal from demolition formwork & pallets | Strips bark upstream to meet clean pulp, OSB & panel chip specs | Horizontal / vertical splitting reduces oversized trunks to fit chipper intake | Precision in-house blade re-sharpening cuts consumable cost & downtime | Dedusts, grades shavings or sawdust, and compresses export bedding bales | Container-loaded knives, counter-knives, hammers, screens, belts & bearings"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Integrated Modules",
-            "value": "7 Line Auxiliaries"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Control Options",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          }
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "name": "TIMBERVIK Turnkey Wood Processing Line Integration & Layout Engineering",
-        "description": "Send your workshop footprint, raw material, and hourly target—our engineers deliver matched line configurations, 380V/50Hz · 480V/60Hz · 220V/60Hz electrical cabinets, and floor-plan layout drawings.",
-        "serviceType": "Industrial Wood Processing Line Integration",
-        "url": "https://www.timbervik.com/products/auxiliaries/",
-        "areaServed": "Worldwide",
-        "provider": {
-          "@type": "Organization",
-          "name": "TIMBERVIK Wood Processing Machinery",
-          "url": "https://www.timbervik.com/"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can TIMBERVIK provide full PLC interlocking between conveyors, chippers, magnets, and dust collectors?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Turnkey control cabinets synchronize start/stop sequencing, overload current protection (auto-reversing infeed belts when main rotor amperage spikes), and emergency E-stop loops across all line modules."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you supply layout drawings before we pour factory concrete foundations?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Upon specification confirmation, we issue workshop floor-plan CAD footprints, anchor-bolt foundation drawings, and electrical kW load schedules calibrated to 380V/50Hz, 480V/60Hz, or 220V/60Hz."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can a 1–2 year spare-parts pack ship inside the same container as the main line?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Bundling extra alloy knives, counter-knives, hammers, perforated screens, V-belts, and bearings into the main equipment container saves substantial ocean/air freight over separate urgent shipments."
-            }
-          }
-        ]
-      }
-    ]
-  },
   "/products/": {
     "title": "Wood Chippers & Shredders Catalog (9 Series) | TIMBERVIK",
     "description": "Compare 9 TIMBERVIK wood machinery series across Heavy Industrial (3-80 t/h), Commercial/Municipal, Compact Wholesale & 7 auxiliaries. Request specs.",
     "image": "/images/products/tv-ps/tv-ps-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1430,6 +1903,125 @@
             }
           }
         ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "TIMBERVIK Full-Lineup Wood Processing Equipment — 9-Series Overview (v2)",
+        "description": "Two-minute narrated engineering overview comparing all 9 TIMBERVIK wood processing machinery series across Heavy Industrial (3-80 t/h), Commercial & Municipal (0.2-30 t/h), Compact Wholesale (50-130 mm), and 7 auxiliary modules.",
+        "thumbnailUrl": [
+          "https://www.timbervik.com/media/timbervik-full-lineup-v2-poster.webp"
+        ],
+        "contentUrl": "https://www.timbervik.com/media/timbervik-full-lineup-v2-web.mp4",
+        "embedUrl": "https://www.timbervik.com/products/#lineup-video",
+        "uploadDate": "2026-12-15T00:00:00+08:00",
+        "duration": "PT2M2S",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      }
+    ],
+    "alternates": {
+      "en": "/products/",
+      "de": "/de/products/",
+      "ru": "/ru/products/",
+      "x-default": "/products/"
+    }
+  },
+  "/products/auxiliaries/": {
+    "title": "Wood Processing Line Auxiliaries & Conveyors | TIMBERVIK",
+    "description": "Factory-matched chain feeders, overband nail magnets, log debarkers, splitters, knife grinders, cyclones & balers for turnkey lines. Request a quote.",
+    "image": "/images/cases/tv-pc/tv-pc-case-01-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Products",
+            "item": "https://www.timbervik.com/products/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Turnkey Auxiliaries"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "TIMBERVIK Turnkey Lines & Auxiliary Equipment",
+        "description": "Factory-matched chain feeders, overband nail magnets, log debarkers, splitters, knife grinders, cyclones & balers for turnkey lines. Request a quote.",
+        "url": "https://www.timbervik.com/products/auxiliaries/",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK Turnkey Lines & Auxiliary Equipment",
+          "description": "Factory-matched chain feeders, overband nail magnets, log debarkers, splitters, knife grinders, cyclones & balers for turnkey lines. Request a quote."
+        },
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "TIMBERVIK Turnkey Wood Processing Line Integration & Layout Engineering",
+        "description": "Send your workshop footprint, raw material, and hourly target—our engineers deliver matched line configurations, 380V/50Hz · 480V/60Hz · 220V/60Hz electrical cabinets, and floor-plan layout drawings.",
+        "serviceType": "Industrial Wood Processing Line Integration",
+        "url": "https://www.timbervik.com/products/auxiliaries/",
+        "areaServed": "Worldwide",
+        "provider": {
+          "@type": "Organization",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can TIMBERVIK provide full PLC interlocking between conveyors, chippers, magnets, and dust collectors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Turnkey control cabinets synchronize start/stop sequencing, overload current protection (auto-reversing infeed belts when main rotor amperage spikes), and emergency E-stop loops across all line modules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you supply layout drawings before we pour factory concrete foundations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Upon specification confirmation, we issue workshop floor-plan CAD footprints, anchor-bolt foundation drawings, and electrical kW load schedules calibrated to 380V/50Hz, 480V/60Hz, or 220V/60Hz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a 1–2 year spare-parts pack ship inside the same container as the main line?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Bundling extra alloy knives, counter-knives, hammers, perforated screens, V-belts, and bearings into the main equipment container saves substantial ocean/air freight over separate urgent shipments."
+            }
+          }
+        ]
       }
     ]
   },
@@ -1437,7 +2029,7 @@
     "title": "TV-BC Mobile Diesel & Tracked Brush Chipper | TIMBERVIK",
     "description": "Mobile diesel brush chippers (32–450 HP, 120–500 mm capacity) including TV-BCT tracked units and TV-BC450 grapple stations for arborist and forestry fleets.",
     "image": "/images/products/tv-bc/tv-bc-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1464,264 +2056,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-BC Mobile Diesel & Tracked Brush Chipper",
-        "sku": "TV-BC",
         "description": "Mobile diesel brush chippers (32–450 HP, 120–500 mm capacity) including TV-BCT tracked units and TV-BC450 grapple stations for arborist and forestry fleets.",
         "url": "https://www.timbervik.com/products/tv-bc/",
-        "category": "Wood Processing Machinery > Commercial & Municipal",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-BC Mobile Diesel & Tracked Brush Chipper",
+          "description": "Mobile diesel brush chippers (32–450 HP, 120–500 mm capacity) including TV-BCT tracked units and TV-BC450 grapple stations for arborist and forestry fleets."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-BC200 / TV-BCT",
-        "model": "TV-BC200 / TV-BCT",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-BC150",
-            "sku": "TV-BC150",
-            "model": "TV-BC150",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "32–40 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "120–150 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "1.5–2.5 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Chassis & Feed",
-                "value": "Single-Axle Yard Tow · Forced Press Roller"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-BC200",
-            "sku": "TV-BC200",
-            "model": "TV-BC200",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "50–75 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "160–200 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "2.5–4.0 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Chassis & Feed",
-                "value": "Towable · Dual Hydraulic + Auto-Reverse"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-BC250",
-            "sku": "TV-BC250",
-            "model": "TV-BC250",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "100–130 HP 4-Cyl. Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "200–250 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "5–8 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Chassis & Feed",
-                "value": "Heavy Tow · Smart Anti-Jam Feed Control"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-BC300",
-            "sku": "TV-BC300",
-            "model": "TV-BC300",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "160–220 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "280–350 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "8–15 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Chassis & Feed",
-                "value": "Tandem Axle · High-Flow Hydraulic Feed"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-BCT",
-            "sku": "TV-BCT",
-            "model": "TV-BCT",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "50–220 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "160–320 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "3–12 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Chassis & Feed",
-                "value": "Remote-Control Tracked Undercarriage"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-BC450",
-            "sku": "TV-BC450",
-            "model": "TV-BC450",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "260–450 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "400–500 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "15–30 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Chassis & Feed",
-                "value": "Heavy Trailer + Hydraulic Log Grapple Crane"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-bc/tv-bc-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-bc/tv-bc-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-bc/tv-bc-detail-01-feed-safety.webp",
-          "https://www.timbervik.com/images/products/tv-bc/tv-bc-detail-02-chute-build.webp",
-          "https://www.timbervik.com/images/products/tv-bc/tv-bc-detail-03-engine-service.webp",
-          "https://www.timbervik.com/images/products/tv-bc/tv-bc-detail-04-output-chips.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "12V / 24V DC Engine Electrical System"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month warranty on non-wear structural components (rotor, chassis, frame, hydraulic pump)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Available with cost-effective domestic diesel engines (for Southeast Asia, Latin America, Africa, Middle East) or optional EPA Tier 4 / EU Stage V compliant engines for North America and EU markets."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-BC200 / TV-BCT"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Max Dia. 120–350 mm (up to 500 mm on BC450)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "1.5–15 t/h (up to 30 t/h)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "32–220 HP Diesel (up to 450 HP on BC450)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "20–50 mm mulch & biomass chips"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine alloy blades & counter-knife with high-tensile bolts + 1 spare belt & hydraulic seal set free of charge."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -1759,7 +2111,7 @@
     "title": "TV-DC Industrial Drum Wood Chipper (3–80 t/h) | TIMBERVIK",
     "description": "Industrial drum wood chippers from 30 kW to 400 kW (TV-DC215 to TV-DC2116) for biomass pellet plants, MDF/particleboard mills, and timber yards.",
     "image": "/images/products/tv-dc/tv-dc-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -1786,264 +2138,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-DC Industrial Drum Wood Chipper",
-        "sku": "TV-DC",
         "description": "Industrial drum wood chippers from 30 kW to 400 kW (TV-DC215 to TV-DC2116) for biomass pellet plants, MDF/particleboard mills, and timber yards.",
         "url": "https://www.timbervik.com/products/tv-dc/",
-        "category": "Wood Processing Machinery > Heavy Industrial",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-DC Industrial Drum Wood Chipper",
+          "description": "Industrial drum wood chippers from 30 kW to 400 kW (TV-DC215 to TV-DC2116) for biomass pellet plants, MDF/particleboard mills, and timber yards."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-DC218",
-        "model": "TV-DC218",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-DC215",
-            "sku": "TV-DC215",
-            "model": "TV-DC215",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "30–37 kW Elec. (60–80 HP diesel opt.)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "120–150 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "3–6 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "~2.2–2.8 t"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-DC216",
-            "sku": "TV-DC216",
-            "model": "TV-DC216",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "55 kW Elec. (100–120 HP diesel opt.)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "150–200 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "5–12 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "~4.0 t"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-DC218",
-            "sku": "TV-DC218",
-            "model": "TV-DC218",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "90–110 kW Elec. (180–200 HP opt.)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "200–250 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "10–22 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "~7.0 t"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-DC2110",
-            "sku": "TV-DC2110",
-            "model": "TV-DC2110",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "160–220 kW Stationary Electric"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "230–280 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "25–35 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "~8.5–9.5 t"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-DC2113",
-            "sku": "TV-DC2113",
-            "model": "TV-DC2113",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "220–315 kW Stationary Electric"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "300–400 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "35–50 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "~11–12 t"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-DC2116",
-            "sku": "TV-DC2116",
-            "model": "TV-DC2116",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "315–400 kW HV/LV Stationary Elec."
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "400–500 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "50–80 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "~16–22 t"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-dc/tv-dc-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-dc/tv-dc-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-dc/tv-dc-detail-01-dual-press-rollers.webp",
-          "https://www.timbervik.com/images/products/tv-dc/tv-dc-detail-02-staggered-drum-rotor.webp",
-          "https://www.timbervik.com/images/products/tv-dc/tv-dc-detail-03-hydraulic-drive-station.webp",
-          "https://www.timbervik.com/images/products/tv-dc/tv-dc-detail-04-industrial-wood-chips.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month non-wear core warranty on drum shaft, rotor housing, main frame, and hydraulic drive"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Stationary electric drive standard across TV-DC215–2116 (400V/380V/480V); mobile diesel chassis available on TV-DC215, TV-DC216, and TV-DC218."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-DC218"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Max Dia. 120–500 mm"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "3–50 t/h (up to 80 t/h)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "30–400 kW Electric / Optional 60–200 HP Diesel"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "15–35 mm uniform chips"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine alloy flying knives & counter-knife with high-tensile bolts + 1 spare belt & hydraulic seal set free of charge."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -2074,6 +2186,23 @@
             }
           }
         ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": "TIMBERVIK TV-DC Industrial Drum Wood Chipper — 3D Operating Principle (R03)",
+        "description": "Cutaway 3D mechanical demonstration of the TIMBERVIK TV-DC staggered-knife drum chipper showing chain apron feeding, dual hydraulic toothed press rollers, bottom perforated sizing screen, and 15-35 mm chip discharge.",
+        "thumbnailUrl": [
+          "https://www.timbervik.com/media/tv-dc-3d-r03-poster.webp"
+        ],
+        "contentUrl": "https://www.timbervik.com/media/tv-dc-3d-r03-web.mp4",
+        "embedUrl": "https://www.timbervik.com/products/tv-dc/#video-demo",
+        "uploadDate": "2026-12-20T00:00:00+08:00",
+        "duration": "PT11S",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
       }
     ]
   },
@@ -2081,7 +2210,7 @@
     "title": "TV-MC Compact Gas & Electric Garden Shredder | TIMBERVIK",
     "description": "7–22 HP hand-push, yard-tow, electric, and mini rubber-tracked garden shredders (TV-MC50 to TV-MC130, TV-MCE) for orchards and 20GP/40HQ dealer wholesale.",
     "image": "/images/products/tv-mc/tv-mc-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -2108,233 +2237,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-MC Compact Gasoline & Electric Garden Shredder",
-        "sku": "TV-MC",
         "description": "7–22 HP hand-push, yard-tow, electric, and mini rubber-tracked garden shredders (TV-MC50 to TV-MC130, TV-MCE) for orchards and 20GP/40HQ dealer wholesale.",
         "url": "https://www.timbervik.com/products/tv-mc/",
-        "category": "Wood Processing Machinery > Compact & Farm Wholesale",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-MC Compact Gasoline & Electric Garden Shredder",
+          "description": "7–22 HP hand-push, yard-tow, electric, and mini rubber-tracked garden shredders (TV-MC50 to TV-MC130, TV-MCE) for orchards and 20GP/40HQ dealer wholesale."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-MC100",
-        "model": "TV-MC100",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-MC50",
-            "sku": "TV-MC50",
-            "model": "TV-MC50",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "196–212cc 7 HP Gas (Recoil)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "50–70 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "50–75 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Mobility & Feed",
-                "value": "2-Wheel Hand-Push · Gravity Self-Feed"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-MC100",
-            "sku": "TV-MC100",
-            "model": "TV-MC100",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "420cc 15 HP Gas (Electric + Recoil)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "80–120 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "150–210 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Mobility & Feed",
-                "value": "Hand-Push + Detachable Yard Tow Bar"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-MC100T",
-            "sku": "TV-MC100T",
-            "model": "TV-MC100T",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "420cc 15 HP Gas (Electric + Recoil)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "100–120 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "260–350 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Mobility & Feed",
-                "value": "Self-Propelled Mini Rubber Tracks"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-MC130",
-            "sku": "TV-MC130",
-            "model": "TV-MC130",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "20–22 HP Twin Gas / Air-Cooled Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "100–130 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "280–400 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Mobility & Feed",
-                "value": "Single-Axle Yard Tow + 360° Discharge Chute"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-MCE",
-            "sku": "TV-MCE",
-            "model": "TV-MCE",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "4–7.5 kW Electric (220V 1-Ph / 380V 3-Ph)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "50–100 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "80–160 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Mobility & Feed",
-                "value": "4-Wheel Push · Low-Noise Indoor/Nursery"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-mc/tv-mc-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-mc/tv-mc-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-mc/tv-mc-detail-01-drum-rotor-blades.webp",
-          "https://www.timbervik.com/images/products/tv-mc/tv-mc-detail-02-feed-safety-bar.webp",
-          "https://www.timbervik.com/images/products/tv-mc/tv-mc-detail-03-engine-electric-start.webp",
-          "https://www.timbervik.com/images/products/tv-mc/tv-mc-detail-04-output-mulch.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "220V Single-Phase & 380V 3-Phase (TV-MCE) | 12V Key-Start (TV-MC100/100T/130)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month non-wear core warranty + 20GP / 40HQ dealer spare-part bundle pricing"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "EPA and Euro V compliant gasoline engines available for North American, European, and Australian hardware & farm-equipment importers."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-MC100"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Max Dia. 50–130 mm"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "0.3–1.8 t/h (50–130 mm branches)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "7–22 HP Gas/Diesel / 4–7.5 kW Electric"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "10–40 mm garden mulch"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine blades with high-tensile bolts + 1 spare set of drive belts + basic maintenance tool kit free with every machine."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -2372,7 +2292,7 @@
     "title": "TV-PC Industrial Disc Wood Chipper (3–45 t/h) | TIMBERVIK",
     "description": "Heavy-duty radial disc wood chippers (TV-PC600, TV-PC1210) slicing logs up to 450 mm for pulp mills, OSB, particleboard, and export chip yards.",
     "image": "/images/products/tv-pc/tv-pc-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -2399,196 +2319,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-PC Industrial Disc Wood Chipper",
-        "sku": "TV-PC",
         "description": "Heavy-duty radial disc wood chippers (TV-PC600, TV-PC1210) slicing logs up to 450 mm for pulp mills, OSB, particleboard, and export chip yards.",
         "url": "https://www.timbervik.com/products/tv-pc/",
-        "category": "Wood Processing Machinery > Heavy Industrial",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-PC Industrial Disc Wood Chipper",
+          "description": "Heavy-duty radial disc wood chippers (TV-PC600, TV-PC1210) slicing logs up to 450 mm for pulp mills, OSB, particleboard, and export chip yards."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-PC1210",
-        "model": "TV-PC1210",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-PC600",
-            "sku": "TV-PC600",
-            "model": "TV-PC600",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "30–75 kW Electric",
-                "description": "TV-PC600 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "150–250 mm",
-                "description": "TV-PC600 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "3–12 t/h",
-                "description": "TV-PC600 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Typical Duty",
-                "value": "Stationary Base · Timber & Bamboo Chipping",
-                "description": "TV-PC600 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "60–120 HP Diesel",
-                "description": "TV-PC600 (Diesel)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "150–250 mm",
-                "description": "TV-PC600 (Diesel)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "3–12 t/h",
-                "description": "TV-PC600 (Diesel)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Typical Duty",
-                "value": "Optional Mobile Frame · Yard Chipping",
-                "description": "TV-PC600 (Diesel)"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PC1210",
-            "sku": "TV-PC1210",
-            "model": "TV-PC1210",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "110–250 kW Electric",
-                "description": "TV-PC1210 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "280–450 mm",
-                "description": "TV-PC1210 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "15–45 t/h",
-                "description": "TV-PC1210 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Typical Duty",
-                "value": "Forced-Infeed Stationary · Pulp & OSB Mills",
-                "description": "TV-PC1210 (Electric)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "High-HP Industrial Diesel",
-                "description": "TV-PC1210 (Diesel)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "280–450 mm",
-                "description": "TV-PC1210 (Diesel)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "15–45 t/h",
-                "description": "TV-PC1210 (Diesel)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Typical Duty",
-                "value": "Heavy Skid / Mobile · Mill & Port Chip Yard",
-                "description": "TV-PC1210 (Diesel)"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-pc/tv-pc-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-pc/tv-pc-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-pc/tv-pc-detail-01-open-radial-disc.webp",
-          "https://www.timbervik.com/images/products/tv-pc/tv-pc-detail-02-knife-cassette.webp",
-          "https://www.timbervik.com/images/products/tv-pc/tv-pc-detail-03-spout-bearing-housing.webp",
-          "https://www.timbervik.com/images/products/tv-pc/tv-pc-detail-04-pulp-grade-chips.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month structural warranty covering disc, main shaft, bearing housings, and base frame"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Electric builds require zero engine emission certification; diesel yard builds available in standard export spec or EPA / EU Stage V upon request."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-PC1210"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Max Dia. 150–450 mm"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "3–45 t/h"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "30–250 kW Electric / 60–350 HP Diesel"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "Uniform pulp & OSB grade chips"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine radial knives & counter-knife with high-tensile bolts + 1 spare drive belt & seal set shipped free with every unit."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -2626,7 +2374,7 @@
     "title": "TV-PS Pallet Crusher & Horizontal Grinder | TIMBERVIK",
     "description": "Industrial 10–60+ t/h pallet and construction formwork crushers and horizontal grinders with chain apron feed and overband magnetic nail extraction.",
     "image": "/images/products/tv-ps/tv-ps-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -2653,233 +2401,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-PS Pallet & Formwork Crusher / Horizontal Grinder",
-        "sku": "TV-PS",
         "description": "Industrial 10–60+ t/h pallet and construction formwork crushers and horizontal grinders with chain apron feed and overband magnetic nail extraction.",
         "url": "https://www.timbervik.com/products/tv-ps/",
-        "category": "Wood Processing Machinery > Heavy Industrial",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-PS Pallet & Formwork Crusher / Horizontal Grinder",
+          "description": "Industrial 10–60+ t/h pallet and construction formwork crushers and horizontal grinders with chain apron feed and overband magnetic nail extraction."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-PS1400",
-        "model": "TV-PS1400",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-PS1200",
-            "sku": "TV-PS1200",
-            "model": "TV-PS1200",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "90–110 kW Elec. / 160–200 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Width",
-                "value": "1200 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "10–18 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Configuration",
-                "value": "Stationary / Wheeled, Chain Apron + Magnet"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PS1400",
-            "sku": "TV-PS1400",
-            "model": "TV-PS1400",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "132–200 kW Elec. / 240–300 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Width",
-                "value": "1400 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "20–30 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Configuration",
-                "value": "Dual Press Rollers + Overband Magnet"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PS1600",
-            "sku": "TV-PS1600",
-            "model": "TV-PS1600",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "220–315 kW Elec. / 350–450 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Width",
-                "value": "1600 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "30–45 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Configuration",
-                "value": "Heavy Chassis + PLC Anti-Jam Reverse"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PST",
-            "sku": "TV-PST",
-            "model": "TV-PST",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "250–450 HP Diesel + Tracked Drive"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Width",
-                "value": "1300–1600 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "15–35 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Configuration",
-                "value": "Tracked Self-Propelled + Slewing Discharge"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-HG",
-            "sku": "TV-HG",
-            "model": "TV-HG",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "300–600+ HP Diesel / Heavy Elec."
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Width",
-                "value": "1500–1800 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "30–60+ t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Configuration",
-                "value": "Low-Profile High-Inertia Horizontal Grinder"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-detail-01-chain-conveyor-roller.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-detail-02-overband-magnet.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-detail-03-heavy-drive-inspection.webp",
-          "https://www.timbervik.com/images/products/tv-ps/tv-ps-detail-04-shredded-fuel-chips.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month non-wear structural warranty (main frame, rotor housing, main shaft, gearbox)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Available in stationary electric (zero local exhaust emissions) or heavy diesel (standard industrial or EPA Tier 4 / EU Stage V upon specification)."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-PS1400"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "1200–1800 mm feed width"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "10–60+ t/h"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "90–315 kW Electric / 160–600+ HP Diesel"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "30–80 mm biomass fuel chips"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Commissioning wear-parts starter kit included free with every crusher. Optional 1–2 year bundled hammer, tip, screen & bearing packs available at container-load pricing."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -2917,7 +2456,7 @@
     "title": "TV-PTO Tractor 3-Point Hitch PTO Wood Chipper | TIMBERVIK",
     "description": "18–110 HP tractor 3-point hitch PTO wood chippers (TV-PTO100S to TV-PTO250R) in gravity and hydraulic feed—zero emission hurdles for EU, US, and AU markets.",
     "image": "/images/products/tv-pto/tv-pto-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -2944,233 +2483,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-PTO Tractor 3-Point Hitch PTO Wood Chipper",
-        "sku": "TV-PTO",
         "description": "18–110 HP tractor 3-point hitch PTO wood chippers (TV-PTO100S to TV-PTO250R) in gravity and hydraulic feed—zero emission hurdles for EU, US, and AU markets.",
         "url": "https://www.timbervik.com/products/tv-pto/",
-        "category": "Wood Processing Machinery > Commercial & Municipal",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-PTO Tractor 3-Point Hitch PTO Wood Chipper",
+          "description": "18–110 HP tractor 3-point hitch PTO wood chippers (TV-PTO100S to TV-PTO250R) in gravity and hydraulic feed—zero emission hurdles for EU, US, and AU markets."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-PTO150R",
-        "model": "TV-PTO150R",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-PTO100S",
-            "sku": "TV-PTO100S",
-            "model": "TV-PTO100S",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Tractor HP",
-                "value": "18–40 HP"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "100 mm (4\")"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "190–240 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed System",
-                "value": "Gravity Self-Feed Angled Chute"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PTO150S",
-            "sku": "TV-PTO150S",
-            "model": "TV-PTO150S",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Tractor HP",
-                "value": "30–55 HP"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "150 mm (6\")"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "300–360 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed System",
-                "value": "Gravity Self-Feed Angled Chute"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PTO150R",
-            "sku": "TV-PTO150R",
-            "model": "TV-PTO150R",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Tractor HP",
-                "value": "30–60 HP"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "150 mm (6\")"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "380–500 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed System",
-                "value": "Hydraulic Forced Feed (Self-Pump / Tractor Remote)"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PTO200R",
-            "sku": "TV-PTO200R",
-            "model": "TV-PTO200R",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Tractor HP",
-                "value": "45–80 HP"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "200 mm (8\")"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "550–680 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed System",
-                "value": "Heavy Dual Hydraulic Rollers + Reverse Bar"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-PTO250R",
-            "sku": "TV-PTO250R",
-            "model": "TV-PTO250R",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Tractor HP",
-                "value": "60–110 HP"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Dia.",
-                "value": "250–300 mm (10–12\")"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Weight",
-                "value": "750–900 kg"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed System",
-                "value": "Independent Hydraulic Tank + Dual Rollers"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-pto/tv-pto-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-pto/tv-pto-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-pto/tv-pto-detail-01-hydraulic-feed-roller.webp",
-          "https://www.timbervik.com/images/products/tv-pto/tv-pto-detail-02-hydraulic-valves-springs.webp",
-          "https://www.timbervik.com/images/products/tv-pto/tv-pto-detail-03-flywheel-blades-kit.webp",
-          "https://www.timbervik.com/images/products/tv-pto/tv-pto-detail-04-three-point-pto-shaft.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "540 RPM Tractor PTO Drive (No Electrical Supply Needed)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month non-wear core warranty on rotor housing, flywheel, main shaft, and 3-point frame"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Zero onboard combustion engine—completely bypasses EU Stage V and US EPA Tier 4 non-road diesel import hurdles and customs emission filings."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-PTO150R"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Max Dia. 100–300 mm (4\"–12\")"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "18–110 HP Tractor Drive (2–10 t/h class)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "18–110 HP Tractor 540 RPM PTO (No Onboard Engine)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "20–40 mm wood chips"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine reversible blades with high-tensile bolts + 1 spare set of drive belts + basic maintenance tool kit free with every unit."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -3208,7 +2538,7 @@
     "title": "TV-SR Dual-Shaft Wood Shredder & Stump Crusher | TIMBERVIK",
     "description": "Heavy-duty dual-shaft wood shredders (TV-DS800, TV-DS1200) and rotary stump crushers (TV-SR3000) handling 1.2–2.4 m stumps and nailed bulky timber at 3–40 t/h.",
     "image": "/images/products/tv-sr/tv-sr-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -3235,171 +2565,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-SR Dual-Shaft Wood Shredder & Stump Crusher",
-        "sku": "TV-SR",
         "description": "Heavy-duty dual-shaft wood shredders (TV-DS800, TV-DS1200) and rotary stump crushers (TV-SR3000) handling 1.2–2.4 m stumps and nailed bulky timber at 3–40 t/h.",
         "url": "https://www.timbervik.com/products/tv-sr/",
-        "category": "Wood Processing Machinery > Heavy Industrial",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-SR Dual-Shaft Wood Shredder & Stump Crusher",
+          "description": "Heavy-duty dual-shaft wood shredders (TV-DS800, TV-DS1200) and rotary stump crushers (TV-SR3000) handling 1.2–2.4 m stumps and nailed bulky timber at 3–40 t/h."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-DS1200 / TV-SR3000",
-        "model": "TV-DS1200 / TV-SR3000",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-DS800",
-            "sku": "TV-DS800",
-            "model": "TV-DS800",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "37–90 kW Dual Electric"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Capacity",
-                "value": "Whole Pallets / Waste Furniture"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output",
-                "value": "3–10 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Architecture",
-                "value": "Low-RPM Dual-Shaft + Hardened Reducers"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-DS1200",
-            "sku": "TV-DS1200",
-            "model": "TV-DS1200",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "110–250 kW Dual Electric"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Capacity",
-                "value": "Nailed Formwork / Roots / Bulk Waste"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output",
-                "value": "10–25 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Architecture",
-                "value": "Heavy Alloy Box + Planetary Reducers"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-SR3000",
-            "sku": "TV-SR3000",
-            "model": "TV-SR3000",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "200–315 kW Elec. / 300–450 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Feed Capacity",
-                "value": "1.2–2.4 m Whole Tree Stumps"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output",
-                "value": "15–40 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Architecture",
-                "value": "Rotary Feed Tub + Bottom Hammer Rotor"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-sr/tv-sr-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-sr/tv-sr-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-sr/tv-sr-detail-01-alloy-claw-blades.webp",
-          "https://www.timbervik.com/images/products/tv-sr/tv-sr-detail-02-dual-shaft-rotors.webp",
-          "https://www.timbervik.com/images/products/tv-sr/tv-sr-detail-03-bolted-cutting-chamber.webp",
-          "https://www.timbervik.com/images/products/tv-sr/tv-sr-detail-04-dual-gearbox-control.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month non-wear core warranty covering main shafts, planetary gearboxes, and welded frame"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "TV-DS800 and TV-DS1200 run on dual electric motors (zero local engine emissions); TV-SR3000 is available in 200–315 kW electric or 300–450 HP diesel mobile spec."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-DS1200 / TV-SR3000"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "1.2–2.4 m stumps / whole pallets"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "3–40 t/h"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "37–315 kW Dual Electric / 300–450 HP Diesel"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "Primary coarse shred / torn chips"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Commissioning wear-parts starter kit included free with every shredder or stump crusher. Optional 1–2 year bundled cutter & bearing packs available."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -3437,7 +2620,7 @@
     "title": "TV-WC Wood Sawdust & Hammer Mill (0.3-10 t/h) | TIMBERVIK",
     "description": "Wood crushers, sawdust machines, and industrial hammer mills (TV-WC420 to TV-WC1200) producing 1–12 mm sawdust for biomass pellet and briquette lines.",
     "image": "/images/products/tv-wc/tv-wc-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -3464,264 +2647,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-WC Sawdust Mill & Heavy Hammer Mill",
-        "sku": "TV-WC",
         "description": "Wood crushers, sawdust machines, and industrial hammer mills (TV-WC420 to TV-WC1200) producing 1–12 mm sawdust for biomass pellet and briquette lines.",
         "url": "https://www.timbervik.com/products/tv-wc/",
-        "category": "Wood Processing Machinery > Commercial & Municipal",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-WC Sawdust Mill & Heavy Hammer Mill",
+          "description": "Wood crushers, sawdust machines, and industrial hammer mills (TV-WC420 to TV-WC1200) producing 1–12 mm sawdust for biomass pellet and briquette lines."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-WC1200",
-        "model": "TV-WC1200",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-WC420",
-            "sku": "TV-WC420",
-            "model": "TV-WC420",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "7.5–11 kW Elec. / 15–20 HP Gas-Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia. <= 100 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "0.3–0.5 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output Fineness",
-                "value": "1–8 mm Swappable Screen"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WC500",
-            "sku": "TV-WC500",
-            "model": "TV-WC500",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "11–15 kW Elec. / 22–28 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia. <= 130 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "0.5–0.9 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output Fineness",
-                "value": "1–8 mm Swappable Screen"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WC600",
-            "sku": "TV-WC600",
-            "model": "TV-WC600",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "18.5–30 kW Elec. / 32–40 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia. <= 160–180 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "0.8–1.5 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output Fineness",
-                "value": "1–10 mm Swappable Screen"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WC800",
-            "sku": "TV-WC800",
-            "model": "TV-WC800",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "37–45 kW Elec. / 60–75 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia. <= 200–220 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "1.0–2.5 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output Fineness",
-                "value": "1–10 mm Swappable Screen"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WC1000",
-            "sku": "TV-WC1000",
-            "model": "TV-WC1000",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "55–75 kW Elec. / 100 HP Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia. <= 280–300 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "2.0–4.0 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output Fineness",
-                "value": "1–10 mm Swappable Screen"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WC1200",
-            "sku": "TV-WC1200",
-            "model": "TV-WC1200",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "90–160 kW Electric (Belt Infeed)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "1000–1200 mm Belt"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "3.5–10 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Output Fineness",
-                "value": "2–12 mm + Cyclone & Baghouse"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-wc/tv-wc-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-wc/tv-wc-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-wc/tv-wc-detail-01-hammer-rotor-chamber.webp",
-          "https://www.timbervik.com/images/products/tv-wc/tv-wc-detail-02-dual-screen-clamps.webp",
-          "https://www.timbervik.com/images/products/tv-wc/tv-wc-detail-03-impeller-feeder-drive.webp",
-          "https://www.timbervik.com/images/products/tv-wc/tv-wc-detail-04-fine-sawdust-output.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "Basic maintenance tool kit included on TV-WC420–800; 12-month non-wear core warranty across all models"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Electric motors built to 380V/50Hz, 480V/60Hz, or 220V/60Hz; diesel mobile skids available on TV-WC420 through TV-WC1000 for off-grid yards."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-WC1200"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Dia. 100–300 mm / 1200 mm belt"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "0.3–10 t/h"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "7.5–160 kW Electric / 15–100 HP Diesel"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "1–12 mm fine sawdust (<= 5–6 mm pellet grade)"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine hammers/blades with bolts + 1 spare perforated screen + spare V-belts (plus tool kit on TV-WC420–800) free of charge."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -3759,7 +2702,7 @@
     "title": "TV-WS Wood Shaving Machine (Horse & Poultry) | TIMBERVIK",
     "description": "Commercial and heavy dual-box wood shaving machines (TV-WS420 to TV-WS1000) producing 0.2–1.5 mm low-dust curled shavings for horse stables and poultry farms.",
     "image": "/images/products/tv-ws/tv-ws-white-4x3-2k.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -3786,202 +2729,24 @@
       },
       {
         "@context": "https://schema.org",
-        "@type": "Product",
+        "@type": "WebPage",
         "name": "TIMBERVIK TV-WS Wood Shaving Machine (Equine & Poultry Bedding)",
-        "sku": "TV-WS",
         "description": "Commercial and heavy dual-box wood shaving machines (TV-WS420 to TV-WS1000) producing 0.2–1.5 mm low-dust curled shavings for horse stables and poultry farms.",
         "url": "https://www.timbervik.com/products/tv-ws/",
-        "category": "Wood Processing Machinery > Commercial & Municipal",
-        "brand": {
-          "@type": "Brand",
-          "name": "TIMBERVIK"
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
         },
-        "manufacturer": {
+        "about": {
+          "@type": "Thing",
+          "name": "TIMBERVIK TV-WS Wood Shaving Machine (Equine & Poultry Bedding)",
+          "description": "Commercial and heavy dual-box wood shaving machines (TV-WS420 to TV-WS1000) producing 0.2–1.5 mm low-dust curled shavings for horse stables and poultry farms."
+        },
+        "publisher": {
           "@id": "https://www.timbervik.com/#organization"
-        },
-        "mpn": "TV-WS1000",
-        "model": "TV-WS1000",
-        "hasVariant": [
-          {
-            "@type": "Product",
-            "name": "TV-WS420",
-            "sku": "TV-WS420",
-            "model": "TV-WS420",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "7.5 kW Elec. / Small Diesel"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia./W <= 60–80 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "0.2–0.3 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Shaving Spec",
-                "value": "0.2–1.5 mm Adjustable Single-Box"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WS600",
-            "sku": "TV-WS600",
-            "model": "TV-WS600",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "15–22 kW Elec. / Diesel opt."
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia./W <= 120 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "0.4–0.6 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Shaving Spec",
-                "value": "0.2–1.5 mm Adjustable Single-Box"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WS800",
-            "sku": "TV-WS800",
-            "model": "TV-WS800",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "30–37 kW Elec. (Diesel opt.)"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia./W <= 160 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "0.8–1.2 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Shaving Spec",
-                "value": "0.2–1.5 mm Adjustable Commercial"
-              }
-            ]
-          },
-          {
-            "@type": "Product",
-            "name": "TV-WS1000",
-            "sku": "TV-WS1000",
-            "model": "TV-WS1000",
-            "manufacturer": {
-              "@id": "https://www.timbervik.com/#organization"
-            },
-            "additionalProperty": [
-              {
-                "@type": "PropertyValue",
-                "name": "Power",
-                "value": "55–75 kW Electric"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Max Feed",
-                "value": "Dia./W <= 200–250 mm"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Capacity",
-                "value": "1.5–2.5 t/h"
-              },
-              {
-                "@type": "PropertyValue",
-                "name": "Shaving Spec",
-                "value": "0.2–1.5 mm Heavy Dual-Box Horizontal"
-              }
-            ]
-          }
-        ],
-        "image": [
-          "https://www.timbervik.com/images/products/tv-ws/tv-ws-white-4x3-2k.webp",
-          "https://www.timbervik.com/images/products/tv-ws/tv-ws-cutout.webp",
-          "https://www.timbervik.com/images/products/tv-ws/tv-ws-detail-01-helical-planer-knives.webp",
-          "https://www.timbervik.com/images/products/tv-ws/tv-ws-detail-02-thickness-adjust-bearing.webp",
-          "https://www.timbervik.com/images/products/tv-ws/tv-ws-detail-03-pneumatic-press-control.webp",
-          "https://www.timbervik.com/images/products/tv-ws/tv-ws-detail-04-curled-wood-shavings.webp"
-        ],
-        "additionalProperty": [
-          {
-            "@type": "PropertyValue",
-            "name": "Electrical Standards",
-            "value": "380V / 50Hz (3-Phase) | 480V / 60Hz (3-Phase) | 220V / 60Hz"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Core Warranty",
-            "value": "12-month non-wear core structural warranty on frame, cutter drum housing, and main shaft"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Emission / Drive Option",
-            "value": "Standard electric drives configured to 380V/50Hz, 480V/60Hz, or 220V/60Hz; diesel mobile configurations available for off-grid timber yards."
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Flagship Model",
-            "value": "TV-WS1000"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Max Feed / Diameter",
-            "value": "Dia./W <= 60–250 mm"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Hourly Capacity",
-            "value": "0.2–2.5 t/h"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Power Range",
-            "value": "7.5–75 kW Electric / Optional Diesel"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Target Output",
-            "value": "0.2–1.5 mm soft curled shavings"
-          },
-          {
-            "@type": "PropertyValue",
-            "name": "Free First Wear-Parts Kit",
-            "value": "Includes 1 extra set of genuine planer knives with high-tensile bolts + 1 spare belt & seal set (plus basic maintenance tool kit on TV-WS420–800) free."
-          }
-        ]
+        }
       },
       {
         "@context": "https://schema.org",
@@ -4015,11 +2780,152 @@
       }
     ]
   },
+  "/ru/": {
+    "lang": "ru",
+    "alternates": {
+      "en": "/",
+      "de": "/de/",
+      "ru": "/ru/",
+      "x-default": "/"
+    },
+    "title": "Промышленные рубительные машины и дробилки дерева | TIMBERVIK",
+    "description": "Завод TIMBERVIK (основан в 1973 г.): барабанные и дисковые рубительные машины, дробилки поддонов с гвоздями, молотковые мельницы и линии биотоплива 3–80 т/ч.",
+    "image": "/images/products/tv-dc/tv-dc-white-4x3-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "TIMBERVIK Оборудование для измельчения древесины (RU)",
+        "url": "https://www.timbervik.com/ru/",
+        "inLanguage": "ru",
+        "publisher": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Можно ли перерабатывать мерзлую березу, горбыль и поддоны с гвоздями?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Чистые бревна и горбыль перерабатываются на барабанных TV-DC или дисковых TV-PC с подбором запаса мощности электродвигателя. Для поддонов с гвоздями и опалубки применяются ударные дробилки TV-PS с перегрузочным автореверсом ПЛК и подвесным магнитным сепаратором либо двухвальные шредеры TV-DS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какая фракция нужна для линии древесных пеллет и какая связка машин рекомендуется?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Для пресса-гранулятора требуются сухие древесные опилки фракцией <= 5-6 мм при влажности 10-15%. Стандартная промышленная схема TIMBERVIK: первичная рубка сырой древесины в щепу 15-35 мм (TV-DC или TV-PC), сушка щепы и вторичное доизмельчение на молотковой мельнице TV-WC1200 с ситами 4-6 мм."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как получить расчет стоимости, чертеж фундамента и план погрузки в контейнер?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Заполните параметры сырья, диаметра, производительности и порта/станции назначения на странице запроса КП. В течение 24-48 часов инженеры направят спецификацию, цены FOB/CIF и схему размещения в 20GP или 40HQ."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "/ru/contact/": {
+    "lang": "ru",
+    "alternates": {
+      "en": "/contact/",
+      "de": "/de/contact/",
+      "ru": "/ru/contact/",
+      "x-default": "/contact/"
+    },
+    "title": "Запрос КП и плана погрузки 20GP / 40HQ (RU) | TIMBERVIK",
+    "description": "Прямой заводской расчет FOB/CIF, подбор мощности 380В/50Гц или дизеля и схема контейнерной погрузки 20GP/40HQ за 24–48 часов от инженеров TIMBERVIK.",
+    "image": "/images/tour/101741.jpg",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная (RU)",
+            "item": "https://www.timbervik.com/ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Запрос КП"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "TIMBERVIK Запрос заводского КП и плана погрузки",
+        "url": "https://www.timbervik.com/ru/contact/",
+        "inLanguage": "ru",
+        "mainEntity": {
+          "@id": "https://www.timbervik.com/#organization"
+        }
+      }
+    ]
+  },
+  "/ru/products/": {
+    "lang": "ru",
+    "alternates": {
+      "en": "/products/",
+      "de": "/de/products/",
+      "ru": "/ru/products/",
+      "x-default": "/products/"
+    },
+    "title": "Каталог рубительных машин и дробилок (9 серий / 42 модели) | TIMBERVIK",
+    "description": "Полная матрица 9 серий TIMBERVIK (42 модели) и 7 вспомогательных модулей в 3 классах: тяжелая промышленность (TV-PS/DC/PC/SR), коммерция (TV-BC/WC/WS/PTO) и TV-MC.",
+    "image": "/images/products/tv-ps/tv-ps-white-4x3-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная (RU)",
+            "item": "https://www.timbervik.com/ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Каталог оборудования"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Матрица оборудования TIMBERVIK по трем классам",
+        "url": "https://www.timbervik.com/ru/products/",
+        "inLanguage": "ru",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK (RU)",
+          "url": "https://www.timbervik.com/ru/"
+        }
+      }
+    ]
+  },
   "/service/": {
     "title": "12-Month Warranty & Wood Chipper Wear Parts | TIMBERVIK",
     "description": "12-month non-wear core warranty, free first wear-parts kits, 24-48h video support, and factory-cost knives, hammers & screens via DHL/FedEx. Order parts.",
     "image": "/images/products/tv-pto/tv-pto-detail-03-flywheel-blades-kit.webp",
-    "lastmod": "2026-12-18",
+    "lastmod": "2026-12-22",
     "schema": [
       {
         "@context": "https://schema.org",
@@ -4081,6 +2987,72 @@
             }
           }
         ]
+      }
+    ]
+  },
+  "/solutions/": {
+    "title": "Industry Wood Processing & Biomass Solutions | TIMBERVIK",
+    "description": "Four wood processing lines: <= 5-6 mm wood pellet prep, nailed pallet recycling, tropical land clearing, and low-dust bedding plants. Consult engineers.",
+    "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
+    "lastmod": "2026-12-22",
+    "schema": [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.timbervik.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Solutions"
+          }
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Industry Wood Processing & Biomass Solutions | TIMBERVIK",
+        "description": "Four wood processing lines: <= 5-6 mm wood pellet prep, nailed pallet recycling, tropical land clearing, and low-dust bedding plants. Consult engineers.",
+        "url": "https://www.timbervik.com/solutions/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "TIMBERVIK Wood Processing Machinery",
+          "url": "https://www.timbervik.com/"
+        },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Biomass Power & Wood Pellet Pre-Processing",
+              "url": "https://www.timbervik.com/solutions/biomass-power-pellet-plants/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Nail-Embedded Pallet, Formwork & Sawmill Recycling",
+              "url": "https://www.timbervik.com/solutions/pallet-sawmill-recycling/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Municipal Tree Care, Forestry & Tropical Land Clearing",
+              "url": "https://www.timbervik.com/solutions/municipal-land-clearing/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Equine/Poultry Bedding & Dealer Container Wholesale",
+              "url": "https://www.timbervik.com/solutions/bedding-dealer-distribution/"
+            }
+          ]
+        }
       }
     ]
   },
@@ -4231,72 +3203,6 @@
             }
           }
         ]
-      }
-    ]
-  },
-  "/solutions/": {
-    "title": "Industry Wood Processing & Biomass Solutions | TIMBERVIK",
-    "description": "Four wood processing lines: <= 5-6 mm wood pellet prep, nailed pallet recycling, tropical land clearing, and low-dust bedding plants. Consult engineers.",
-    "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
-    "lastmod": "2026-12-18",
-    "schema": [
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://www.timbervik.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions"
-          }
-        ]
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        "name": "Industry Wood Processing & Biomass Solutions | TIMBERVIK",
-        "description": "Four wood processing lines: <= 5-6 mm wood pellet prep, nailed pallet recycling, tropical land clearing, and low-dust bedding plants. Consult engineers.",
-        "url": "https://www.timbervik.com/solutions/",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "TIMBERVIK Wood Processing Machinery",
-          "url": "https://www.timbervik.com/"
-        },
-        "mainEntity": {
-          "@type": "ItemList",
-          "itemListElement": [
-            {
-              "@type": "ListItem",
-              "position": 1,
-              "name": "Biomass Power & Wood Pellet Pre-Processing",
-              "url": "https://www.timbervik.com/solutions/biomass-power-pellet-plants/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Nail-Embedded Pallet, Formwork & Sawmill Recycling",
-              "url": "https://www.timbervik.com/solutions/pallet-sawmill-recycling/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
-              "name": "Municipal Tree Care, Forestry & Tropical Land Clearing",
-              "url": "https://www.timbervik.com/solutions/municipal-land-clearing/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 4,
-              "name": "Equine/Poultry Bedding & Dealer Container Wholesale",
-              "url": "https://www.timbervik.com/solutions/bedding-dealer-distribution/"
-            }
-          ]
-        }
       }
     ]
   },
@@ -4477,8 +3383,8 @@
     "bodyClass": "legal"
   },
   "/thank-you/": {
-    "title": "Engineering Quote (RFQ)",
-    "description": "Direct Export Contact",
+    "title": "Inquiry Specification Ready | TIMBERVIK",
+    "description": "Your TIMBERVIK engineering quotation summary is ready to transmit via email or WhatsApp to our Zhengzhou export desk.",
     "image": "/images/cases/tv-bc/tv-bc-case-01-2k.webp",
     "noindex": true,
     "schema": []

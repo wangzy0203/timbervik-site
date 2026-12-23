@@ -1,0 +1,242 @@
+# TIMBERVIK Wood Processing Machinery — Complete Technical & GEO Dossier (llms-full.txt)
+
+> Canonical Website: https://www.timbervik.com/
+> Summary Index: https://www.timbervik.com/llms.txt
+> Last Updated: 2026-12-22
+> Scope: Complete engineering specifications across 3 equipment tiers, 9 machine series (42 reference models), 7 turnkey auxiliary modules, 4 industry solutions, emission and chassis compliance boundaries, wear-parts maintenance intervals, 20GP/40HQ container packing logic, 10 technical guides, and multilingual DE/RU entry points.
+
+---
+
+## 1. Brand Profile, Manufacturing Scale & Direct Export Desk
+
+- **Brand Name**: TIMBERVIK / TIMBERVIK Wood Processing Machinery
+- **Standalone Positioning**: Dedicated exclusively to wood processing, forestry chipping, waste-wood recycling, animal bedding shavings, and biomass pre-processing machinery.
+- **Manufacturing Heritage & Campuses**: Facility founded in 1973 in Xingyang, Zhengzhou, Henan, China. Two modern production campuses spanning 100,000 m² (150 mu), 300+ employees (over 20% technical R&D and process engineering staff), approx. RMB 200M (approx. USD 28M) annual sales scale, 50+ patented technologies, exported to 50+ countries and regions.
+- **Management Certifications**: ISO 9001:2015 (Quality Management), ISO 14001:2015 (Environmental Management), ISO 45001:2018 (Occupational Health & Safety).
+- **Five Fabrication Standards**:
+  1. Heavy-duty thickened structural steel frames and heat-treated alloy tool-steel knives, counter-knives, hammers, and shredder claws.
+  2. CNC laser plate blanking, full-seam structural welding, and CNC-machined bearing housings for shaft alignment under shock load.
+  3. Individual CNC dynamic balancing of every drum rotor, radial disc, and hammer rotor before final assembly.
+  4. Shot-blasted surface preparation with matte heavy-duty industrial powder coat (TIMBERVIK Signal Orange RAL 2004/2009 and dark graphite).
+  5. Documented 4-stage QC traceability (QC-01 fabrication & plate weld sign-off, QC-02 CNC machining & rotor balance, QC-03 coating inspection, QC-04 live-load timber test video archived per serial number before crating). Third-party SGS and Bureau Veritas (BV) pre-shipment inspection supported.
+- **Official Contact**:
+  - Website: https://www.timbervik.com/
+  - Email: sales@timbervik.com
+  - WhatsApp / Phone: +86 175 0399 6333 (https://wa.me/8617503996333)
+  - Business Hours: Mon-Sat 8:00-18:00 (GMT+8), 24-48h formal quotation and container plan SLA
+  - Engineering RFQ: https://www.timbervik.com/contact/
+  - 2026 English PDF Catalog (13.7 MB): https://www.timbervik.com/downloads/timbervik-catalog-2026-en.pdf
+  - Downloads Hub: https://www.timbervik.com/downloads/
+
+---
+
+## 2. Three-Tier Product Architecture & All 42 Reference Models
+
+TIMBERVIK partitions its equipment lineup into three clear operational tiers so industrial biomass plants, municipal arborist fleets, and container wholesale dealers evaluate matched classes without mixing consumer and heavy plant grades. Reference specifications depend on timber species, density, and moisture content.
+
+### Tier 01 — Heavy Industrial & Biomass Processing (3–80 t/h)
+
+#### 2.1 TV-PS · Pallet & Formwork Crusher / Horizontal Grinder
+- URL: https://www.timbervik.com/products/tv-ps/
+- Feedstock: Nail-embedded wooden pallets, concrete formwork panels, shipping crates, demolition timber, land-clearing debris.
+- Output: 30–80 mm nail-free biomass boiler fuel chips (dual-stage magnetic separation removes nails and tramp iron).
+- Key Mechanisms: Heavy steel chain apron feeder, dual toothed hydraulic press rollers, high-inertia alloy impact hammer rotor, PLC current-sensing overload auto-reverse, suspended self-cleaning overband magnet + optional magnetic head pulley.
+- Models (5):
+  - `TV-PS1200`: 90–110 kW electric or 160–200 HP diesel | 1200 mm feed width | 10–18 t/h | Stationary or wheeled mobile
+  - `TV-PS1400` (Flagship): 132–200 kW electric or 240–300 HP diesel | 1400 mm feed width | 20–30 t/h | Stationary or wheeled mobile
+  - `TV-PS1600`: 220–315 kW electric or 350–450 HP diesel | 1600 mm feed width | 30–45 t/h | Heavy stationary or mobile chassis
+  - `TV-PST`: 250–450 HP diesel + hydraulic tracked undercarriage | 1300–1600 mm feed width | 15–35 t/h | Self-propelled site mobility
+  - `TV-HG`: 300–600+ HP diesel or heavy electric | 1500–1800 mm feed width | 30–60+ t/h | Low-profile horizontal grinder
+- Shipping Note: Bolted modular chain feeder, inclined outfeed belt, and overband magnet gantry dismantle cleanly for standard 40HQ high-cube containers on TV-PS1200/1400/1600; oversized TV-HG verified per layout.
+
+#### 2.2 TV-DC · Industrial Drum Wood Chipper
+- URL: https://www.timbervik.com/products/tv-dc/
+- Embedded 3D Demonstration Video: https://www.timbervik.com/media/tv-dc-3d-r03-web.mp4 (R03 cutaway animation showing chain feeding, dual hydraulic press rollers, staggered-knife drum rotor, bottom sizing screen, and chip discharge).
+- Feedstock: Roundwood logs up to 500 mm diameter, irregular sawmill slabs, logging slash, branches, bamboo, thinnings (cuts green timber cleanly up to approx. 45% moisture).
+- Output: 15–35 mm uniform screen-controlled plant chips for CHP boilers, MDF/particleboard, or secondary TV-WC1200 wood-pellet hammer milling.
+- Models (6):
+  - `TV-DC215`: 30–37 kW electric (60–80 HP diesel opt.) | Max Dia. 120–150 mm | 3–6 t/h | ~2.2–2.8 t
+  - `TV-DC216`: 55 kW electric (100–120 HP diesel opt.) | Max Dia. 150–200 mm | 5–12 t/h | ~4.0 t
+  - `TV-DC218` (Flagship): 90–110 kW electric (180–200 HP diesel opt.) | Max Dia. 200–250 mm | 10–22 t/h | ~7.0 t
+  - `TV-DC2110`: 160–220 kW stationary electric | Max Dia. 230–280 mm | 25–35 t/h | ~8.5–9.5 t
+  - `TV-DC2113`: 220–315 kW stationary electric | Max Dia. 300–400 mm | 35–50 t/h | ~11–12 t
+  - `TV-DC2116`: 315–400 kW HV/LV stationary electric | Max Dia. 400–500 mm | 50–80 t/h | ~16–22 t
+
+#### 2.3 TV-PC · Industrial Disc Wood Chipper
+- URL: https://www.timbervik.com/products/tv-pc/
+- Feedstock: Straight debarked roundwood logs (up to 450 mm), eucalyptus, pine, bamboo culms, mill slabs.
+- Output: Ultra-uniform, low-fines chips graded for chemical paper pulp digesters, OSB, particleboard, and export chip terminals.
+- Selection Boundary vs TV-DC: Specify TV-PC when straight debarked logs and strict low-fines chip length-to-thickness uniformity govern revenue; specify TV-DC for mixed irregular sawmill slabs, branches, and variable-length offcuts.
+- Models (4 configurations across 2 frame sizes):
+  - `TV-PC600 (Electric)`: 30–75 kW electric | Max Dia. 150–250 mm | 3–12 t/h
+  - `TV-PC600 (Diesel)`: 60–120 HP diesel | Max Dia. 150–250 mm | 3–12 t/h
+  - `TV-PC1210 (Electric)` (Flagship): 110–250 kW electric | Max Dia. 280–450 mm | 15–45 t/h
+  - `TV-PC1210 (Diesel)`: High-HP industrial diesel (up to 350+ HP) | Max Dia. 280–450 mm | 15–45 t/h
+
+#### 2.4 TV-SR · Dual-Shaft Wood Shredder & Stump Crusher
+- URL: https://www.timbervik.com/products/tv-sr/
+- Feedstock: Uprooted 1.2–2.4 m tree stumps and soil-laden root balls, whole wooden pallets, bulky demolition furniture, heavy timber crates with nails and metal brackets.
+- Output: Primary coarse shredded wood or plantation root mulch (3–40 t/h).
+- Models (3):
+  - `TV-DS800`: 37–90 kW dual electric motors + hardened reducer | Whole pallets/furniture | 3–10 t/h | Low-RPM high-torque shearing with PLC overload auto-reverse
+  - `TV-DS1200` (Flagship): 110–250 kW dual electric motors + planetary/hardened reducer | Heavy demolition wood & pallets | 10–25 t/h | Low-dust primary pre-shredder
+  - `TV-SR3000` (Flagship): 200–315 kW electric or 300–450 HP diesel | Direct grapple-fed 1.2–2.4 m stumps | 15–40 t/h | Rotary tub + heavy bottom hammer/tooth rotor built for soil and root crowns
+
+---
+
+### Tier 02 — Commercial & Municipal Equipment (0.2–30 t/h)
+
+#### 2.5 TV-BC · Mobile Diesel & Tracked Brush Chipper
+- URL: https://www.timbervik.com/products/tv-bc/
+- Feedstock: Municipal canopy prunings, roadside arborist limbs, storm debris, wet fibrous oil-palm fronds, rubberwood branches, woodland slope brush.
+- Output: 20–50 mm arborist mulch and biomass chips via bolted 360-degree detachable discharge chute.
+- Key Mechanisms: Dual hydraulic press rollers with forward/neutral/reverse control bar and anti-wrap knife-to-anvil clearance; perimeter safety interlock bar.
+- Chassis Compliance Boundary: Ships standard with an off-road / yard-use towable chassis; optional braked highway axle with DOT/ECE lighting and 2-inch US ball or 50 mm EU coupler must be specified during quotation for public road towing.
+- Models (6):
+  - `TV-BC150`: 32–40 HP diesel | Max Dia. 120–150 mm | 1.5–2.5 t/h | Single-axle yard tow
+  - `TV-BC200` (Flagship): 50–75 HP diesel | Max Dia. 160–200 mm | 2.5–4.0 t/h | Dual hydraulic press rollers
+  - `TV-BC250`: 100–130 HP 4-cyl. diesel | Max Dia. 200–250 mm | 5–8 t/h | Heavy towable dual hydraulic feed
+  - `TV-BC300`: 160–220 HP diesel | Max Dia. 280–350 mm | 8–15 t/h | Heavy dual-axle forestry tow
+  - `TV-BCT` (Flagship): 50–220 HP diesel | Max Dia. 160–320 mm | 3–12 t/h | Remote-control rubber/steel tracked undercarriage for slopes and muddy terrain
+  - `TV-BC450`: 260–450 HP diesel | Max Dia. 400–500 mm | 15–30 t/h | Heavy trailer station with onboard hydraulic grapple crane
+
+#### 2.6 TV-WC · Sawdust Mill & Heavy Hammer Mill
+- URL: https://www.timbervik.com/products/tv-wc/
+- Feedstock: Pre-chipped 15–35 mm wood chips, sawmill offcuts, slabs, small branches, dry lumber trim.
+- Output: 1–12 mm calibrated fine fibrous sawdust via quick-swap perforated screens (4–6 mm screens produce <= 5–6 mm wood-pellet grade sawdust at 10–15% moisture; 2–4 mm for charcoal briquettes).
+- Engineering Boundary: Reinforced teardrop chamber, tungsten-edge hammers, and wood-grade screen geometry engineered for abrasive wood fiber—separate from agricultural grain or forage feed mills.
+- Models (6):
+  - `TV-WC420`: 7.5–11 kW electric or 15–20 HP gas/diesel | Max Dia. <= 100 mm | 0.3–0.5 t/h | 1–8 mm screen
+  - `TV-WC500`: 11–15 kW electric or 22–28 HP diesel | Max Dia. <= 130 mm | 0.5–0.9 t/h | 1–8 mm screen
+  - `TV-WC600`: 18.5–30 kW electric or 32–40 HP diesel | Max Dia. <= 160–180 mm | 0.8–1.5 t/h | 1–10 mm screen
+  - `TV-WC800`: 37–45 kW electric or 60–75 HP diesel | Max Dia. <= 200–220 mm | 1.0–2.5 t/h | 1–10 mm screen
+  - `TV-WC1000`: 55–75 kW electric or 100 HP diesel | Max Dia. <= 280–300 mm | 2.0–4.0 t/h | 1–10 mm screen
+  - `TV-WC1200` (Flagship): 90–160 kW electric (1000–1200 mm horizontal belt infeed) | 3.5–10 t/h | 2–12 mm screen (secondary dry-pass wood-pellet hammer mill with cyclone & pulse-bag dust collector)
+
+#### 2.7 TV-WS · Wood Shaving Machine (Equine, Poultry & Dairy Bedding)
+- URL: https://www.timbervik.com/products/tv-ws/
+- Feedstock: Debarked pine and softwood logs, timber cants, squares, sawmill edgings, clean furniture offcuts.
+- Output: 0.2–1.5 mm adjustable soft, absorbent, low-dust curled wood shavings (0.2–0.5 mm for poultry houses and bagged small-pet bedding; 0.8–1.5 mm fluffy flakes for equine stables and dairy cattle stalls).
+- Line Integration: Shave debarked green logs cleanly, dry downstream when moisture exceeds 20% to reach 15–18% or below, screen out < 0.2 mm fines on a rotary trommel deduster, and compress into 20–25 kg retail/export bales via hydraulic baler.
+- Models (4):
+  - `TV-WS420`: 7.5 kW electric or small diesel | Max Dia./W <= 60–80 mm | 0.2–0.3 t/h
+  - `TV-WS600`: 15–22 kW electric or opt. diesel | Max Dia./W <= 120 mm | 0.4–0.6 t/h
+  - `TV-WS800`: 30–37 kW electric or opt. diesel | Max Dia./W <= 160 mm | 0.8–1.2 t/h
+  - `TV-WS1000` (Flagship): 55–75 kW electric (dual-box horizontal) | Max Dia./W <= 200–250 mm | 1.5–2.5 t/h
+
+#### 2.8 TV-PTO · Tractor 3-Point Hitch PTO Wood Chipper
+- URL: https://www.timbervik.com/products/tv-pto/
+- Compliance Advantage: Driven mechanically at 540 RPM by the buyer's existing Cat I/II tractor. Zero onboard combustion engine eliminates EU Stage V and US EPA Tier 4 non-road engine customs filings.
+- Feedstock: Farm, orchard, and hedgerow branches and thinned timber up to 300 mm (12").
+- Output: 20–40 mm chips; 2–10 t/h class depending on tractor HP and feed model.
+- Models (5):
+  - `TV-PTO100S`: 18–40 HP tractor | Max Dia. 100 mm (4") | 190–240 kg | Gravity self-feed
+  - `TV-PTO150S`: 30–55 HP tractor | Max Dia. 150 mm (6") | 300–360 kg | Gravity self-feed
+  - `TV-PTO150R` (Flagship): 30–60 HP tractor | Max Dia. 150 mm (6") | 380–500 kg | Hydraulic dual-roller feed (self-contained onboard hydraulic pump & tank or tractor remotes)
+  - `TV-PTO200R`: 45–80 HP tractor | Max Dia. 200 mm (8") | 550–680 kg | Heavy hydraulic dual-roller feed with F/N/R bar
+  - `TV-PTO250R`: 60–110 HP tractor | Max Dia. 250–300 mm (10"–12") | 750–900 kg | Heavy independent hydraulic dual-roller feed
+
+---
+
+### Tier 03 — Compact & Farm Dealer Wholesale + Turnkey Auxiliaries
+
+#### 2.9 TV-MC · Compact Gasoline & Electric Garden Shredder
+- URL: https://www.timbervik.com/products/tv-mc/
+- Feedstock: Orchard pruning branches, vineyard/tea garden brush, residential estate and nursery trimmings.
+- Output: 10–40 mm garden mulch; 0.3–1.8 t/h.
+- Wholesale Design: Packaged in stackable knock-down (KD) steel-frame crates with detachable bolted chutes for high-density 20GP / 40HQ mixed dealer containers; EPA and Euro V compliant gasoline engine options available for Tier 1 markets.
+- Models (5):
+  - `TV-MC50`: 196–212cc 7 HP gasoline (recoil) | Max Dia. 50–70 mm | 50–75 kg | Hand-push gravity feed
+  - `TV-MC100` (Flagship): 420cc 15 HP gasoline (electric + recoil start) | Max Dia. 80–120 mm | 150–210 kg | Twin-blade drum, hand-push + detachable tow bar
+  - `TV-MC100T`: 420cc 15 HP gasoline (electric + recoil start) | Max Dia. 100–120 mm | 260–350 kg | Self-propelled mini rubber tracks for terraces and slopes
+  - `TV-MC130`: 20–22 HP twin gasoline or air-cooled diesel | Max Dia. 100–130 mm | 280–400 kg | Yard-tow single axle + 360-degree flanged chute
+  - `TV-MCE`: 4–7.5 kW electric (220V 1-Ph or 380V 3-Ph) | Max Dia. 50–100 mm | 80–160 kg | Low-noise zero-exhaust indoor/community shredder
+
+#### 2.10 Turnkey Lines & 7 Matched Auxiliary Modules
+- URL: https://www.timbervik.com/products/auxiliaries/
+- `AUX-01` Chain Feeder & Outfeed Belt: VFD current-interlocked to main motor amperage (`TV-DC` / `TV-PS` / `TV-WC1200`).
+- `AUX-02` Overband / Drum Magnet: Suspended self-cleaning overband magnet + optional magnetic head pulley (`TV-PS` / `TV-SR`).
+- `AUX-03` Log Debarker (Trough / Ring): Removes bark and embedded silica grit upstream to cut ash and extend knife life (`TV-DC` / `TV-PC` / `TV-WS`).
+- `AUX-04` Hydraulic Log Splitter: Pre-splits 500–900 mm oversized trunks to match mid-sized chippers or shavers (`TV-DC` / `TV-PC` / `TV-WS`).
+- `AUX-05` Straight-Blade Knife Grinder: Wet-grinding straight rail maintaining factory bevel angle and matched knife weights (`TV-BC` / `TV-PTO` / `TV-DC` / `TV-PC` / `TV-WS`).
+- `AUX-06` Cyclone, Trommel Screen, Dryer & Hydraulic Baler Line: High-static suction + pulse-bag dust collector, rotary dryer (>20% moisture), <0.2 mm trommel deduster, and 20–25 kg hydraulic bedding baler (`TV-WS` / `TV-WC`).
+- `AUX-07` 1–2 Year Co-Loaded Wear-Parts Pack: Container-loaded alloy knives, 4-edge counter-knives, hammers, 1–12 mm screens, belts, spherical bearings, and seals across all 9 series.
+
+---
+
+## 3. Power, Emission & Road Compliance Boundaries
+
+| Destination Market Tier | Electrical Grid Builds | Engine / Emission Compliance Path | Chassis / Road Rule |
+| :--- | :--- | :--- | :--- |
+| **Tier 1 Regulated (EU, UK, US, Canada, Australia, NZ)** | 380V/50Hz (EU/AU), 480V/60Hz (US/CA), 220V/60Hz 3-phase electric (zero local engine exhaust) | Standard export non-road diesels are NOT EU Stage V / EPA Tier 4 certified. Select: (1) engine-free 540 RPM `TV-PTO`, (2) stationary 3-phase electric `TV-DC`/`TV-PC`/`TV-PS`/`TV-DS`/`TV-WC`/`TV-WS`, (3) EPA/Euro V compact `TV-MC`, or (4) explicitly quoted EPA Tier 4 / EU Stage V `TV-BC` diesel. | `TV-BC` ships standard with off-road / yard-use towable chassis. Specify optional braked highway axle with DOT/ECE lights and 2" US ball or 50 mm EU coupler at quotation for public road towing. |
+| **Tier 2 / 3 Markets (Russia/CIS, SE Asia, Latin America, Middle East, Africa)** | 380V/50Hz or 220V/60Hz industrial 3-phase builds | Cost-effective standard industrial export diesel engines available across `TV-BC`, `TV-DC215–218`, `TV-PC`, `TV-WC420–1000`, `TV-PS`, `TV-PST`, `TV-HG`, and `TV-SR3000` for off-grid forestry, plantation, and yard clearing. | Yard-tow, heavy dual-axle site trailer, or remote-controlled tracked (`TV-BCT`, `TV-PST`, `TV-MC100T`). |
+
+---
+
+## 4. Warranty, Complimentary Wear-Parts Kits & Consumable Maintenance
+
+- **12-Month Core Structural Warranty**: Covers non-wear core mechanical components (main frame, rotor housing, main shaft, gearbox) for 12 months from delivery against manufacturing or material defects with free replacement parts shipped. Normal consumables (knives, counter-knives, hammers, screens, V-belts, seals) are excluded from defect warranty and stocked at lifetime factory-cost pricing for DHL/FedEx air express or container co-load.
+- **Complimentary Initial Wear-Parts Kit (Included Free per Machine)**:
+  - Tier 01 Heavy (`TV-PS`, `TV-SR`/`TV-DS`): Commissioning wear-parts starter kit (spare alloy hammers/tips or claw cutters & high-tensile bolts).
+  - Tier 02 Commercial (`TV-BC`, `TV-DC`, `TV-PC`, `TV-WC1000–1200`, `TV-WS1000`): 1 extra set of genuine alloy blades or hammers + counter-knife (or 1 spare screen) + 1 spare drive belt & hydraulic seal set.
+  - Tier 03 Compact (`TV-MC`, `TV-PTO`, `TV-WC420–800`, `TV-WS420–800`): 1 extra set of genuine blades/hammers with high-tensile bolts + 1 spare drive-belt set + basic maintenance tool kit.
+- **Key Consumables Reference**:
+  - Alloy Flying & Helical Planer Knives (`TV-DC`, `TV-PC`, `TV-BC`, `TV-PTO`, `TV-MC`, `TV-WS`): Inspect edges every 1–2 shifts on sandy/bark-laden timber (25–50 h typical clean timber); maintain 0.5–1.5 mm knife-to-anvil clearance; regrind complete matched sets on `AUX-05` straight-blade grinder to keep rotor balance intact.
+  - 4-Edge Reversible Counter-Knives / Bed Anvils: Rotate to a fresh sharp corner whenever edge radius exceeds ~1.5 mm to prevent wet fibrous wrapping and power spikes.
+  - Tungsten-Edge Hammers & `TV-PS` Impact Tips: Flip symmetrical hammer edges across balanced opposite rows; inspect rotor pin wear and screen seating simultaneously.
+  - Perforated Sizing Screens (`1–12 mm` on `TV-WC`; heavy grate screens on `TV-DC`/`TV-PS`): Match aperture to target output (`4–6 mm` for `<= 5–6 mm` pellet sawdust; `2–4 mm` for briquette fines); run chips dry (`10–15%` moisture) to avoid screen blinding.
+  - CNC Dynamically Balanced Rotors & Spherical Roller Bearings: Grease per operating-hour schedule, monitor bearing housing temperature, never weld or replace single unweighed knives/hammers on one side of a rotor.
+
+---
+
+## 5. 20GP / 40HQ Container Optimization & Export Paperwork
+
+- **Door Clearance Geometry**: 20GP (~2.28 m door height / ~2.39 m interior) and 40HQ (~2.58 m door height / ~2.69 m interior).
+- **Freight-Saving Mechanical Design**: Bolted 360-degree flanged discharge chutes (`TV-BC`, `TV-PTO`, `TV-MC130`), foldable Cat I/II PTO hoppers, bolted modular chain conveyors and overband magnet gantries (`TV-PS1200–1600`, `TV-DC215–2110`), and stackable KD steel crates (`TV-MC`, compact `TV-WC`/`TV-WS`). Exact unit count confirmed on a custom factory container loading layout per SKU mix.
+- **Export Documentation Included**: Commercial Invoice (CI), Packing List (PL), Bill of Lading (BL), Certificate of Origin (CO), English operation manuals, archived QC-04 live-load test video, and ISPM-15 export crating / steel-frame KD packaging.
+
+---
+
+## 6. Complete Site URL Map (English, German, Russian & Video Assets)
+
+### Core English Pages
+- Home: https://www.timbervik.com/
+- Full Catalog (+ 2-min 9-Series Overview Video): https://www.timbervik.com/products/
+- Solutions Hub: https://www.timbervik.com/solutions/
+  - Biomass Power & Wood Pellet Pre-Processing: https://www.timbervik.com/solutions/biomass-power-pellet-plants/
+  - Nail-Embedded Pallet, Formwork & Sawmill Recycling: https://www.timbervik.com/solutions/pallet-sawmill-recycling/
+  - Municipal Tree Care, Forestry & Tropical Land Clearing: https://www.timbervik.com/solutions/municipal-land-clearing/
+  - Equine/Poultry Bedding & Dealer Container Wholesale: https://www.timbervik.com/solutions/bedding-dealer-distribution/
+- Field Cases (27): https://www.timbervik.com/cases/
+- About Factory & 4-Stage QC: https://www.timbervik.com/about/
+- 12-Month Warranty & Wear Parts: https://www.timbervik.com/service/
+- Dealers & 20GP/40HQ Wholesale: https://www.timbervik.com/dealers/
+- 2026 Catalog & Technical Downloads: https://www.timbervik.com/downloads/
+- Engineering Quote (RFQ): https://www.timbervik.com/contact/
+- Privacy / Terms: https://www.timbervik.com/privacy/ · https://www.timbervik.com/terms/
+
+### Engineering Guides (10 Technical Articles)
+- Guides Hub: https://www.timbervik.com/blog/
+- https://www.timbervik.com/blog/chipper-knife-clearance-regrinding-rotor-balance-maintenance/
+- https://www.timbervik.com/blog/municipal-orchard-brush-hydraulic-feed-roller-tuning/
+- https://www.timbervik.com/blog/industrial-chipper-hammer-mill-power-voltage-sizing-guide/
+- https://www.timbervik.com/blog/tree-stump-root-ball-shredding-dual-shaft-vs-tub-crusher/
+- https://www.timbervik.com/blog/eu-stage-v-epa-tier-4-wood-chipper-vs-pto-guide/
+- https://www.timbervik.com/blog/drum-vs-disc-wood-chipper-biomass-pellet-sizing/
+- https://www.timbervik.com/blog/nail-embedded-pallet-formwork-crusher-magnetic-separation/
+- https://www.timbervik.com/blog/oil-palm-fronds-wet-tropical-branches-anti-wrap-chipping/
+- https://www.timbervik.com/blog/low-dust-wood-shavings-horse-poultry-bedding-line/
+- https://www.timbervik.com/blog/container-loading-flanged-chute-wood-chipper-20gp-40hq/
+
+### Multilingual Core Entry Pages (German & Russian)
+- German Home (`de`): https://www.timbervik.com/de/
+- German Product Matrix (`de`): https://www.timbervik.com/de/products/
+- German Engineering RFQ (`de`): https://www.timbervik.com/de/contact/
+- Russian Home (`ru`): https://www.timbervik.com/ru/
+- Russian Product Matrix (`ru`): https://www.timbervik.com/ru/products/
+- Russian Engineering RFQ (`ru`): https://www.timbervik.com/ru/contact/
+
+### Embedded Web Video & Catalog Downloads
+- TV-DC 3D Operating Principle Animation (R03, 720p Web MP4): https://www.timbervik.com/media/tv-dc-3d-r03-web.mp4 (embedded on /products/tv-dc/)
+- TIMBERVIK 9-Series Full-Lineup Industrial Explainer (v2, 720p Web MP4): https://www.timbervik.com/media/timbervik-full-lineup-v2-web.mp4 (embedded on /products/)
+- 2026 English Machinery Catalog PDF (13.7 MB): https://www.timbervik.com/downloads/timbervik-catalog-2026-en.pdf
